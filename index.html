@@ -437,6 +437,15 @@
     @media (orientation:portrait){
       body{overflow-x:hidden}
     }
+    .rotate-notice{display:none !important}
+    @media (max-width: 900px) and (orientation: landscape) and (pointer: coarse){
+      .rotate-notice{display:flex !important;position:fixed;inset:0;z-index:9999;background:#0f151d;color:#e6edf5;align-items:center;justify-content:center;text-align:center;padding:24px;flex-direction:column;gap:14px}
+      .rotate-notice .icon{width:64px;height:64px;border-radius:18px;background:rgba(57,184,255,.12);color:#7fd3ff;display:flex;align-items:center;justify-content:center}
+      .rotate-notice .icon svg{width:32px;height:32px}
+      .rotate-notice h2{font-size:20px;font-weight:800}
+      .rotate-notice p{font-size:13px;color:#9fb0c2;max-width:280px;line-height:1.6}
+      .app{display:none !important}
+    }
   </style>
 </head>
 <body>
@@ -1519,106 +1528,101 @@
     wrap.appendChild(el);
     setTimeout(()=>{ el.remove(); }, 3000);
   }
-
-  const ICONS = {
-    wind:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>',
-    search:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
-    plus:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
-    house:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
-    users:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>',
-    wrench:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>',
-    "book-open":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>',
-    map:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>',
-    menu:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>',
-    sun:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
-    "calendar-clock":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/></svg>',
-    "circle-alert":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
-    "badge-check":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>',
-    database:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>',
-    "trending-up":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>',
-    "list-todo":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><rect x="3" y="4" width="6" height="6" rx="1"/></svg>',
-    route:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>',
-    "clock-3":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/></svg>',
-    "calendar-check-2":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="m16 20 2 2 4-4"/></svg>',
-    "user-plus":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>',
-    "clipboard-list":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>',
-    navigation:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 22 11 13 3 11"/></svg>',
-    "calendar-plus":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 19h6"/><path d="M16 2v4"/><path d="M19 16v6"/><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"/><path d="M3 10h18"/><path d="M8 2v4"/></svg>',
-    "chevron-right":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
-    "arrow-left":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
-    pencil:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>',
-    trash:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
-    phone:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>',
-    mail:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>',
-    "map-pin":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
-    clock:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/></svg>',
-    "check-circle-2":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
-    "calendar-days":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>',
-    calendar:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>',
-    history:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>',
-    "alert-triangle":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
-    "file-text":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
-    banknote:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>',
-    "circle-dollar-sign":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>',
-    "alert-circle":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
-    settings:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>',
-    "sticky-note":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/></svg>',
-    calculator:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>',
-    download:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>',
-    upload:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>',
-    "log-out":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>',
-    "map-pinned":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0"/><circle cx="12" cy="8" r="2"/><path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712"/></svg>',
-    locate:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/></svg>',
-    crosshair:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>',
-    "refresh-cw":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>',
-    "external-link":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
-    star:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>',
-    image:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
-    camera:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>',
-    snowflake:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></svg>',
-    droplets:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>',
-    info:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
-    x:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
-    check:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
-    filter:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>',
-    "file-down":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>',
-    "more-vertical":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>',
-    "circle-play":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
-    "clipboard-check":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>',
-    "hard-hat":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/></svg>',
-    "hash":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>',
-    "list-checks":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg>',
-    "locate-fixed":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>',
-    "message-circle":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>',
-    "notebook-pen":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>',
-    printer:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>',
-    "settings-2":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>',
-    "shield-alert":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
-    "shield-check":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
-    smartphone:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>',
-    tag:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>',
-    "trash-2":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
-    "triangle-alert":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
-    user:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
-    "user-circle":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>',
-    wallet:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
-    "wifi-off":'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>'
+  const ICON_PATHS = {
+    wind:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+    search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+    house:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+    wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/>',
+    "book-open":'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    map:'<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
+    menu:'<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    "calendar-clock":'<path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/>',
+    "circle-alert":'<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+    "badge-check":'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+    database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
+    "trending-up":'<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
+    "list-todo":'<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><rect x="3" y="4" width="6" height="6" rx="1"/>',
+    route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+    "clock-3":'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/>',
+    "calendar-check-2":'<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 14V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="m16 20 2 2 4-4"/>',
+    "user-plus":'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
+    "clipboard-list":'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+    navigation:'<polygon points="3 11 22 2 13 22 11 13 3 11"/>',
+    "calendar-plus":'<path d="M16 19h6"/><path d="M16 2v4"/><path d="M19 16v6"/><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"/><path d="M3 10h18"/><path d="M8 2v4"/>',
+    "chevron-right":'<path d="m9 18 6-6-6-6"/>',
+    "arrow-left":'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    pencil:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+    trash:'<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    "trash-2":'<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    phone:'<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+    mail:'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+    "map-pin":'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+    "map-pinned":'<path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0"/><circle cx="12" cy="8" r="2"/><path d="M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712"/>',
+    clock:'<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/>',
+    "check-circle-2":'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    "calendar-days":'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/>',
+    calendar:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+    history:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+    "alert-triangle":'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    "triangle-alert":'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    "file-text":'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    banknote:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+    "circle-dollar-sign":'<circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/>',
+    "alert-circle":'<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+    settings:'<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>',
+    "settings-2":'<path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+    "sticky-note":'<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>',
+    calculator:'<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+    download:'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
+    upload:'<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+    "log-out":'<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>',
+    locate:'<line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/>',
+    "locate-fixed":'<line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>',
+    crosshair:'<circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/>',
+    "refresh-cw":'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+    "external-link":'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+    image:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+    camera:'<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/>',
+    snowflake:'<path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/>',
+    droplets:'<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+    info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>',
+    filter:'<path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/>',
+    "file-down":'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',
+    "more-vertical":'<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',
+    "circle-play":'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+    "clipboard-check":'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+    "hard-hat":'<path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/>',
+    hash:'<line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/>',
+    "list-checks":'<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>',
+    "message-circle":'<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/>',
+    "notebook-pen":'<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>',
+    printer:'<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
+    "shield-alert":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+    "shield-check":'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    smartphone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+    tag:'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+    user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    "user-circle":'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>',
+    wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+    "wifi-off":'<path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/>',
+    package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>',
+    "hard-drive":'<line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/>',
+    gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    "air-vent":'<path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 1 1 0-4h1.5"/><path d="m9 11 .83-1A2 2 0 0 1 11.32 9H14"/><path d="M3 20h20"/><path d="M6 8a2 2 0 0 1 4 0v9"/><rect x="6" y="4" width="16" height="4" rx="1"/>'
   };
   function refreshIcons(root=document){
     root.querySelectorAll('[data-lucide]').forEach(el => {
       const name = el.getAttribute('data-lucide');
-      const svg = ICONS[name];
-      if(svg){
-        el.innerHTML = svg;
-        el.classList.add('lucide-icon');
-        el.removeAttribute('data-lucide');
-        const s = el.querySelector('svg');
-        if(s){ s.setAttribute('width','100%'); s.setAttribute('height','100%'); }
-      } else {
-        // fallback: keep a simple dot so layout doesn't break
-        el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>';
-        el.removeAttribute('data-lucide');
-      }
+      const inner = ICON_PATHS[name] || '<circle cx="12" cy="12" r="4"/>';
+      el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%" aria-hidden="true" focusable="false">' + inner + '</svg>';
+      el.classList.add('lucide-icon');
+      el.removeAttribute('data-lucide');
     });
   }
 
@@ -3089,3 +3093,1105 @@
       renderRouteStops();
     }, 80);
   }
+
+  /* ---------- GPS / Routes ---------- */
+  let map = null;
+  let mapMarkers = [];
+  let mapRouteLine = null;
+  let routeOrigin = null; // {lat,lng,label}
+  let routeDestination = null; // {lat,lng,label}
+  let lastRouteData = null;
+
+  function ensureMap(){
+    const el = document.getElementById('routeMap');
+    if(!el) return;
+    if(map){ setTimeout(()=>map.invalidateSize(), 80); return; }
+    map = L.map(el, { zoomControl: true }).setView([-14.2350, -51.9253], 4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+    renderRouteSelectors();
+    setTimeout(()=>map.invalidateSize(), 120);
+  }
+  function clearMapOverlays(){
+    mapMarkers.forEach(m => { try{ map.removeLayer(m); }catch(e){} });
+    mapMarkers = [];
+    if(mapRouteLine){ try{ map.removeLayer(mapRouteLine); }catch(e){} mapRouteLine = null; }
+  }
+  function addMarker(lat,lng,label,color='#39b8ff'){
+    if(!map) return null;
+    const icon = L.divIcon({ className:'', html:`<div style="width:18px;height:18px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45)"></div>`, iconSize:[18,18], iconAnchor:[9,9] });
+    const m = L.marker([lat,lng], {icon}).addTo(map).bindPopup(escapeHtml(label||'Ponto'));
+    mapMarkers.push(m);
+    return m;
+  }
+  function fitMapToPoints(points){
+    if(!map || !points.length) return;
+    if(points.length === 1){ map.setView([points[0].lat, points[0].lng], 15); return; }
+    const bounds = L.latLngBounds(points.map(p => [p.lat,p.lng]));
+    map.fitBounds(bounds.pad(0.18));
+  }
+  function setRouteStatus(text, ok=null){
+    const el = document.getElementById('routeStatus');
+    el.textContent = text;
+    el.style.color = ok===true ? '#7ce8be' : ok===false ? '#f87171' : '#9bb0c3';
+  }
+  function fmtKm(meters){ if(!Number.isFinite(meters)) return '—'; return (meters/1000).toFixed(1).replace('.',',') + ' km'; }
+  function fmtDuration(seconds){
+    if(!Number.isFinite(seconds)) return '—';
+    const mins = Math.round(seconds/60);
+    if(mins < 60) return `${mins} min`;
+    const h = Math.floor(mins/60); const m = mins%60;
+    return m ? `${h} h ${m} min` : `${h} h`;
+  }
+
+  function renderRouteSelectors(){
+    const sel = document.getElementById('routeClientSelect');
+    const current = sel.value;
+    const opts = ['<option value="">Selecionar cliente...</option>'].concat(
+      db.clients.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR')).map(c => `<option value="${c.id}">${escapeHtml(c.name)}${c.city ? ' — '+escapeHtml(c.city):''}${hasCoords(c)?' • GPS':''}</option>`)
+    );
+    sel.innerHTML = opts.join('');
+    if(current) sel.value = current;
+    const originInput = document.getElementById('routeOrigin');
+    const destInput = document.getElementById('routeDestination');
+    const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
+    if(!originInput.value) originInput.value = routeOrigin?.label || base || '';
+    if(!destInput.value && routeDestination?.label) destInput.value = routeDestination.label;
+    updateClientRouteLinks();
+  }
+
+  function getSelectedRouteClient(){
+    const id = document.getElementById('routeClientSelect').value;
+    return getClient(id);
+  }
+
+  async function geocodeAddress(query){
+    const q = (query||'').trim();
+    if(!q) throw new Error('Endereço vazio.');
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`;
+    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    if(!res.ok) throw new Error('Falha ao geocodificar endereço.');
+    const data = await res.json();
+    if(!data || !data.length) throw new Error('Endereço não encontrado. Tente incluir cidade/UF.');
+    return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), label: data[0].display_name };
+  }
+
+  async function getCurrentPosition(){
+    return new Promise((resolve, reject) => {
+      if(!navigator.geolocation){ reject(new Error('Geolocalização não suportada neste navegador.')); return; }
+      navigator.geolocation.getCurrentPosition(
+        pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy }),
+        err => {
+          const msg = err.code === 1 ? 'Permissão de localização negada.' : err.code === 2 ? 'Localização indisponível.' : 'Tempo esgotado ao obter localização.';
+          reject(new Error(msg));
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+      );
+    });
+  }
+
+  async function useCurrentLocationAsOrigin(){
+    try{
+      setRouteStatus('Obtendo localização atual...');
+      const pos = await getCurrentPosition();
+      routeOrigin = { lat: pos.lat, lng: pos.lng, label: `Minha localização (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})` };
+      document.getElementById('routeOrigin').value = 'Minha localização atual';
+      ensureMap();
+      addMarker(pos.lat, pos.lng, 'Minha localização', '#57e2ad');
+      map.setView([pos.lat, pos.lng], 15);
+      setRouteStatus('Localização atual definida como origem.', true);
+      if(routeDestination) await calculateRoute();
+    }catch(err){
+      console.error(err);
+      setRouteStatus(err.message || 'Não foi possível obter a localização.', false);
+      showToast(err.message || 'Não foi possível obter a localização.', 'error');
+    }
+  }
+
+  function fillDestinationFromClient(){
+    const c = getSelectedRouteClient();
+    if(!c){ showToast('Selecione um cliente.', 'error'); return; }
+    const label = [c.address, c.city].filter(Boolean).join(', ') || c.name;
+    document.getElementById('routeDestination').value = label;
+    if(hasCoords(c)){
+      routeDestination = { lat: Number(c.lat), lng: Number(c.lng), label: `${c.name} — ${label}` };
+      ensureMap(); clearMapOverlays();
+      if(routeOrigin) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label, '#57e2ad');
+      addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label, '#39b8ff');
+      fitMapToPoints([routeOrigin, routeDestination].filter(Boolean));
+      setRouteStatus('Destino preenchido com as coordenadas salvas do cliente.', true);
+    } else {
+      routeDestination = { label: `${c.name} — ${label}`, address: label };
+      setRouteStatus('Destino preenchido. O endereço será geocodificado ao calcular a rota.', null);
+    }
+    updateClientRouteLinks();
+  }
+
+  async function resolvePoint(inputValue, pointObj, fallbackLabel){
+    if(pointObj && Number.isFinite(pointObj.lat) && Number.isFinite(pointObj.lng)) return pointObj;
+    const text = (inputValue||'').trim();
+    if(!text) throw new Error(`${fallbackLabel} não informado.`);
+    if(/minha localiza/i.test(text) && routeOrigin && Number.isFinite(routeOrigin.lat)) return routeOrigin;
+    const geo = await geocodeAddress(text);
+    return { lat: geo.lat, lng: geo.lng, label: text };
+  }
+
+  async function calculateRoute(){
+    try{
+      ensureMap();
+      const originText = document.getElementById('routeOrigin').value;
+      const destText = document.getElementById('routeDestination').value;
+      if(!destText.trim()){ showToast('Informe o destino.', 'error'); return; }
+      setRouteStatus('Calculando rota...');
+      document.getElementById('btnCalcRoute').disabled = true;
+
+      let origin = null;
+      if(routeOrigin && Number.isFinite(routeOrigin.lat) && (!originText.trim() || /minha localiza/i.test(originText))){
+        origin = routeOrigin;
+      } else if(originText.trim()){
+        origin = await resolvePoint(originText, (routeOrigin && routeOrigin.label === originText ? routeOrigin : null), 'Origem');
+        routeOrigin = origin;
+      } else {
+        try{
+          const pos = await getCurrentPosition();
+          origin = { lat: pos.lat, lng: pos.lng, label: 'Minha localização atual' };
+          routeOrigin = origin;
+          document.getElementById('routeOrigin').value = 'Minha localização atual';
+        }catch(e){
+          throw new Error('Defina a origem ou use sua localização atual.');
+        }
+      }
+
+      let dest = null;
+      const selectedClient = getSelectedRouteClient();
+      if(routeDestination && Number.isFinite(routeDestination.lat) && (routeDestination.label === destText || (selectedClient && hasCoords(selectedClient) && destText.includes(selectedClient.name)))) {
+        dest = routeDestination;
+      } else if(selectedClient && hasCoords(selectedClient)){
+        const label = [selectedClient.address, selectedClient.city].filter(Boolean).join(', ');
+        if(destText.includes(selectedClient.name) || destText === label || !destText){
+          dest = { lat:Number(selectedClient.lat), lng:Number(selectedClient.lng), label: `${selectedClient.name} — ${label}` };
+        }
+      }
+      if(!dest){ dest = await resolvePoint(destText, null, 'Destino'); }
+      routeDestination = dest;
+
+      const url = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${dest.lng},${dest.lat}?overview=full&geometries=geojson`;
+      const res = await fetch(url);
+      if(!res.ok) throw new Error('Falha ao consultar rota (OSRM).');
+      const data = await res.json();
+      if(!data.routes || !data.routes.length) throw new Error('Não foi possível calcular a rota para este trajeto.');
+
+      const route = data.routes[0];
+      const coords = route.geometry.coordinates.map(([lng,lat]) => [lat,lng]);
+      clearMapOverlays();
+      addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label || 'Origem'), '#57e2ad');
+      addMarker(dest.lat, dest.lng, 'Destino: ' + (dest.label || 'Destino'), '#39b8ff');
+      mapRouteLine = L.polyline(coords, { color:'#39b8ff', weight:5, opacity:0.9 }).addTo(map);
+      map.fitBounds(mapRouteLine.getBounds().pad(0.18));
+
+      lastRouteData = { origin, destination: dest, distance: route.distance, duration: route.duration };
+      document.getElementById('routeDistance').textContent = fmtKm(route.distance);
+      document.getElementById('routeDuration').textContent = fmtDuration(route.duration);
+      document.getElementById('routeOriginLabel').textContent = /minha localiza/i.test(origin.label||originText) ? 'Localização atual' : (origin.label || originText || '—').slice(0, 42);
+      document.getElementById('routeDestinationLabel').textContent = (dest.label || destText || '—').slice(0, 42);
+      const summary = `Distância estimada: ${fmtKm(route.distance)} • Tempo: ${fmtDuration(route.duration)}. Origem: ${(origin.label||'Origem')}. Destino: ${(dest.label||'Destino')}.`;
+      document.getElementById('routeSummary').textContent = summary;
+      setRouteStatus('Rota calculada com sucesso.', true);
+      updateClientRouteLinks();
+      renderRouteStops();
+    }catch(err){
+      console.error(err);
+      setRouteStatus(err.message || 'Erro ao calcular rota.', false);
+      showToast(err.message || 'Erro ao calcular rota.', 'error');
+    }finally{
+      document.getElementById('btnCalcRoute').disabled = false;
+    }
+  }
+
+  function openInMaps(provider){
+    const dest = routeDestination || (getSelectedRouteClient() && hasCoords(getSelectedRouteClient()) ? (()=>{ const c=getSelectedRouteClient(); return {lat:c.lat,lng:c.lng,label:c.name}; })() : null);
+    const destText = document.getElementById('routeDestination').value.trim();
+    if(!dest && !destText){ showToast('Defina um destino primeiro.', 'error'); return; }
+    const origin = routeOrigin;
+    let url = '';
+    if(provider === 'google'){
+      const originPart = origin && Number.isFinite(origin.lat) ? `${origin.lat},${origin.lng}` : '';
+      const destPart = dest && Number.isFinite(dest.lat) ? `${dest.lat},${dest.lng}` : encodeURIComponent(destText || dest.label || '');
+      url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originPart)}&destination=${destPart}&travelmode=driving`;
+    } else {
+      if(dest && Number.isFinite(dest.lat)){
+        url = `https://waze.com/ul?ll=${dest.lat},${dest.lng}&navigate=yes`;
+      } else {
+        url = `https://waze.com/ul?q=${encodeURIComponent(destText || dest.label || '')}&navigate=yes`;
+      }
+    }
+    window.open(url, '_blank');
+  }
+
+  function updateClientRouteLinks(){
+    const c = getSelectedRouteClient();
+    const g = document.getElementById('btnOpenMapsClient');
+    const w = document.getElementById('btnOpenWazeClient');
+    const hasDest = !!(c && (hasCoords(c) || c.address || c.city));
+    g.disabled = !hasDest && !document.getElementById('routeDestination').value.trim();
+    w.disabled = !hasDest && !document.getElementById('routeDestination').value.trim();
+  }
+
+  function openRouteForClient(clientId){
+    const c = getClient(clientId); if(!c) return;
+    showScreen('route');
+    setTimeout(()=>{
+      document.getElementById('routeClientSelect').value = c.id;
+      const label = [c.address, c.city].filter(Boolean).join(', ') || c.name;
+      document.getElementById('routeDestination').value = label;
+      if(hasCoords(c)) routeDestination = { lat:Number(c.lat), lng:Number(c.lng), label:`${c.name} — ${label}` };
+      else routeDestination = { label:`${c.name} — ${label}`, address: label };
+      ensureMap();
+      if(hasCoords(c)){
+        clearMapOverlays();
+        if(routeOrigin && Number.isFinite(routeOrigin.lat)) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label || 'Origem', '#57e2ad');
+        addMarker(Number(c.lat), Number(c.lng), c.name, '#39b8ff');
+        fitMapToPoints([routeOrigin, {lat:Number(c.lat),lng:Number(c.lng)}].filter(p=>p && Number.isFinite(p.lat)));
+        setRouteStatus('Cliente com GPS salvo. Clique em "Calcular rota" para ver distância e trajeto.', true);
+      } else {
+        setRouteStatus('Cliente sem coordenadas salvas. O endereço será geocodificado ao calcular a rota.', null);
+      }
+      renderRouteStops();
+      updateClientRouteLinks();
+    }, 80);
+  }
+
+  function openRouteForAgenda(agendaId){
+    const a = db.agenda.find(x=>x.id===agendaId);
+    if(!a){ showToast('Compromisso não encontrado.', 'error'); return; }
+    if(a.clientId) { openRouteForClient(a.clientId); return; }
+    showScreen('route');
+    setTimeout(()=>{
+      document.getElementById('routeDestination').value = a.location || a.title || '';
+      routeDestination = a.location ? { label: a.location, address: a.location } : null;
+      ensureMap();
+      setRouteStatus('Destino preenchido a partir da agenda. Calcule a rota.', null);
+      renderRouteStops();
+    }, 80);
+  }
+
+  function renderRouteStops(){
+    const container = document.getElementById('routeStops');
+    const today = todayISO();
+    const items = sortByDateAsc(db.agenda.filter(a => a.status !== 'Concluído' && a.date >= today)).slice(0, 8);
+    if(!items.length){
+      container.innerHTML = `<div class="empty" style="padding:18px 8px"><div class="empty-icon" style="width:52px;height:52px;margin-bottom:10px"><i data-lucide="calendar-check-2"></i></div><div class="empty-title" style="font-size:15px">Sem paradas pendentes</div><div class="empty-text">Os próximos compromissos com cliente/endereço aparecerão aqui.</div></div>`;
+      refreshIcons(); return;
+    }
+    container.innerHTML = `<div class="list">${items.map(a => {
+      const c = getClient(a.clientId);
+      const label = c ? c.name : (a.location || 'Sem cliente');
+      const sub = [fmtDate(a.date) + (a.time ? ' ' + a.time : ''), a.type, a.location || c?.city || ''].filter(Boolean).join(' • ');
+      return `<div class="list-item">
+        <div class="li-icon ${isToday(a.date)?'green':'blue'}"><i data-lucide="${isToday(a.date)?'map-pin':'calendar'}"></i></div>
+        <div class="li-body"><div class="li-title">${escapeHtml(a.title || a.type)}</div><div class="li-sub">${escapeHtml(label)} • ${escapeHtml(sub)}</div></div>
+        <div class="li-meta"><button class="mini-btn" onclick="openRouteForAgenda('${a.id}')" title="Traçar rota"><i data-lucide="navigation"></i></button></div>
+      </div>`;
+    }).join('')}</div>`;
+    refreshIcons();
+  }
+
+  function renderRoutePage(){
+    ensureMap();
+    renderRouteSelectors();
+    renderRouteStops();
+    updateClientRouteLinks();
+    if(lastRouteData){
+      document.getElementById('routeDistance').textContent = fmtKm(lastRouteData.distance);
+      document.getElementById('routeDuration').textContent = fmtDuration(lastRouteData.duration);
+      document.getElementById('routeOriginLabel').textContent = (lastRouteData.origin?.label || '—').slice(0,42);
+      document.getElementById('routeDestinationLabel').textContent = (lastRouteData.destination?.label || '—').slice(0,42);
+    } else {
+      const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
+      if(base && !document.getElementById('routeOrigin').value) document.getElementById('routeOrigin').value = base;
+    }
+    setTimeout(()=>{ if(map) map.invalidateSize(); }, 120);
+  }
+
+  async function planDayRoute(){
+    const today = todayISO();
+    const items = sortByDateAsc(db.agenda.filter(a => a.status !== 'Concluído' && a.date === today && a.clientId));
+    if(!items.length){ showToast('Não há compromissos de hoje com cliente para traçar.', 'error'); return; }
+    // pick first with coords/address
+    for(const a of items){
+      const c = getClient(a.clientId);
+      if(c && (hasCoords(c) || c.address || c.city)){
+        openRouteForClient(c.id);
+        showToast('Destino do primeiro compromisso de hoje carregado. Calcule a rota.', 'success');
+        return;
+      }
+    }
+    showToast('Os compromissos de hoje não têm endereço/cliente com localização.', 'error');
+  }
+
+  /* ---------- Modal / Forms ---------- */
+  function openModal({title, subtitle='', content='', actions='', wide=false}){
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalSubtitle').textContent = subtitle;
+    document.getElementById('modalSubtitle').style.display = subtitle ? '' : 'none';
+    document.getElementById('modalBody').innerHTML = content;
+    document.getElementById('modalFooter').innerHTML = actions;
+    const box = document.getElementById('modalBox');
+    box.style.maxWidth = wide ? '980px' : '760px';
+    document.getElementById('modalOverlay').classList.add('open');
+    refreshIcons();
+  }
+  function closeModal(){
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.getElementById('modalBody').innerHTML = '';
+    document.getElementById('modalFooter').innerHTML = '';
+  }
+  function confirmDialog(message){
+    return window.confirm(message);
+  }
+  function esc(v){ return escapeHtml(v ?? ''); }
+  function val(id){ const el=document.getElementById(id); return el ? el.value : ''; }
+  function checked(id){ const el=document.getElementById(id); return !!(el && el.checked); }
+
+  function openClientModal(clientId=null){
+    const c = clientId ? getClient(clientId) : null;
+    const isEdit = !!c;
+    openModal({
+      title: isEdit ? 'Editar cliente' : 'Novo cliente',
+      subtitle: isEdit ? 'Atualize os dados e a localização para rotas.' : 'Cadastre o cliente com endereço e coordenadas para GPS/rota.',
+      wide: true,
+      content: `
+        <div class="form-grid">
+          <div class="field full"><label>Nome *</label><input class="input" id="fClientName" value="${esc(c?.name)}" placeholder="Nome do cliente"></div>
+          <div class="field"><label>Telefone / WhatsApp</label><input class="input" id="fClientPhone" value="${esc(c?.phone)}" placeholder="(11) 99999-9999"></div>
+          <div class="field"><label>CPF/CNPJ (opcional)</label><input class="input" id="fClientDoc" value="${esc(c?.doc)}" placeholder="Documento"></div>
+          <div class="field full"><label>Endereço</label><input class="input" id="fClientAddress" value="${esc(c?.address)}" placeholder="Rua, número, bairro"></div>
+          <div class="field"><label>Cidade / UF</label><input class="input" id="fClientCity" value="${esc(c?.city || db.settings.defaultCity || '')}" placeholder="São Paulo - SP"></div>
+          <div class="field"><label>Data de cadastro</label><input class="input" id="fClientCreatedAt" type="date" value="${esc((c?.createdAt || todayISO()).slice(0,10))}"></div>
+          <div class="field"><label>Latitude (GPS)</label><input class="input" id="fClientLat" value="${c?.lat ?? ''}" placeholder="-23.55052"></div>
+          <div class="field"><label>Longitude (GPS)</label><input class="input" id="fClientLng" value="${c?.lng ?? ''}" placeholder="-46.63331"></div>
+          <div class="field full">
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn btn-secondary btn-sm" type="button" id="btnGeocodeClient"><i data-lucide="map-pin"></i>Buscar coordenadas pelo endereço</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="btnUseMyLocationClient"><i data-lucide="locate-fixed"></i>Usar minha localização</button>
+            </div>
+            <div class="help">As coordenadas são usadas para traçar rota e calcular distância. Você pode salvar sem GPS.</div>
+          </div>
+          <div class="field full"><label>Observações</label><textarea class="input" id="fClientNotes" placeholder="Observações sobre o cliente, acesso, preferência de horário etc.">${esc(c?.notes)}</textarea></div>
+        </div>`,
+      actions: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteClientModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveClient"><i data-lucide="save"></i>Salvar cliente</button>`
+    });
+
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteClientModal').onclick = () => { closeModal(); deleteClient(c.id); };
+    document.getElementById('btnGeocodeClient').onclick = async () => {
+      const address = [val('fClientAddress'), val('fClientCity')].filter(Boolean).join(', ');
+      if(!address.trim()){ showToast('Preencha endereço e cidade para buscar coordenadas.', 'error'); return; }
+      try{
+        setRouteStatus; // noop reference
+        const btn = document.getElementById('btnGeocodeClient');
+        btn.disabled = true; btn.innerHTML = '<i data-lucide="loader-circle"></i>Buscando...'; refreshIcons();
+        const geo = await geocodeAddress(address);
+        document.getElementById('fClientLat').value = geo.lat.toFixed(6);
+        document.getElementById('fClientLng').value = geo.lng.toFixed(6);
+        showToast('Coordenadas encontradas.', 'success');
+      }catch(err){ showToast(err.message || 'Falha ao buscar coordenadas.', 'error'); }
+      finally{
+        const btn = document.getElementById('btnGeocodeClient');
+        if(btn){ btn.disabled = false; btn.innerHTML = '<i data-lucide="map-pin"></i>Buscar coordenadas pelo endereço'; refreshIcons(); }
+      }
+    };
+    document.getElementById('btnUseMyLocationClient').onclick = async () => {
+      try{
+        const btn = document.getElementById('btnUseMyLocationClient');
+        btn.disabled = true; btn.innerHTML = '<i data-lucide="loader-circle"></i>Obtendo...'; refreshIcons();
+        const pos = await getCurrentPosition();
+        document.getElementById('fClientLat').value = pos.lat.toFixed(6);
+        document.getElementById('fClientLng').value = pos.lng.toFixed(6);
+        showToast('Localização atual aplicada.', 'success');
+      }catch(err){ showToast(err.message || 'Não foi possível obter localização.', 'error'); }
+      finally{
+        const btn = document.getElementById('btnUseMyLocationClient');
+        if(btn){ btn.disabled = false; btn.innerHTML = '<i data-lucide="locate-fixed"></i>Usar minha localização'; refreshIcons(); }
+      }
+    };
+    document.getElementById('btnSaveClient').onclick = () => {
+      const name = val('fClientName').trim();
+      if(!name){ showToast('Informe o nome do cliente.', 'error'); return; }
+      const payload = {
+        name,
+        phone: val('fClientPhone').trim(),
+        doc: val('fClientDoc').trim(),
+        address: val('fClientAddress').trim(),
+        city: val('fClientCity').trim(),
+        lat: safeNum(val('fClientLat').trim()),
+        lng: safeNum(val('fClientLng').trim()),
+        notes: val('fClientNotes').trim(),
+        createdAt: val('fClientCreatedAt') || todayISO()
+      };
+      if(isEdit){
+        Object.assign(c, payload);
+      } else {
+        db.clients.push({ id: uid(), equipments: [], ...payload });
+      }
+      saveDB();
+      closeModal();
+      render();
+      if(isEdit) openClientDetail(c.id);
+      showToast(isEdit ? 'Cliente atualizado.' : 'Cliente cadastrado.', 'success');
+    };
+  }
+
+  function deleteClient(id){
+    const c = getClient(id); if(!c) return;
+    if(!confirmDialog(`Excluir o cliente "${c.name}"? Os serviços, notas, agenda e orçamentos vinculados também serão removidos.`)) return;
+    db.clients = db.clients.filter(x => x.id !== id);
+    db.services = db.services.filter(x => x.clientId !== id);
+    db.notes = db.notes.filter(x => x.clientId !== id);
+    db.agenda = db.agenda.filter(x => x.clientId !== id);
+    db.budgets = db.budgets.filter(x => x.clientId !== id);
+    saveDB();
+    if(currentClientId === id) currentClientId = null;
+    showScreen('clients');
+    render();
+    showToast('Cliente excluído.', 'success');
+  }
+
+  function openEquipmentModal(clientId, equipmentId=null){
+    const client = getClient(clientId);
+    if(!client){ showToast('Cliente não encontrado.', 'error'); return; }
+    const eq = equipmentId ? (client.equipments||[]).find(e=>e.id===equipmentId) : null;
+    const isEdit = !!eq;
+    openModal({
+      title: isEdit ? 'Editar equipamento' : 'Novo equipamento',
+      subtitle: `${client.name} • Cadastre os dados do aparelho para histórico e manutenção.`,
+      content: `
+        <div class="form-grid">
+          <div class="field"><label>Marca</label><input class="input" id="fEqBrand" value="${esc(eq?.brand)}" placeholder="Ex.: LG"></div>
+          <div class="field"><label>Modelo</label><input class="input" id="fEqModel" value="${esc(eq?.model)}" placeholder="Ex.: S4-W12JA31A"></div>
+          <div class="field"><label>BTUs</label><input class="input" id="fEqBtus" type="number" value="${esc(eq?.btus ?? '')}" placeholder="12000"></div>
+          <div class="field"><label>Tipo</label>
+            <select class="input" id="fEqType">
+              ${['','Split Hi-Wall','Split Inverter','Multi Split','Cassete','Piso-teto','Janela','Portátil','Outro'].map(t=>`<option value="${t}" ${eq?.type===t?'selected':''}>${t || 'Selecionar...'}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Número de série</label><input class="input" id="fEqSerial" value="${esc(eq?.serial)}" placeholder="Opcional"></div>
+          <div class="field"><label>Local de instalação</label><input class="input" id="fEqLocation" value="${esc(eq?.location)}" placeholder="Sala, quarto, escritório..."></div>
+          <div class="field"><label>Data de instalação</label><input class="input" id="fEqInstallDate" type="date" value="${esc(eq?.installDate || '')}"></div>
+          <div class="field"><label>Garantia até</label><input class="input" id="fEqWarranty" type="date" value="${esc(eq?.warranty || '')}"></div>
+          <div class="field full"><label>Observações técnicas</label><textarea class="input" id="fEqNotes" placeholder="Capacidade, gás, acesso, particularidades...">${esc(eq?.notes)}</textarea></div>
+        </div>`,
+      actions: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteEqModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveEq"><i data-lucide="save"></i>Salvar equipamento</button>`
+    });
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteEqModal').onclick = () => { closeModal(); deleteEquipment(client.id, eq.id); };
+    document.getElementById('btnSaveEq').onclick = () => {
+      const brand = val('fEqBrand').trim();
+      const model = val('fEqModel').trim();
+      if(!brand && !model){ showToast('Informe ao menos marca ou modelo.', 'error'); return; }
+      const payload = {
+        brand, model,
+        btus: safeNum(val('fEqBtus')),
+        type: val('fEqType'),
+        serial: val('fEqSerial').trim(),
+        location: val('fEqLocation').trim(),
+        installDate: val('fEqInstallDate') || null,
+        warranty: val('fEqWarranty') || null,
+        notes: val('fEqNotes').trim()
+      };
+      if(isEdit) Object.assign(eq, payload);
+      else { client.equipments = client.equipments || []; client.equipments.push({ id: uid(), ...payload }); }
+      saveDB(); closeModal(); render(); openClientDetail(client.id); showToast(isEdit ? 'Equipamento atualizado.' : 'Equipamento adicionado.', 'success');
+    };
+  }
+
+  function deleteEquipment(clientId, eqId){
+    const client = getClient(clientId); if(!client) return;
+    const eq = (client.equipments||[]).find(e=>e.id===eqId);
+    if(!confirmDialog(`Excluir o equipamento "${eq ? (eq.brand+' '+eq.model).trim() : ''}"?`)) return;
+    client.equipments = (client.equipments||[]).filter(e=>e.id!==eqId);
+    db.services.forEach(s => { if(s.clientId===clientId && s.equipmentId===eqId) s.equipmentId=null; });
+    saveDB(); render(); openClientDetail(clientId); showToast('Equipamento excluído.', 'success');
+  }
+
+
+  function nextServiceCode(){
+    db._seq = Number(db._seq || 0) + 1;
+    const code = 'OS-' + String(db._seq).padStart(4,'0');
+    return code;
+  }
+
+  function openServiceModal(serviceId=null, presetClientId=null){
+    const s = serviceId ? db.services.find(x=>x.id===serviceId) : null;
+    const isEdit = !!s;
+    const clientId = s?.clientId || presetClientId || (db.clients[0]?.id || '');
+    const clientOptions = db.clients.map(c => `<option value="${c.id}" ${c.id===clientId?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+    const getEquipOptions = (cid, selectedId='') => {
+      const c = getClient(cid);
+      const eqs = c?.equipments || [];
+      return `<option value="">Sem equipamento vinculado</option>` + eqs.map(e => `<option value="${e.id}" ${e.id===selectedId?'selected':''}>${escapeHtml(equipmentShort(e))}</option>`).join('');
+    };
+    openModal({
+      title: isEdit ? 'Editar serviço' : 'Novo serviço',
+      subtitle: isEdit ? `Atualize a OS ${esc(s.code)}.` : 'Registre o atendimento com status, materiais, valor e fotos.',
+      wide: true,
+      content: `
+        <div class="form-grid">
+          <div class="field"><label>Cliente *</label><select class="input" id="fSvcClient">${clientOptions || '<option value="">Cadastre um cliente primeiro</option>'}</select></div>
+          <div class="field"><label>Equipamento</label><select class="input" id="fSvcEquipment">${getEquipOptions(clientId, s?.equipmentId || '')}</select></div>
+          <div class="field"><label>Tipo de serviço</label>
+            <select class="input" id="fSvcType">
+              ${['Instalação','Desinstalação','Higienização','Manutenção preventiva','Manutenção corretiva','Recarga de gás','Troca de peça','Desobstrução de dreno','Visita técnica','Outro'].map(t=>`<option ${s?.type===t?'selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Status</label>
+            <select class="input" id="fSvcStatus">
+              ${['Pendente','Em andamento','Concluído'].map(t=>`<option ${ (s?.status||'Pendente')===t?'selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Data</label><input class="input" id="fSvcDate" type="date" value="${esc((s?.date || todayISO()).slice(0,10))}"></div>
+          <div class="field"><label>Valor (R$)</label><input class="input" id="fSvcValue" type="number" step="0.01" min="0" value="${esc(s?.value ?? '')}" placeholder="0,00"></div>
+          <div class="field full"><label>Descrição do serviço</label><textarea class="input" id="fSvcDesc" placeholder="O que foi feito, diagnóstico, testes...">${esc(s?.description)}</textarea></div>
+          <div class="field full"><label>Peças / materiais utilizados</label><textarea class="input" id="fSvcMaterials" placeholder="Ex.: Suporte, gás R410A, fita, dreno..." style="min-height:80px">${esc(s?.materials)}</textarea></div>
+          <div class="field full"><label>Fotos (opcional)</label><input class="input" id="fSvcPhotos" type="file" accept="image/*" multiple>
+            <div class="help">As fotos são salvas localmente no navegador (LocalStorage). Use poucas imagens para não pesar o armazenamento.</div>
+            <div id="svcPhotosPreview" class="thumbs" style="margin-top:10px">${(s?.photos||[]).map((src,idx)=>`<div class="thumb"><img src="${src}" alt="foto"><button type="button" onclick="removeServicePhoto('${s.id}', ${idx})">×</button></div>`).join('')}</div>
+          </div>
+          <div class="field full"><label>Observações internas</label><textarea class="input" id="fSvcNotes" placeholder="Observações para você/empresa..." style="min-height:80px">${esc(s?.notes)}</textarea></div>
+        </div>`,
+      actions: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteSvcModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveSvc"><i data-lucide="save"></i>Salvar serviço</button>`
+    });
+
+    const clientSel = document.getElementById('fSvcClient');
+    const eqSel = document.getElementById('fSvcEquipment');
+    clientSel.onchange = () => { eqSel.innerHTML = getEquipOptions(clientSel.value, ''); };
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteSvcModal').onclick = () => { closeModal(); deleteService(s.id); };
+
+    document.getElementById('btnSaveSvc').onclick = async () => {
+      const clientIdVal = val('fSvcClient');
+      if(!clientIdVal){ showToast('Selecione um cliente.', 'error'); return; }
+      const photosInput = document.getElementById('fSvcPhotos');
+      let photos = isEdit ? (s.photos || []).slice() : [];
+      if(photosInput.files && photosInput.files.length){
+        const newPhotos = await readFilesAsDataUrls(photosInput.files, 6 - photos.length);
+        photos = photos.concat(newPhotos);
+      }
+      const payload = {
+        clientId: clientIdVal,
+        equipmentId: val('fSvcEquipment') || null,
+        type: val('fSvcType'),
+        status: val('fSvcStatus'),
+        date: val('fSvcDate') || todayISO(),
+        value: Number(val('fSvcValue') || 0),
+        description: val('fSvcDesc').trim(),
+        materials: val('fSvcMaterials').trim(),
+        notes: val('fSvcNotes').trim(),
+        photos
+      };
+      if(isEdit){ Object.assign(s, payload); }
+      else { db.services.push({ id: uid(), code: nextServiceCode(), createdAt: nowISO(), ...payload }); }
+      saveDB(); closeModal(); render();
+      if(currentScreen === 'client-detail' && currentClientId) renderClientDetail();
+      showToast(isEdit ? 'Serviço atualizado.' : 'Serviço registrado.', 'success');
+    };
+  }
+
+  function removeServicePhoto(serviceId, index){
+    const s = db.services.find(x=>x.id===serviceId); if(!s) return;
+    s.photos = (s.photos||[]).filter((_,i)=>i!==index);
+    saveDB();
+    openServiceModal(serviceId);
+    showToast('Foto removida.', 'success');
+  }
+
+  function readFilesAsDataUrls(fileList, maxCount=4){
+    const files = Array.from(fileList || []).slice(0, Math.max(0,maxCount));
+    return Promise.all(files.map(file => new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    }))).then(list => list.filter(Boolean));
+  }
+
+  function deleteService(id){
+    const s = db.services.find(x=>x.id===id); if(!s) return;
+    if(!confirmDialog('Excluir este serviço?')) return;
+    db.services = db.services.filter(x=>x.id!==id);
+    saveDB(); render();
+    if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+    showToast('Serviço excluído.', 'success');
+  }
+
+  function openNoteModal(noteId=null, presetClientId=null, preset={}){
+    const n = noteId ? db.notes.find(x=>x.id===noteId) : null;
+    const isEdit = !!n;
+    const clientOptions = `<option value="">Sem vínculo</option>` + db.clients.map(c => `<option value="${c.id}" ${(n?.clientId||presetClientId||'')===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+    openModal({
+      title: isEdit ? 'Editar anotação' : 'Nova anotação',
+      subtitle: 'Guarde observações técnicas, medições, senhas e lembretes.',
+      content: `
+        <div class="form-grid">
+          <div class="field full"><label>Título *</label><input class="input" id="fNoteTitle" value="${esc(n?.title || preset.title || '')}" placeholder="Ex.: Medição sala - João"></div>
+          <div class="field"><label>Categoria</label>
+            <select class="input" id="fNoteCategory">
+              ${['Medição','Cliente','Orçamento','Instalação','Manutenção','Garantia','Geral'].map(c=>`<option ${(n?.category||preset.category||'Geral')===c?'selected':''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Cliente vinculado</label><select class="input" id="fNoteClient">${clientOptions}</select></div>
+          <div class="field full"><label>Conteúdo</label><textarea class="input" id="fNoteBody" style="min-height:180px" placeholder="Escreva sua anotação...">${esc(n?.body || preset.body || '')}</textarea></div>
+          <div class="field full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="fNoteFav" ${n?.favorite?'checked':''}> Marcar como favorita</label></div>
+        </div>`,
+      actions: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteNoteModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveNote"><i data-lucide="save"></i>Salvar anotação</button>`
+    });
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteNoteModal').onclick = () => { closeModal(); deleteNote(n.id); };
+    document.getElementById('btnSaveNote').onclick = () => {
+      const title = val('fNoteTitle').trim();
+      if(!title){ showToast('Informe o título da anotação.', 'error'); return; }
+      const payload = {
+        title,
+        category: val('fNoteCategory'),
+        clientId: val('fNoteClient') || null,
+        body: val('fNoteBody').trim(),
+        favorite: checked('fNoteFav'),
+        updatedAt: nowISO()
+      };
+      if(isEdit) Object.assign(n, payload);
+      else db.notes.push({ id: uid(), createdAt: nowISO(), ...payload });
+      saveDB(); closeModal(); render();
+      if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+      showToast(isEdit ? 'Anotação atualizada.' : 'Anotação criada.', 'success');
+    };
+  }
+  function deleteNote(id){
+    if(!confirmDialog('Excluir esta anotação?')) return;
+    db.notes = db.notes.filter(n=>n.id!==id);
+    saveDB(); render();
+    if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+    showToast('Anotação excluída.', 'success');
+  }
+
+  function openAgendaModal(agendaId=null, presetDate=null){
+    const a = agendaId ? db.agenda.find(x=>x.id===agendaId) : null;
+    const isEdit = !!a;
+    const clientOptions = `<option value="">Sem cliente vinculado</option>` + db.clients.map(c => `<option value="${c.id}" ${a?.clientId===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+    openModal({
+      title: isEdit ? 'Editar compromisso' : 'Novo compromisso',
+      subtitle: 'Agende instalações, manutenções, visitas ou retornos.',
+      content: `
+        <div class="form-grid">
+          <div class="field full"><label>Título *</label><input class="input" id="fAgTitle" value="${esc(a?.title)}" placeholder="Ex.: Instalação 12.000 BTUs"></div>
+          <div class="field"><label>Tipo</label><select class="input" id="fAgType">${['Instalação','Manutenção','Visita técnica','Retorno','Preventiva','Outro'].map(t=>`<option ${(a?.type||'Instalação')===t?'selected':''}>${t}</option>`).join('')}</select></div>
+          <div class="field"><label>Status</label><select class="input" id="fAgStatus">${['Pendente','Confirmado','Concluído','Cancelado'].map(t=>`<option ${(a?.status||'Pendente')===t?'selected':''}>${t}</option>`).join('')}</select></div>
+          <div class="field"><label>Data</label><input class="input" id="fAgDate" type="date" value="${esc((a?.date || presetDate || todayISO()).slice(0,10))}"></div>
+          <div class="field"><label>Hora</label><input class="input" id="fAgTime" type="time" value="${esc(a?.time || '')}"></div>
+          <div class="field full"><label>Cliente</label><select class="input" id="fAgClient">${clientOptions}</select></div>
+          <div class="field full"><label>Local / endereço</label><input class="input" id="fAgLocation" value="${esc(a?.location || '')}" placeholder="Endereço do atendimento"></div>
+          <div class="field full"><label>Observações</label><textarea class="input" id="fAgNotes" style="min-height:90px">${esc(a?.notes || '')}</textarea></div>
+        </div>`,
+      actions: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteAgModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveAg"><i data-lucide="save"></i>Salvar compromisso</button>`
+    });
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteAgModal').onclick = () => { closeModal(); deleteAgenda(a.id); };
+    document.getElementById('fAgClient').addEventListener('change', (e) => {
+      const c = getClient(e.target.value);
+      if(c && !val('fAgLocation').trim()) document.getElementById('fAgLocation').value = [c.address,c.city].filter(Boolean).join(', ');
+    });
+    document.getElementById('btnSaveAg').onclick = () => {
+      const title = val('fAgTitle').trim();
+      if(!title){ showToast('Informe o título do compromisso.', 'error'); return; }
+      const payload = {
+        title,
+        type: val('fAgType'),
+        status: val('fAgStatus'),
+        date: val('fAgDate') || todayISO(),
+        time: val('fAgTime') || '',
+        clientId: val('fAgClient') || null,
+        location: val('fAgLocation').trim(),
+        notes: val('fAgNotes').trim()
+      };
+      if(isEdit) Object.assign(a, payload); else db.agenda.push({ id: uid(), createdAt: nowISO(), ...payload });
+      saveDB(); closeModal(); render(); showToast(isEdit ? 'Compromisso atualizado.' : 'Compromisso criado.', 'success');
+    };
+  }
+  function deleteAgenda(id){
+    if(!confirmDialog('Excluir este compromisso?')) return;
+    db.agenda = db.agenda.filter(a=>a.id!==id);
+    saveDB(); render(); showToast('Compromisso excluído.', 'success');
+  }
+
+  function openBudgetModal(budgetId=null, presetClientId=null){
+    const b = budgetId ? db.budgets.find(x=>x.id===budgetId) : null;
+    const isEdit = !!b;
+    const clientOptions = `<option value="">Selecione...</option>` + db.clients.map(c => `<option value="${c.id}" ${(b?.clientId||presetClientId||'')===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+    openModal({
+      title: isEdit ? 'Editar orçamento' : 'Novo orçamento',
+      subtitle: 'Controle valores de serviço, materiais e pagamento.',
+      content: `
+        <div class="form-grid">
+          <div class="field"><label>Cliente *</label><select class="input" id="fBudClient">${clientOptions}</select></div>
+          <div class="field"><label>Data</label><input class="input" id="fBudDate" type="date" value="${esc((b?.date||todayISO()).slice(0,10))}"></div>
+          <div class="field full"><label>Descrição</label><input class="input" id="fBudDesc" value="${esc(b?.description || '')}" placeholder="Ex.: Instalação + material"></div>
+          <div class="field"><label>Mão de obra (R$)</label><input class="input" id="fBudLabor" type="number" step="0.01" min="0" value="${esc(b?.labor ?? 0)}"></div>
+          <div class="field"><label>Materiais (R$)</label><input class="input" id="fBudMaterials" type="number" step="0.01" min="0" value="${esc(b?.materials ?? 0)}"></div>
+          <div class="field"><label>Valor total (R$)</label><input class="input" id="fBudTotal" type="number" step="0.01" min="0" value="${esc(b?.total ?? 0)}"></div>
+          <div class="field"><label>Valor pago (R$)</label><input class="input" id="fBudPaid" type="number" step="0.01" min="0" value="${esc(b?.paid ?? 0)}"></div>
+          <div class="field"><label>Status</label><select class="input" id="fBudStatus">${['Pendente','Aprovado','Pago','Cancelado'].map(s=>`<option ${(b?.status||'Pendente')===s?'selected':''}>${s}</option>`).join('')}</select></div>
+          <div class="field"><label>Forma de pagamento</label><input class="input" id="fBudPayMethod" value="${esc(b?.paymentMethod || '')}" placeholder="Pix, cartão, dinheiro..."></div>
+          <div class="field full"><label>Observações</label><textarea class="input" id="fBudNotes" style="min-height:90px">${esc(b?.notes || '')}</textarea></div>
+        </div>`,
+      actions: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteBudModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveBud"><i data-lucide="save"></i>Salvar orçamento</button>`
+    });
+    const recalc = () => {
+      const labor = Number(val('fBudLabor')||0);
+      const materials = Number(val('fBudMaterials')||0);
+      const totalEl = document.getElementById('fBudTotal');
+      if(document.activeElement !== totalEl || !totalEl.dataset.touched){
+        totalEl.value = (labor + materials).toFixed(2);
+      }
+      const total = Number(val('fBudTotal')||0);
+      const paid = Number(val('fBudPaid')||0);
+      const status = document.getElementById('fBudStatus');
+      if(paid <= 0 && status.value === 'Pago') status.value = 'Pendente';
+      if(paid >= total && total > 0) status.value = 'Pago';
+      else if(paid > 0 && paid < total && status.value === 'Pago') status.value = 'Aprovado';
+    };
+    ['fBudLabor','fBudMaterials','fBudPaid'].forEach(id => document.getElementById(id).addEventListener('input', recalc));
+    document.getElementById('fBudTotal').addEventListener('input', () => { document.getElementById('fBudTotal').dataset.touched = '1'; });
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteBudModal').onclick = () => { closeModal(); deleteBudget(b.id); };
+    document.getElementById('btnSaveBud').onclick = () => {
+      const clientId = val('fBudClient');
+      if(!clientId){ showToast('Selecione um cliente.', 'error'); return; }
+      const total = Number(val('fBudTotal')||0);
+      const paid = Number(val('fBudPaid')||0);
+      let status = val('fBudStatus');
+      if(total > 0 && paid >= total) status = 'Pago';
+      const payload = {
+        clientId,
+        date: val('fBudDate') || todayISO(),
+        description: val('fBudDesc').trim(),
+        labor: Number(val('fBudLabor')||0),
+        materials: Number(val('fBudMaterials')||0),
+        total,
+        paid,
+        status,
+        paymentMethod: val('fBudPayMethod').trim(),
+        notes: val('fBudNotes').trim()
+      };
+      if(isEdit) Object.assign(b, payload); else db.budgets.push({ id: uid(), createdAt: nowISO(), ...payload });
+      saveDB(); closeModal(); render();
+      if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+      showToast(isEdit ? 'Orçamento atualizado.' : 'Orçamento criado.', 'success');
+    };
+  }
+  function deleteBudget(id){
+    if(!confirmDialog('Excluir este orçamento?')) return;
+    db.budgets = db.budgets.filter(b=>b.id!==id);
+    saveDB(); render();
+    if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+    showToast('Orçamento excluído.', 'success');
+  }
+
+  /* ---------- Helpers ---------- */
+  function getClient(id){ return db.clients.find(c => c.id === id) || null; }
+  function getEquipment(clientId, equipmentId){
+    const c = getClient(clientId);
+    if(!c) return null;
+    return (c.equipments || []).find(e => e.id === equipmentId) || null;
+  }
+  function equipmentShort(eq){ if(!eq) return ''; return [eq.brand, eq.model, eq.btus ? (eq.btus + ' BTUs') : ''].filter(Boolean).join(' '); }
+  function serviceIcon(type=''){
+    const t = (type||'').toLowerCase();
+    if(t.includes('instala')) return 'hard-hat';
+    if(t.includes('higien')) return 'sparkles';
+    if(t.includes('prevent')) return 'shield-check';
+    if(t.includes('corret')) return 'wrench';
+    if(t.includes('gás') || t.includes('gas')) return 'cylinder';
+    if(t.includes('peça')) return 'package';
+    if(t.includes('dreno')) return 'droplets';
+    if(t.includes('desinstala')) return 'package-minus';
+    if(t.includes('visita')) return 'map-pin';
+    return 'clipboard-list';
+  }
+  function statusPill(status=''){
+    const s = status || 'Pendente';
+    const map = {
+      'Concluído': 'green',
+      'Pago': 'green',
+      'Aprovado': 'blue',
+      'Confirmado': 'blue',
+      'Em andamento': 'amber',
+      'Pendente': 'amber',
+      'Cancelado': 'red'
+    };
+    const cls = map[s] || 'gray';
+    return `<span class="pill ${cls}">${escapeHtml(s)}</span>`;
+  }
+  function iconForCategory(cat=''){
+    const c = (cat||'').toLowerCase();
+    if(c.includes('dren')) return 'droplets';
+    if(c.includes('instala')) return 'air-vent';
+    if(c.includes('ferrament')) return 'wrench';
+    if(c.includes('component')) return 'cpu';
+    return 'book-open';
+  }
+  function sortByDateDesc(list, key='date'){
+    return list.slice().sort((a,b) => String(b[key]||'').localeCompare(String(a[key]||'')));
+  }
+  function sortByDateAsc(list, key='date'){
+    return list.slice().sort((a,b) => String(a[key]||'').localeCompare(String(b[key]||'')));
+  }
+  function emptyState(icon, title, text, actionHtml=''){
+    return `
+      <div class="empty">
+        <div class="empty-icon"><i data-lucide="${icon}"></i></div>
+        <div class="empty-title">${escapeHtml(title)}</div>
+        <div class="empty-text">${escapeHtml(text)}</div>
+        ${actionHtml ? `<div style="margin-top:8px">${actionHtml}</div>` : ''}
+      </div>`;
+  }
+  function refreshIcons(){
+    if(window.lucide && typeof window.lucide.createIcons === 'function'){
+      window.lucide.createIcons();
+    }
+  }
+  function showToast(message, type='info'){
+    const wrap = document.getElementById('toastWrap');
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    const icon = type==='success' ? 'check-circle-2' : type==='error' ? 'alert-circle' : 'info';
+    t.innerHTML = `<i data-lucide="${icon}"></i><div>${escapeHtml(message)}</div>`;
+    wrap.appendChild(t);
+    refreshIcons();
+    setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateY(8px)'; setTimeout(()=>t.remove(), 220); }, 2600);
+  }
+
+  /* ---------- Screen / Render ---------- */
+  function showScreen(name){
+    currentScreen = name;
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+    document.querySelectorAll('[data-screen]').forEach(btn => {
+      if(btn.classList.contains('nav-btn') || btn.classList.contains('side-link')){
+        btn.classList.toggle('active', btn.dataset.screen === name);
+      }
+    });
+    const titles = {
+      home: ['Painel principal','Visão geral do seu negócio'],
+      clients: ['Clientes','Cadastro e histórico de clientes'],
+      'client-detail': ['Detalhes do cliente','Equipamentos e histórico'],
+      services: ['Serviços','Ordens de serviço e atendimentos'],
+      library: ['Biblioteca técnica','Manuais visuais e referência de campo'],
+      'library-detail': ['Manual técnico','Detalhes com imagem e diagrama'],
+      notes: ['Anotações','Lembretes e observações técnicas'],
+      agenda: ['Agenda','Compromissos e planejamento'],
+      finance: ['Financeiro','Orçamentos e pagamentos'],
+      route: ['Rotas & GPS','Mapa, distância e deslocamento'],
+      settings: ['Configurações','Perfil e dados do app']
+    };
+    const t = titles[name] || ['ClimaPro',''];
+    document.getElementById('pageTitle').textContent = t[0];
+    document.getElementById('pageSubtitle').textContent = t[1];
+
+    const fab = document.getElementById('fab');
+    fab.className = 'fab';
+    fab.onclick = null;
+    if(name === 'clients'){ fab.classList.add('show'); fab.onclick = () => openClientModal(); }
+    else if(name === 'services'){ fab.classList.add('show'); fab.onclick = () => openServiceModal(); }
+    else if(name === 'notes'){ fab.classList.add('show'); fab.onclick = () => openNoteModal(); }
+    else if(name === 'agenda'){ fab.classList.add('show'); fab.onclick = () => openAgendaModal(); }
+    else if(name === 'finance'){ fab.classList.add('show'); fab.onclick = () => openBudgetModal(); }
+    else if(name === 'client-detail' && currentClientId){ fab.classList.add('show'); fab.onclick = () => openEquipmentModal(currentClientId); }
+
+    render();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function render(){
+    renderHome();
+    if(currentScreen === 'clients') renderClients();
+    if(currentScreen === 'client-detail') renderClientDetail();
+    if(currentScreen === 'services') renderServices();
+    if(currentScreen === 'library') renderLibrary();
+    if(currentScreen === 'library-detail') renderLibraryDetail();
+    if(currentScreen === 'notes') renderNotes();
+    if(currentScreen === 'agenda') renderAgenda();
+    if(currentScreen === 'finance') renderFinance();
+    if(currentScreen === 'route') renderRoutePage();
+    if(currentScreen === 'settings') renderSettings();
+    refreshIcons();
+  }
+
+  /* ---------- Events / Init ---------- */
+  function bindEvents(){
+    // navigation
+    document.querySelectorAll('[data-screen]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const screen = el.dataset.screen;
+        if(!screen) return;
+        e.preventDefault();
+        showScreen(screen);
+      });
+    });
+    document.querySelectorAll('[data-action]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const action = el.dataset.action;
+        if(!action) return;
+        if(action === 'new-client'){ openClientModal(); }
+        if(action === 'new-service'){ openServiceModal(); }
+        if(action === 'new-note'){ openNoteModal(); }
+      });
+    });
+
+    // back buttons
+    document.getElementById('backToClients').addEventListener('click', ()=>showScreen('clients'));
+    document.getElementById('backToLibrary').addEventListener('click', ()=>showScreen('library'));
+
+    // header
+    document.getElementById('btnOpenSearch').addEventListener('click', ()=>openGlobalSearch(''));
+    document.getElementById('btnQuickAdd').addEventListener('click', ()=>openQuickAdd());
+    document.getElementById('closeSearch').addEventListener('click', closeGlobalSearch);
+    document.getElementById('searchOverlay').addEventListener('click', (e)=>{ if(e.target.id==='searchOverlay') closeGlobalSearch(); });
+    document.getElementById('globalSearchInput').addEventListener('input', (e)=>renderGlobalSearch(e.target.value));
+
+    // modal close
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', (e)=>{ if(e.target.id==='modalOverlay') closeModal(); });
+
+    // filters/searches
+    document.getElementById('clientSearch').addEventListener('input', renderClients);
+    document.getElementById('clientSort').addEventListener('change', renderClients);
+    document.getElementById('serviceSearch').addEventListener('input', renderServices);
+    document.getElementById('serviceTypeFilter').addEventListener('change', renderServices);
+    document.getElementById('serviceStatusFilter').addEventListener('change', renderServices);
+    document.getElementById('librarySearch').addEventListener('input', renderLibrary);
+    document.getElementById('notesSearch').addEventListener('input', renderNotes);
+    document.getElementById('notesCategoryFilter').addEventListener('change', renderNotes);
+    document.getElementById('agendaSearch').addEventListener('input', renderAgenda);
+    document.getElementById('agendaTypeFilter').addEventListener('change', renderAgenda);
+    document.getElementById('agendaStatusFilter').addEventListener('change', renderAgenda);
+    document.getElementById('financeSearch').addEventListener('input', renderFinance);
+    document.getElementById('financeStatusFilter').addEventListener('change', renderFinance);
+
+    // top buttons
+    document.getElementById('btnNewClient').addEventListener('click', ()=>openClientModal());
+    document.getElementById('btnNewService').addEventListener('click', ()=>openServiceModal());
+    document.getElementById('btnNewNote').addEventListener('click', ()=>openNoteModal());
+    document.getElementById('btnNewAgenda').addEventListener('click', ()=>openAgendaModal());
+    document.getElementById('btnNewBudget').addEventListener('click', ()=>openBudgetModal());
+    document.getElementById('btnAddServiceFromClient').addEventListener('click', ()=>{ if(currentClientId) openServiceModal(null, currentClientId); });
+
+    // home shortcuts
+    document.getElementById('goToAgendaFromHome').addEventListener('click', ()=>showScreen('agenda'));
+    document.getElementById('goToServicesFromHome').addEventListener('click', ()=>showScreen('services'));
+
+    // settings
+    document.getElementById('btnSaveSettings').addEventListener('click', saveSettingsFromForm);
+    document.getElementById('btnExportData').addEventListener('click', exportBackup);
+    document.getElementById('importFile').addEventListener('change', (e)=>{ importBackup(e.target.files[0]); e.target.value=''; });
+    document.getElementById('btnResetDemo').addEventListener('click', reloadDemoData);
+    document.getElementById('btnClearAll').addEventListener('click', clearAllData);
+
+    // routes
+    document.getElementById('btnUseMyLocation').addEventListener('click', useCurrentLocationAsOrigin);
+    document.getElementById('btnRouteFromClient').addEventListener('click', fillDestinationFromClient);
+    document.getElementById('btnCalcRoute').addEventListener('click', calculateRoute);
+    document.getElementById('btnOpenGoogleMaps').addEventListener('click', ()=>openInMaps('google'));
+    document.getElementById('btnOpenWaze').addEventListener('click', ()=>openInMaps('waze'));
+    document.getElementById('btnPlanDayRoute').addEventListener('click', planDayRoute);
+    document.getElementById('routeClientSelect').addEventListener('change', () => { updateClientRouteLinks(); });
+    document.getElementById('routeDestination').addEventListener('input', () => { routeDestination = null; updateClientRouteLinks(); });
+    document.getElementById('routeOrigin').addEventListener('input', () => { if(!/minha localiza/i.test(val('routeOrigin'))) routeOrigin = null; });
+
+    // modal esc
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){
+        closeModal();
+        closeGlobalSearch();
+      }
+    });
+  }
+
+  function openQuickAdd(){
+    openModal({
+      title: 'Ação rápida',
+      subtitle: 'Escolha o que deseja criar.',
+      content: `
+        <div class="list">
+          <div class="list-item clickable" onclick="closeModal(); openClientModal()">
+            <div class="li-icon"><i data-lucide="user-plus"></i></div>
+            <div class="li-body"><div class="li-title">Novo cliente</div><div class="li-sub">Cadastrar cliente e endereço</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item clickable" onclick="closeModal(); openServiceModal()">
+            <div class="li-icon blue"><i data-lucide="clipboard-plus"></i></div>
+            <div class="li-body"><div class="li-title">Novo serviço</div><div class="li-sub">Registrar atendimento/OS</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item clickable" onclick="closeModal(); openNoteModal()">
+            <div class="li-icon amber"><i data-lucide="notebook-pen"></i></div>
+            <div class="li-body"><div class="li-title">Nova anotação</div><div class="li-sub">Salvar observação técnica</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item clickable" onclick="closeModal(); openAgendaModal()">
+            <div class="li-icon cyan"><i data-lucide="calendar-plus"></i></div>
+            <div class="li-body"><div class="li-title">Novo compromisso</div><div class="li-sub">Agendar visita ou manutenção</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item clickable" onclick="closeModal(); openBudgetModal()">
+            <div class="li-icon green"><i data-lucide="wallet"></i></div>
+            <div class="li-body"><div class="li-title">Novo orçamento</div><div class="li-sub">Registrar valores e pagamento</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+        </div>`,
+      actions: `<div style="flex:1"></div><button class="btn btn-secondary" id="btnCancelModal">Fechar</button>`
+    });
+    document.getElementById('btnCancelModal').onclick = closeModal;
+  }
+
+  function init(){
+    bindEvents();
+    render();
+    // prefill route base
+    const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
+    if(base) document.getElementById('routeOrigin').value = base;
+    // if URL hash
+    const hash = (location.hash || '').replace('#','');
+    const allowed = ['home','clients','services','library','notes','agenda','finance','route','settings'];
+    if(allowed.includes(hash)) showScreen(hash);
+    else showScreen('home');
+    refreshIcons();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
