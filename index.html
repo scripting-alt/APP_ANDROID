@@ -80,8 +80,25 @@
       display:flex;align-items:center;justify-content:center;color:#062133;box-shadow:0 8px 20px rgba(57,184,255,.28);
     }
     .brand-mark svg,.brand-mark i{width:20px;height:20px;display:block}
-    i[data-lucide]{display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle}
-    i[data-lucide] svg,svg.lucide{width:1em;height:1em;display:block}
+    .lucide-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle;flex:0 0 auto}
+    .lucide-icon svg{width:20px;height:20px;display:block}
+    /* size overrides for contexts */
+    .stat-icon .lucide-icon svg,.stat-icon svg{width:24px;height:24px}
+    .qb-icon .lucide-icon svg,.qb-icon svg{width:22px;height:22px}
+    .li-icon .lucide-icon svg,.li-icon svg{width:20px;height:20px}
+    .menu-card .mc-icon .lucide-icon svg,.menu-card .mc-icon svg{width:22px;height:22px}
+    .empty-icon .lucide-icon svg,.empty-icon svg{width:30px;height:30px}
+    .nav-btn .lucide-icon svg,.nav-btn svg,.nav-btn i{width:22px;height:22px}
+    .rail-btn .lucide-icon svg,.rail-btn svg,.rail-btn i{width:22px;height:22px}
+    .icon-btn .lucide-icon svg,.icon-btn svg,.icon-btn i{width:20px;height:20px}
+    .search-icon .lucide-icon svg,.search-icon svg{width:18px;height:18px}
+    .lib-cat-icon .lucide-icon svg,.lib-cat-icon svg{width:22px;height:22px}
+    .btn .lucide-icon svg,.btn svg{width:18px;height:18px}
+    .detail-line .lucide-icon svg,.detail-line svg{width:15px;height:15px}
+    .stat-meta .lucide-icon svg,.stat-meta svg{width:13px;height:13px}
+    .chip .lucide-icon svg,.chip svg{width:13px;height:13px}
+    .chevron .lucide-icon svg,.chevron svg{width:18px;height:18px}
+    .note-actions .lucide-icon svg,.note-actions svg,.mini-btn .lucide-icon svg,.mini-btn svg{width:16px;height:16px}
     .brand span em{color:var(--primary);font-style:normal}
     .brand-sub{font-size:10px;color:var(--text-dim);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
     .page-title-wrap{min-width:0}
@@ -437,18 +454,24 @@
     @media (orientation:portrait){
       body{overflow-x:hidden}
     }
-    .rotate-notice{display:none !important}
+    /* portrait-only on small touch devices: show a gentle notice via JS-free CSS */
+    #rotateNotice{display:none}
     @media (max-width: 900px) and (orientation: landscape) and (pointer: coarse){
-      .rotate-notice{display:flex !important;position:fixed;inset:0;z-index:9999;background:#0f151d;color:#e6edf5;align-items:center;justify-content:center;text-align:center;padding:24px;flex-direction:column;gap:14px}
-      .rotate-notice .icon{width:64px;height:64px;border-radius:18px;background:rgba(57,184,255,.12);color:#7fd3ff;display:flex;align-items:center;justify-content:center}
-      .rotate-notice .icon svg{width:32px;height:32px}
-      .rotate-notice h2{font-size:20px;font-weight:800}
-      .rotate-notice p{font-size:13px;color:#9fb0c2;max-width:280px;line-height:1.6}
-      .app{display:none !important}
+      #rotateNotice{display:flex;position:fixed;inset:0;z-index:9999;background:#0f151d;color:#e6edf5;align-items:center;justify-content:center;text-align:center;padding:24px;flex-direction:column;gap:14px}
+      #rotateNotice .icon{width:64px;height:64px;border-radius:18px;background:rgba(57,184,255,.12);color:#7fd3ff;display:flex;align-items:center;justify-content:center}
+      #rotateNotice .icon svg{width:32px;height:32px}
+      #rotateNotice h2{font-size:20px;font-weight:800}
+      #rotateNotice p{font-size:13px;color:#9fb0c2;max-width:280px;line-height:1.6}
+      .app{filter:blur(2px);pointer-events:none;user-select:none}
     }
   </style>
 </head>
 <body>
+  <div id="rotateNotice">
+    <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg></div>
+    <h2>Use em modo retrato</h2>
+    <p>O ClimaPro foi otimizado para celular na vertical. Gire o aparelho para continuar.</p>
+  </div>
   <div class="app" id="app">
     <header class="topbar">
       <div class="topbar-left">
@@ -1614,8 +1637,8 @@
   function refreshIcons(root=document){
     root.querySelectorAll('[data-lucide]').forEach(el => {
       const name = el.getAttribute('data-lucide');
-      const inner = ICON_PATHS[name] || '<circle cx="12" cy="12" r="4"/>';
-      el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%" aria-hidden="true" focusable="false">' + inner + '</svg>';
+      const inner = ICON_PATHS[name] || '<circle cx="12" cy="12" r="3"/>';
+      el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
       el.classList.add('lucide-icon');
       el.removeAttribute('data-lucide');
     });
@@ -3916,277 +3939,3 @@
     showToast('Orçamento excluído.', 'success');
   }
 
-  /* ---------- Helpers ---------- */
-  function getClient(id){ return db.clients.find(c => c.id === id) || null; }
-  function getEquipment(clientId, equipmentId){
-    const c = getClient(clientId);
-    if(!c) return null;
-    return (c.equipments || []).find(e => e.id === equipmentId) || null;
-  }
-  function equipmentShort(eq){ if(!eq) return ''; return [eq.brand, eq.model, eq.btus ? (eq.btus + ' BTUs') : ''].filter(Boolean).join(' '); }
-  function serviceIcon(type=''){
-    const t = (type||'').toLowerCase();
-    if(t.includes('instala')) return 'hard-hat';
-    if(t.includes('higien')) return 'sparkles';
-    if(t.includes('prevent')) return 'shield-check';
-    if(t.includes('corret')) return 'wrench';
-    if(t.includes('gás') || t.includes('gas')) return 'cylinder';
-    if(t.includes('peça')) return 'package';
-    if(t.includes('dreno')) return 'droplets';
-    if(t.includes('desinstala')) return 'package-minus';
-    if(t.includes('visita')) return 'map-pin';
-    return 'clipboard-list';
-  }
-  function statusPill(status=''){
-    const s = status || 'Pendente';
-    const map = {
-      'Concluído': 'green',
-      'Pago': 'green',
-      'Aprovado': 'blue',
-      'Confirmado': 'blue',
-      'Em andamento': 'amber',
-      'Pendente': 'amber',
-      'Cancelado': 'red'
-    };
-    const cls = map[s] || 'gray';
-    return `<span class="pill ${cls}">${escapeHtml(s)}</span>`;
-  }
-  function iconForCategory(cat=''){
-    const c = (cat||'').toLowerCase();
-    if(c.includes('dren')) return 'droplets';
-    if(c.includes('instala')) return 'air-vent';
-    if(c.includes('ferrament')) return 'wrench';
-    if(c.includes('component')) return 'cpu';
-    return 'book-open';
-  }
-  function sortByDateDesc(list, key='date'){
-    return list.slice().sort((a,b) => String(b[key]||'').localeCompare(String(a[key]||'')));
-  }
-  function sortByDateAsc(list, key='date'){
-    return list.slice().sort((a,b) => String(a[key]||'').localeCompare(String(b[key]||'')));
-  }
-  function emptyState(icon, title, text, actionHtml=''){
-    return `
-      <div class="empty">
-        <div class="empty-icon"><i data-lucide="${icon}"></i></div>
-        <div class="empty-title">${escapeHtml(title)}</div>
-        <div class="empty-text">${escapeHtml(text)}</div>
-        ${actionHtml ? `<div style="margin-top:8px">${actionHtml}</div>` : ''}
-      </div>`;
-  }
-  function refreshIcons(){
-    if(window.lucide && typeof window.lucide.createIcons === 'function'){
-      window.lucide.createIcons();
-    }
-  }
-  function showToast(message, type='info'){
-    const wrap = document.getElementById('toastWrap');
-    const t = document.createElement('div');
-    t.className = `toast ${type}`;
-    const icon = type==='success' ? 'check-circle-2' : type==='error' ? 'alert-circle' : 'info';
-    t.innerHTML = `<i data-lucide="${icon}"></i><div>${escapeHtml(message)}</div>`;
-    wrap.appendChild(t);
-    refreshIcons();
-    setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateY(8px)'; setTimeout(()=>t.remove(), 220); }, 2600);
-  }
-
-  /* ---------- Screen / Render ---------- */
-  function showScreen(name){
-    currentScreen = name;
-    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
-    document.querySelectorAll('[data-screen]').forEach(btn => {
-      if(btn.classList.contains('nav-btn') || btn.classList.contains('side-link')){
-        btn.classList.toggle('active', btn.dataset.screen === name);
-      }
-    });
-    const titles = {
-      home: ['Painel principal','Visão geral do seu negócio'],
-      clients: ['Clientes','Cadastro e histórico de clientes'],
-      'client-detail': ['Detalhes do cliente','Equipamentos e histórico'],
-      services: ['Serviços','Ordens de serviço e atendimentos'],
-      library: ['Biblioteca técnica','Manuais visuais e referência de campo'],
-      'library-detail': ['Manual técnico','Detalhes com imagem e diagrama'],
-      notes: ['Anotações','Lembretes e observações técnicas'],
-      agenda: ['Agenda','Compromissos e planejamento'],
-      finance: ['Financeiro','Orçamentos e pagamentos'],
-      route: ['Rotas & GPS','Mapa, distância e deslocamento'],
-      settings: ['Configurações','Perfil e dados do app']
-    };
-    const t = titles[name] || ['ClimaPro',''];
-    document.getElementById('pageTitle').textContent = t[0];
-    document.getElementById('pageSubtitle').textContent = t[1];
-
-    const fab = document.getElementById('fab');
-    fab.className = 'fab';
-    fab.onclick = null;
-    if(name === 'clients'){ fab.classList.add('show'); fab.onclick = () => openClientModal(); }
-    else if(name === 'services'){ fab.classList.add('show'); fab.onclick = () => openServiceModal(); }
-    else if(name === 'notes'){ fab.classList.add('show'); fab.onclick = () => openNoteModal(); }
-    else if(name === 'agenda'){ fab.classList.add('show'); fab.onclick = () => openAgendaModal(); }
-    else if(name === 'finance'){ fab.classList.add('show'); fab.onclick = () => openBudgetModal(); }
-    else if(name === 'client-detail' && currentClientId){ fab.classList.add('show'); fab.onclick = () => openEquipmentModal(currentClientId); }
-
-    render();
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
-
-  function render(){
-    renderHome();
-    if(currentScreen === 'clients') renderClients();
-    if(currentScreen === 'client-detail') renderClientDetail();
-    if(currentScreen === 'services') renderServices();
-    if(currentScreen === 'library') renderLibrary();
-    if(currentScreen === 'library-detail') renderLibraryDetail();
-    if(currentScreen === 'notes') renderNotes();
-    if(currentScreen === 'agenda') renderAgenda();
-    if(currentScreen === 'finance') renderFinance();
-    if(currentScreen === 'route') renderRoutePage();
-    if(currentScreen === 'settings') renderSettings();
-    refreshIcons();
-  }
-
-  /* ---------- Events / Init ---------- */
-  function bindEvents(){
-    // navigation
-    document.querySelectorAll('[data-screen]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        const screen = el.dataset.screen;
-        if(!screen) return;
-        e.preventDefault();
-        showScreen(screen);
-      });
-    });
-    document.querySelectorAll('[data-action]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        const action = el.dataset.action;
-        if(!action) return;
-        if(action === 'new-client'){ openClientModal(); }
-        if(action === 'new-service'){ openServiceModal(); }
-        if(action === 'new-note'){ openNoteModal(); }
-      });
-    });
-
-    // back buttons
-    document.getElementById('backToClients').addEventListener('click', ()=>showScreen('clients'));
-    document.getElementById('backToLibrary').addEventListener('click', ()=>showScreen('library'));
-
-    // header
-    document.getElementById('btnOpenSearch').addEventListener('click', ()=>openGlobalSearch(''));
-    document.getElementById('btnQuickAdd').addEventListener('click', ()=>openQuickAdd());
-    document.getElementById('closeSearch').addEventListener('click', closeGlobalSearch);
-    document.getElementById('searchOverlay').addEventListener('click', (e)=>{ if(e.target.id==='searchOverlay') closeGlobalSearch(); });
-    document.getElementById('globalSearchInput').addEventListener('input', (e)=>renderGlobalSearch(e.target.value));
-
-    // modal close
-    document.getElementById('closeModal').addEventListener('click', closeModal);
-    document.getElementById('modalOverlay').addEventListener('click', (e)=>{ if(e.target.id==='modalOverlay') closeModal(); });
-
-    // filters/searches
-    document.getElementById('clientSearch').addEventListener('input', renderClients);
-    document.getElementById('clientSort').addEventListener('change', renderClients);
-    document.getElementById('serviceSearch').addEventListener('input', renderServices);
-    document.getElementById('serviceTypeFilter').addEventListener('change', renderServices);
-    document.getElementById('serviceStatusFilter').addEventListener('change', renderServices);
-    document.getElementById('librarySearch').addEventListener('input', renderLibrary);
-    document.getElementById('notesSearch').addEventListener('input', renderNotes);
-    document.getElementById('notesCategoryFilter').addEventListener('change', renderNotes);
-    document.getElementById('agendaSearch').addEventListener('input', renderAgenda);
-    document.getElementById('agendaTypeFilter').addEventListener('change', renderAgenda);
-    document.getElementById('agendaStatusFilter').addEventListener('change', renderAgenda);
-    document.getElementById('financeSearch').addEventListener('input', renderFinance);
-    document.getElementById('financeStatusFilter').addEventListener('change', renderFinance);
-
-    // top buttons
-    document.getElementById('btnNewClient').addEventListener('click', ()=>openClientModal());
-    document.getElementById('btnNewService').addEventListener('click', ()=>openServiceModal());
-    document.getElementById('btnNewNote').addEventListener('click', ()=>openNoteModal());
-    document.getElementById('btnNewAgenda').addEventListener('click', ()=>openAgendaModal());
-    document.getElementById('btnNewBudget').addEventListener('click', ()=>openBudgetModal());
-    document.getElementById('btnAddServiceFromClient').addEventListener('click', ()=>{ if(currentClientId) openServiceModal(null, currentClientId); });
-
-    // home shortcuts
-    document.getElementById('goToAgendaFromHome').addEventListener('click', ()=>showScreen('agenda'));
-    document.getElementById('goToServicesFromHome').addEventListener('click', ()=>showScreen('services'));
-
-    // settings
-    document.getElementById('btnSaveSettings').addEventListener('click', saveSettingsFromForm);
-    document.getElementById('btnExportData').addEventListener('click', exportBackup);
-    document.getElementById('importFile').addEventListener('change', (e)=>{ importBackup(e.target.files[0]); e.target.value=''; });
-    document.getElementById('btnResetDemo').addEventListener('click', reloadDemoData);
-    document.getElementById('btnClearAll').addEventListener('click', clearAllData);
-
-    // routes
-    document.getElementById('btnUseMyLocation').addEventListener('click', useCurrentLocationAsOrigin);
-    document.getElementById('btnRouteFromClient').addEventListener('click', fillDestinationFromClient);
-    document.getElementById('btnCalcRoute').addEventListener('click', calculateRoute);
-    document.getElementById('btnOpenGoogleMaps').addEventListener('click', ()=>openInMaps('google'));
-    document.getElementById('btnOpenWaze').addEventListener('click', ()=>openInMaps('waze'));
-    document.getElementById('btnPlanDayRoute').addEventListener('click', planDayRoute);
-    document.getElementById('routeClientSelect').addEventListener('change', () => { updateClientRouteLinks(); });
-    document.getElementById('routeDestination').addEventListener('input', () => { routeDestination = null; updateClientRouteLinks(); });
-    document.getElementById('routeOrigin').addEventListener('input', () => { if(!/minha localiza/i.test(val('routeOrigin'))) routeOrigin = null; });
-
-    // modal esc
-    document.addEventListener('keydown', (e) => {
-      if(e.key === 'Escape'){
-        closeModal();
-        closeGlobalSearch();
-      }
-    });
-  }
-
-  function openQuickAdd(){
-    openModal({
-      title: 'Ação rápida',
-      subtitle: 'Escolha o que deseja criar.',
-      content: `
-        <div class="list">
-          <div class="list-item clickable" onclick="closeModal(); openClientModal()">
-            <div class="li-icon"><i data-lucide="user-plus"></i></div>
-            <div class="li-body"><div class="li-title">Novo cliente</div><div class="li-sub">Cadastrar cliente e endereço</div></div>
-            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
-          </div>
-          <div class="list-item clickable" onclick="closeModal(); openServiceModal()">
-            <div class="li-icon blue"><i data-lucide="clipboard-plus"></i></div>
-            <div class="li-body"><div class="li-title">Novo serviço</div><div class="li-sub">Registrar atendimento/OS</div></div>
-            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
-          </div>
-          <div class="list-item clickable" onclick="closeModal(); openNoteModal()">
-            <div class="li-icon amber"><i data-lucide="notebook-pen"></i></div>
-            <div class="li-body"><div class="li-title">Nova anotação</div><div class="li-sub">Salvar observação técnica</div></div>
-            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
-          </div>
-          <div class="list-item clickable" onclick="closeModal(); openAgendaModal()">
-            <div class="li-icon cyan"><i data-lucide="calendar-plus"></i></div>
-            <div class="li-body"><div class="li-title">Novo compromisso</div><div class="li-sub">Agendar visita ou manutenção</div></div>
-            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
-          </div>
-          <div class="list-item clickable" onclick="closeModal(); openBudgetModal()">
-            <div class="li-icon green"><i data-lucide="wallet"></i></div>
-            <div class="li-body"><div class="li-title">Novo orçamento</div><div class="li-sub">Registrar valores e pagamento</div></div>
-            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
-          </div>
-        </div>`,
-      actions: `<div style="flex:1"></div><button class="btn btn-secondary" id="btnCancelModal">Fechar</button>`
-    });
-    document.getElementById('btnCancelModal').onclick = closeModal;
-  }
-
-  function init(){
-    bindEvents();
-    render();
-    // prefill route base
-    const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
-    if(base) document.getElementById('routeOrigin').value = base;
-    // if URL hash
-    const hash = (location.hash || '').replace('#','');
-    const allowed = ['home','clients','services','library','notes','agenda','finance','route','settings'];
-    if(allowed.includes(hash)) showScreen(hash);
-    else showScreen('home');
-    refreshIcons();
-  }
-
-  document.addEventListener('DOMContentLoaded', init);
-</script>
-</body>
-</html>
