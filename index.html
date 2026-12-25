@@ -3043,14 +3043,18 @@ const initials = (name='') => {
       const geo = new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true}, trackUserLocation:false, showUserLocation:true, showAccuracyCircle:true});
       map.addControl(geo, 'top-right');
       map.addControl(new maplibregl.ScaleControl({maxWidth:120, unit:'metric'}), 'bottom-left');
+      const hideFb = ()=>{ const fb2 = document.getElementById('mapFallback'); if(fb2) fb2.style.display='none'; };
       map.on('load', () => {
-        const fb2 = document.getElementById('mapFallback'); if(fb2) fb2.style.display='none';
+        hideFb();
         ensureRouteLayers();
         if(map3D) apply3D(true);
         if(radarLayerOn) loadRadarCameras();
         try{ map.resize(); }catch(e){}
         autoCenterOnUser();
       });
+      map.once('styledata', hideFb);
+      map.once('idle', hideFb);
+      setTimeout(hideFb, 2500);
       map.on('style.load', () => {
         ensureRouteLayers();
         if(lastRouteData && lastRouteData.coords) setRouteLine(lastRouteData.coords);
@@ -3287,7 +3291,7 @@ const initials = (name='') => {
       const opts = ['<option value="">Selecionar destino...</option>'];
       db.clients.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR')).forEach(c=>{
         const addr = [c.address,c.city].filter(Boolean).join(', ');
-        opts.push(`<option value="client:${c.id}">${escapeHtml(c.name)}${addr?' — '+escapeHtml(addr):''}${hasCoords(c)?' • GPS':''}</option>`);
+        opts.push(`<option value="client:${c.id}">${escapeHtml(c.name)}${addr ? ' — ' + escapeHtml(addr) : ''}${hasCoords(c) ? ' • GPS' : ''}</option>`);
       });
       const upcoming = sortByDateAsc(db.agenda.filter(a=>a.status!=='Concluído')).slice(0,10);
       upcoming.forEach(a=>{
