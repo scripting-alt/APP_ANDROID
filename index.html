@@ -3237,7 +3237,6 @@ const initials = (name='') => {
         }
       }catch(e){ /* try next */ }
     }
-    // last resort: default SP
     return { lat: -23.5505, lng: -46.6333, accuracy: 50000, source:'default', label: 'São Paulo, Brasil (padrão)' };
   }
 
@@ -3245,13 +3244,7 @@ const initials = (name='') => {
     try{
       return await getCurrentPosition();
     }catch(err){
-      // fallback to IP
-      try{
-        const ip = await getApproxLocationByIP();
-        return ip;
-      }catch(e){
-        throw err; // keep original GPS error
-      }
+      return await getApproxLocationByIP();
     }
   }
 
@@ -3259,14 +3252,26 @@ const initials = (name='') => {
     try{
       const pos = await getBestLocation();
       if(!map || !Number.isFinite(pos.lat)) return;
-      routeOrigin = { lat: pos.lat, lng: pos.lng, label: pos.source==='ip' ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização' };
+      const isIp = pos.source === 'ip' || pos.source === 'default';
+      routeOrigin = { lat: pos.lat, lng: pos.lng, label: isIp ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização' };
       const originInput = document.getElementById('routeOrigin');
-      if(originInput && !originInput.value) originInput.value = pos.source==='ip' ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização atual';
-      addMarker(pos.lat, pos.lng, pos.source==='ip' ? 'Localização aproximada (IP)' : 'Minha localização', '#57e2ad');
-      map.easeTo({ center:[pos.lng, pos.lat], zoom: pos.source==='ip' ? 12 : 15 });
-      setRouteStatus(pos.source==='ip' ? 'Localização aproximada por IP' : 'GPS pronto', true);
+      if(originInput && !originInput.value) originInput.value = isIp ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização atual';
+      addMarker(pos.lat, pos.lng, isIp ? 'Localização aproximada (IP)' : 'Minha localização', '#57e2ad');
+      map.easeTo({ center:[pos.lng, pos.lat], zoom: isIp ? 12 : 15 });
+      setRouteStatus(isIp ? 'Localização aproximada por IP' : 'GPS pronto', true);
     }catch(e){
-      // keep default center
+      // try IP directly
+      try{
+        const pos = await getApproxLocationByIP();
+        if(map && pos && Number.isFinite(pos.lat)){
+          const isIp = pos.source !== 'gps';
+          routeOrigin = { lat: pos.lat, lng: pos.lng, label: pos.label || 'Localização aproximada (IP)' };
+          addMarker(pos.lat, pos.lng, routeOrigin.label, '#57e2ad');
+          map.easeTo({ center:[pos.lng,pos.lat], zoom: 12 });
+          setRouteStatus('Localização aproximada por IP', true);
+          return;
+        }
+      }catch(_){}
       setRouteStatus('Mapa pronto (sem GPS)', null);
     }
   }
@@ -3290,7 +3295,7 @@ const initials = (name='') => {
         const label = a.title || a.type || 'Compromisso';
         const addr = a.location || [c?.address,c?.city].filter(Boolean).join(', ');
         if(addr || c){
-          opts.push(`<option value="agenda:${a.id}">${escapeHtml(fmtDate(a.date)+' '+label)}${addr?' — '+escapeHtml(addr):''}</option>`);
+          opts.push(`<option value="agenda:${a.id}">${escapeHtml(fmtDate(a.date))} ${escapeHtml(a.time||'')} - ${escapeHtml(label0)}${addr?' — '+escapeHtml(addr):''}</option>`);
         }
       });
       sel.innerHTML = opts.join('');
@@ -3330,7 +3335,7 @@ const initials = (name='') => {
       const originInput = document.getElementById('routeOrigin');
       const originText = originInput ? originInput.value.trim() : '';
       const dest = getSelectedRouteDestination();
-      if(!dest){ showToast('Selecione um destino ou digite um endereço.', 'error'); return; }
+      if(!dest){ showToast('Selecione um destino ou digite um endereço manual', 'error'); return; }
       setRouteStatus('Calculando rota...');
       const btn = document.getElementById('btnCalcRoute'); if(btn) btn.disabled = true;
 
@@ -3443,34 +3448,37 @@ const initials = (name='') => {
   }
 
   async function useCurrentLocationAsOrigin(){
+    ensureMap();
     try{
       setRouteStatus('Obtendo localização...');
-      let pos;
+      let pos = null;
       try {
         pos = await getCurrentPosition();
       } catch (gpsErr) {
+        console.warn('GPS falhou, tentando IP', gpsErr);
         setRouteStatus('GPS indisponível, usando localização por IP...', null);
         pos = await getApproxLocationByIP();
-        showToast('GPS indisponível. Usando localização aproximada por IP.', 'warning');
+        showToast('GPS indisponível/negado. Usando localização aproximada por IP.', 'warning');
       }
-      const isIp = pos.source === 'ip';
+      const isIp = pos.source === 'ip' || pos.source === 'default';
       routeOrigin = { lat: pos.lat, lng: pos.lng, label: isIp ? (pos.label || 'Localização aproximada (IP)') : `Minha localização (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})` };
       const originInput = document.getElementById('routeOrigin');
       if(originInput) originInput.value = isIp ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização atual';
-      ensureMap();
       clearMapOverlays();
       addMarker(pos.lat, pos.lng, isIp ? 'Localização aproximada (IP)' : 'Minha localização', '#57e2ad');
       if(routeDestination && Number.isFinite(routeDestination.lat)){
         addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff');
         fitMapToPoints([routeOrigin, routeDestination]);
       } else if(map) {
-        map.easeTo({ center:[pos.lng, pos.lat], zoom: isIp ? 12 : 16, pitch: map3D ? 55 : 0 });
+        map.easeTo({ center:[pos.lng, pos.lat], zoom: isIp ? 12 : 16, pitch: map3D ? 50 : 0 });
       }
-      setRouteStatus(isIp ? 'Origem aproximada por IP definida.' : 'Localização atual definida.', true);
+      setRouteStatus(isIp ? 'Origem aproximada por IP' : 'Localização atual definida.', true);
     }catch(err){
       console.error(err);
-      setRouteStatus(err.message || 'Não foi possível obter a localização.', false);
-      showToast(err.message || 'Não foi possível obter a localização.', 'error');
+      // final fallback: at least show map at SP
+      if(map){ try{ map.easeTo({center:[-46.6333,-23.5505], zoom:11}); }catch(e){} }
+      setRouteStatus('Sem GPS. Mostrando localização padrão.', false);
+      showToast('Não foi possível obter GPS/IP. Mostrando mapa padrão.', 'error');
     }
   }
 
