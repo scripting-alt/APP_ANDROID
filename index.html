@@ -401,9 +401,10 @@
     .legend-dot{width:10px;height:10px;border-radius:3px}
 
     /* route / gps */
-    #routeMap{height:62vh;min-height:420px;width:100%;display:block;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#101a24,#0d141d);border:1px solid #223247;position:relative}
-    #routeMap .map-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb0c2;font-size:13px;padding:20px;text-align:center}
-    .maplibregl-map,.maplibregl-canvas{width:100% !important;height:100% !important}
+    #routeMap{height:62vh;min-height:420px;width:100%;display:block !important;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#101a24,#0d141d);border:1px solid #223247;position:relative}
+    #routeMap .map-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb0c2;font-size:13px;padding:20px;text-align:center;z-index:2;pointer-events:none}
+    .maplibregl-map{position:absolute !important;inset:0;width:100% !important;height:100% !important}
+    .maplibregl-canvas{width:100% !important;height:100% !important}
     .maplibregl-ctrl-group button{width:36px;height:36px}
     .map-float{position:absolute;z-index:5;display:flex;gap:8px}
     .map-float.right{right:12px;bottom:12px;flex-direction:column}
@@ -1501,13 +1502,13 @@ const initials = (name='') => {
     return `${e.brand} ${e.model} • ${e.btus} BTUs`;
   }
   function statusPill(status){
-    const map = {
+    const statusMap = {
       'Concluído':'green', 'Pago':'green',
       'Pendente':'amber', 'Parcial':'amber',
       'Em andamento':'blue',
       'Cancelado':'red'
     };
-    const cls = map[status] || 'gray';
+    const cls = statusMap[status] || 'gray';
     return `<span class="pill ${cls}">${escapeHtml(status)}</span>`;
   }
   function serviceIcon(type){
@@ -3427,17 +3428,18 @@ const initials = (name='') => {
     ensureMap();
     syncRouteUI();
     renderRouteStops();
+    const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
+    const o = document.getElementById('routeOrigin');
+    if(base && o && !o.value) o.value = base;
     if(lastRouteData){
       const d = document.getElementById('routeDistance'); if(d) d.textContent = fmtKmMeters(lastRouteData.distance);
       const t = document.getElementById('routeDuration'); if(t) t.textContent = fmtDurationSec(lastRouteData.duration);
       setRouteStatus(`Rota: ${fmtKmMeters(lastRouteData.distance)} • ${fmtDurationSec(lastRouteData.duration)}`, true);
-    } else {
-      const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
-      const o = document.getElementById('routeOrigin');
-      if(base && o && !o.value) o.value = base;
     }
     // force size after layout
-    [80, 250, 600].forEach(ms => setTimeout(()=>{ try{ if(map) map.resize(); }catch(e){} }, ms));
+    [50,150,300,700,1200].forEach(ms => setTimeout(()=>{ try{ if(map) map.resize(); }catch(e){} }, ms));
+    // if map failed to init, retry once
+    setTimeout(()=>{ if(!map) ensureMap(); }, 200);
   }
 
   async function useCurrentLocationAsOrigin(){
