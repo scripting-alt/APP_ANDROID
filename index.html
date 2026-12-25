@@ -401,8 +401,10 @@
     .legend-dot{width:10px;height:10px;border-radius:3px}
 
     /* route / gps */
-    #routeMap{height:62vh;min-height:420px;border-radius:16px;overflow:hidden;background:#0d141d;border:1px solid #223247;position:relative}
+    #routeMap{height:62vh;min-height:420px;width:100%;display:block;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#101a24,#0d141d);border:1px solid #223247;position:relative}
+    #routeMap .map-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb0c2;font-size:13px;padding:20px;text-align:center}
     .maplibregl-map,.maplibregl-canvas{width:100% !important;height:100% !important}
+    .maplibregl-ctrl-group button{width:36px;height:36px}
     .map-float{position:absolute;z-index:5;display:flex;gap:8px}
     .map-float.right{right:12px;bottom:12px;flex-direction:column}
     .map-layout{display:grid;grid-template-columns:1.4fr .9fr;gap:16px;align-items:start}
@@ -703,7 +705,7 @@
                   <button class="btn btn-secondary btn-sm" id="btnUseGpsTop"><i data-lucide="locate-fixed"></i>Usar minha localização</button>
                 </div>
               </div>
-              <div id="routeMap"></div>
+              <div id="routeMap"><div class="map-fallback" id="mapFallback">Carregando mapa...</div></div>
               <div class="panel-pad" style="padding:10px 12px;border-top:1px solid var(--line-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
                 <div class="row" style="gap:8px;flex-wrap:wrap">
                   <button class="btn btn-secondary btn-sm" id="btnMapStreets" data-map-style="streets"><i data-lucide="map"></i>Ruas</button>
@@ -3020,13 +3022,18 @@ const initials = (name='') => {
     const el = document.getElementById('routeMap');
     if(!el) return;
     if(map){ setTimeout(()=>{ try{ map.resize(); }catch(e){} }, 80); return; }
-    if(typeof maplibregl === 'undefined'){ setRouteStatus('Mapa indisponível (MapLibre não carregou). Verifique a internet.', false); return; }
+    const fb = document.getElementById('mapFallback');
+    if(typeof maplibregl === 'undefined'){
+      if(fb) fb.textContent = 'Mapa não carregou (CDN bloqueado/sem internet). Verifique a conexão e recarregue.';
+      setRouteStatus('Mapa indisponível (MapLibre não carregou).', false);
+      return;
+    }
     try{
       map = new maplibregl.Map({
         container: el,
         style: MAP_STYLES.streets,
         center: [-46.6333, -23.5505], // SP fallback
-        zoom: 11,
+        zoom: 12,
         pitch: 0,
         bearing: 0,
         attributionControl: true
@@ -3036,11 +3043,11 @@ const initials = (name='') => {
       map.addControl(geo, 'top-right');
       map.addControl(new maplibregl.ScaleControl({maxWidth:120, unit:'metric'}), 'bottom-left');
       map.on('load', () => {
+        const fb2 = document.getElementById('mapFallback'); if(fb2) fb2.style.display='none';
         ensureRouteLayers();
         if(map3D) apply3D(true);
         if(radarLayerOn) loadRadarCameras();
         try{ map.resize(); }catch(e){}
-        // auto center: GPS -> IP -> keep SP
         autoCenterOnUser();
       });
       map.on('style.load', () => {
@@ -3049,9 +3056,16 @@ const initials = (name='') => {
         if(map3D) apply3D(true);
         if(radarLayerOn) loadRadarCameras();
       });
-      map.on('error', (e) => { console.warn('map error', e && e.error || e); });
+      map.on('error', (e) => {
+        console.warn('map error', e && e.error || e);
+        const fb2 = document.getElementById('mapFallback');
+        if(fb2 && fb2.style.display !== 'none') fb2.textContent = 'Erro ao carregar o mapa. Verifique sua internet.';
+      });
+      // in case load event is delayed
+      setTimeout(()=>{ try{ map.resize(); }catch(e){} }, 300);
     }catch(err){
       console.error(err);
+      if(fb) fb.textContent = 'Erro ao iniciar mapa: ' + (err.message||err);
       setRouteStatus('Erro ao iniciar mapa: ' + (err.message||err), false);
     }
   }
