@@ -2194,3 +2194,353 @@
       solutions:['Limpar área, recalibrar e refazer varredura lenta.','Confirmar com teste de estanqueidade por pressão controlada.'],
       manualNote:'Sempre seguir o manual do detector e procedimentos seguros de teste de estanqueidade.'
     },
+
+    // Componentes e pe?as
+    {
+      id:'comp-capacitores', category:'Componentes e pe?as', name:'Capacitores', icon:'battery-charging', imageKind:'eletric', diagramKind:'eletric',
+      description:'Capacitores armazenam e liberam energia para auxiliar partida e/ou opera??o de motores (compressor e ventiladores). Devem ser substitu?dos por equivalente de mesma capacit?ncia e tens?o adequada.',
+      specs:[['Fun??o','Partida/opera??o de motores'],['Tipos comuns','Partida e permanente (run)'],['Capacit?ncia (?F)','Conforme equipamento/pe?a original'],['Tens?o (V)','Conforme equipamento/pe?a original'],['Teste','Com capac?metro']],
+      install:['Desligar energia e descarregar o capacitor com seguran?a.','Registrar a fia??o/terminais antes de remover (foto ajuda).','Instalar capacitor com mesma capacit?ncia e tens?o igual/superior conforme especifica??o.','Fixar adequadamente para evitar vibra??o.'],
+      use:['Usar apenas capacitor adequado ao motor/circuito.','Conferir aperto dos terminais.'],
+      care:['Inspecionar estufamento, vazamento ou aquecimento.','Manter conex?es limpas e firmes.'],
+      problems:[['Motor n?o parte','Capacitor aberto/perda de capacit?ncia.'],['Aquecimento/ru?do','Capacitor fora de especifica??o ou motor com problema.']],
+      solutions:['Medir capacit?ncia com capac?metro.','Substituir por pe?a equivalente e verificar causa (ventila??o/motor).'],
+      manualNote:'Capacit?ncia e tens?o exatas devem ser obtidas da pe?a original ou manual do equipamento.'
+    },
+    {
+      id:'comp-sensores', category:'Componentes e pe?as', name:'Sensores (temperatura/NTC)', icon:'thermometer', imageKind:'eletric', diagramKind:'eletric',
+      description:'Sensores monitoram temperatura (ambiente, serpentina, descarga etc.) e enviam sinal ? placa eletr?nica. Falhas podem causar erros e mau funcionamento.',
+      specs:[['Fun??o','Leitura de temperatura/condi??o'],['Tipos comuns','NTC (10k/20k/50k etc.) ? depende do modelo'],['Curva resist?ncia x temperatura','Pendente de documenta??o (espec?fica por fabricante)'],['Localiza??o','Ambiente, serpentina, descarga etc.']],
+      install:['Desenergizar o equipamento.','Instalar no mesmo ponto/encaixe original.','Garantir bom contato t?rmico quando aplic?vel.','Conectar plug/terminal corretamente na placa.'],
+      use:['Evitar dobrar excessivamente o bulbo/cabo.','Manter sensor fixo no alojamento correto.'],
+      care:['Inspecionar oxida??o em conectores.','Verificar isolamento do cabo.'],
+      problems:[['Erro de sensor','Sensor aberto/curto, mau contato, leitura fora da faixa.'],['Ciclo irregular','Sensor mal posicionado ou fora de especifica??o.']],
+      solutions:['Medir resist?ncia e comparar com tabela do fabricante.','Revisar conector/posicionamento e substituir se necess?rio.'],
+      manualNote:'A curva de resist?ncia (k? x ?C) varia por fabricante/modelo. Consulte o manual de servi?o.'
+    },
+    {
+      id:'comp-placas', category:'Componentes e pe?as', name:'Placas eletr?nicas', icon:'cpu', imageKind:'eletric', diagramKind:'eletric',
+      description:'A placa eletr?nica comanda o funcionamento do equipamento (sensores, motores, compressor, comunica??o). Diagn?stico deve ser feito com refer?ncia no manual.',
+      specs:[['Fun??o','Controle e comando do sistema'],['Tipos','Placa evaporadora, condensadora, inversora'],['Tens?o de alimenta??o','Conforme modelo'],['Compatibilidade','Espec?fica por modelo/vers?o']],
+      install:['Desenergizar e aguardar descarga de capacitores (especialmente inverter).','Confirmar c?digo/vers?o exata da placa compat?vel.','Transferir conex?es uma a uma (fotos/etiquetas ajudam).','Verificar isola??o e fixa??o para evitar curto/vibra??o.'],
+      use:['Corrigir a causa da falha antes de trocar (curto, surto, umidade).','Proteger contra surtos quando indicado.'],
+      care:['Manter placa seca e limpa.','Verificar conectores frouxos e sinais de queimado.'],
+      problems:[['N?o liga','Fus?vel, alimenta??o, fonte da placa.'],['Comandos err?ticos','Mau contato, umidade, dano em componentes.']],
+      solutions:['Conferir alimenta??o/entradas e sa?das conforme esquema.','Inspecionar trilhas e conectores; substituir por pe?a compat?vel.'],
+      manualNote:'Nunca substituir por placa "parecida" sem confirmar compatibilidade. Consulte manual/part number.'
+    },
+    {
+      id:'comp-compressores', category:'Componentes e pe?as', name:'Compressores', icon:'cog', imageKind:'eletric', diagramKind:'split',
+      description:'O compressor bombeia o fluido refrigerante no ciclo. Substitui??o exige procedimentos corretos de limpeza, v?cuo e carga, al?m de corre??o da causa raiz.',
+      specs:[['Fun??o','Compress?o do fluido refrigerante'],['Tipos','Rotativo, scroll, alternativo, inverter (varia)'],['Fluido/?leo','Conforme fabricante/modelo'],['Dados el?tricos','Pendente de documenta??o (modelo espec?fico)']],
+      install:['Confirmar diagn?stico (n?o condenar sem testes).','Recuperar fluido e retirar compressor com seguran?a.','Corrigir causa da falha (contamina??o, el?trica, retorno de l?quido).','Seguir procedimento de brasagem (com prote??o de nitrog?nio quando aplic?vel).','Trocar filtro secador e avaliar limpeza do sistema.','Evacuar corretamente e carregar fluido conforme especifica??o.'],
+      use:['Operar dentro das condi??es especificadas.','Monitorar corrente e press?es na partida.'],
+      care:['Manter sistema limpo, seco e estanque.','Garantir ventila??o adequada da condensadora.'],
+      problems:[['N?o parte','El?trica, capacitor, placa, prote??o t?rmica, travamento.'],['Baixa efici?ncia','Desgaste interno, carga incorreta, restri??o.']],
+      solutions:['Realizar testes el?tricos e de press?o antes da troca.','Ap?s troca, garantir v?cuo profundo e carga correta.'],
+      manualNote:'Modelo, ?leo e fluidos s?o espec?ficos. Consulte a etiqueta e o manual do fabricante.'
+    },
+    {
+      id:'comp-valvulas', category:'Componentes e pe?as', name:'V?lvulas de servi?o', icon:'circle-dot', imageKind:'split', diagramKind:'split',
+      description:'V?lvulas de servi?o (Schrader/servi?o na condensadora) permitem acesso ao sistema para medi??o, v?cuo e carga. Devem ser estanques e protegidas.',
+      specs:[['Fun??o','Acesso ao circuito frigor?geno'],['Tipos comuns','Schrader, v?lvulas de servi?o 2/3 vias'],['Tamanhos','Conforme linha/equipamento'],['Veda??o','Tampas e n?cleos em bom estado']],
+      install:['Manter tampas de prote??o sempre instaladas.','Usar ferramenta adequada para n?cleo Schrader.','Conferir estanqueidade ap?s interven??o.'],
+      use:['Conectar mangueiras com cuidado para n?o danificar o n?cleo.','Fechar corretamente ap?s procedimentos.'],
+      care:['Substituir n?cleos/gaxetas danificados.','Evitar sujeira na porta de servi?o.'],
+      problems:[['Vazamento na v?lvula','N?cleo defeituoso, tampa sem veda??o, assento danificado.'],['Dificuldade de acesso','Obstru??o ou v?lvula travada.']],
+      solutions:['Trocar n?cleo Schrader e testar com detector/espuma.','Usar tampa com veda??o adequada.'],
+      manualNote:'Tipos e posi??es variam por modelo. Consulte o manual do equipamento.'
+    },
+    {
+      id:'comp-tubulacoes', category:'Componentes e pe?as', name:'Tubula??es de cobre', icon:'minus', imageKind:'split', diagramKind:'split',
+      description:'Tubos de cobre conduzem o fluido refrigerante entre evaporadora e condensadora. Devem ser pr?prios para refrigera??o e instalados sem contamina??o.',
+      specs:[['Material','Cobre para refrigera??o'],['Di?metros','Definidos pelo fabricante do equipamento'],['Estado','Limpo, desidratado, sem amassados'],['Isolamento','Necess?rio conforme linha/aplica??o']],
+      install:['Selecionar bitolas conforme manual do equipamento.','Cortar, escarear e proteger contra sujeira/umidade.','Evitar amassamentos e vibra??o por contato com estruturas.','Isolar corretamente.'],
+      use:['Respeitar limites de comprimento e desn?vel do fabricante.'],
+      care:['Inspecionar pontos de atrito e corros?o.','Manter fixa??o adequada.'],
+      problems:[['Vazamento','Furo por atrito, flare mal feito, corros?o.'],['Restri??o','Amassamento ou dobra excessiva.']],
+      solutions:['Corrigir trecho danificado e refazer conex?es.','Rever suporte e prote??o mec?nica.'],
+      manualNote:'Di?metros e limites devem seguir o manual do modelo espec?fico.'
+    },
+    {
+      id:'comp-conexoes', category:'Componentes e pe?as', name:'Conex?es e flare', icon:'link', imageKind:'eletric', diagramKind:'eletric',
+      description:'Conex?es unem trechos de tubula??o e equipamentos. A qualidade do flange (flare) e o torque correto s?o fundamentais para evitar vazamentos.',
+      specs:[['Tipos comuns','Flare, solda, porca, uni?o'],['Medidas','Compat?veis com a tubula??o'],['Torque','Pendente de documenta??o (conforme fabricante/bitola)'],['Veda??o','Assentamento limpo e sem danos']],
+      install:['Usar porcas e flanges em bom estado.','Fazer flare uniforme e sem trincas.','Apertar com torque recomendado pelo fabricante.','Testar estanqueidade ap?s montagem.'],
+      use:['Evitar reapertos excessivos que deformem o flare.'],
+      care:['Proteger roscas e superf?cies de assentamento.','Substituir pe?as danificadas.'],
+      problems:[['Vazamento no flare','Flare trincado, sujo, torque inadequado.'],['Porca espanada','Ferramenta incorreta ou desalinhamento.']],
+      solutions:['Refazer flare e usar chave adequada (preferencialmente torqu?metro).','Substituir porca/conex?o danificada.'],
+      manualNote:'Valores de torque variam por bitola e fabricante. Consulte o manual.'
+    },
+    {
+      id:'comp-isolamentos', category:'Componentes e pe?as', name:'Isolamentos t?rmicos', icon:'layers', imageKind:'split', diagramKind:'split',
+      description:'Isolamentos t?rmicos para linhas frigor?ficas e drenos reduzem troca de calor e evitam condensa??o. Escolha conforme di?metro e aplica??o.',
+      specs:[['Material comum','Elast?mero expandido'],['Formato','Tubo esponjoso, fita, manta'],['Di?metros','Compat?veis com a tubula??o'],['Espessura','Pendente de documenta??o (depende do projeto/ambiente)']],
+      install:['Aplicar sobre tubula??o limpa e seca.','Vedar juntas e emendas completamente.','Proteger contra UV quando instalado externamente.'],
+      use:['Cobrir toda a extens?o necess?ria, incluindo conex?es cr?ticas.'],
+      care:['Substituir trechos ressecados ou abertos.','Verificar ap?s manuten??es.'],
+      problems:[['Condensa??o externa','Emendas abertas, espessura insuficiente.'],['Degrada??o','Exposi??o ao sol sem prote??o.']],
+      solutions:['Revedar com fita adequada e complementar isolamento.','Aplicar prote??o UV/pintura compat?vel quando indicado.'],
+      manualNote:'Escolha espessura e tipo conforme recomenda??o do fabricante e condi??es do local.'
+    }
+  ];
+
+  /* ---------- Library UI ---------- */
+  function getLibraryCategories(){
+    const cats = [];
+    LIBRARY.forEach(item => { if(!cats.includes(item.category)) cats.push(item.category); });
+    return cats;
+  }
+
+  function renderLibrary(){
+    const q = (document.getElementById('librarySearch').value || '').toLowerCase().trim();
+    const container = document.getElementById('libraryContent');
+    const cats = getLibraryCategories();
+
+    if(q){
+      const results = LIBRARY.filter(it => {
+        const blob = `${it.name} ${it.category} ${it.description} ${it.install.join(' ')} ${it.problems.map(p=>p.join(' ')).join(' ')}`.toLowerCase();
+        return blob.includes(q);
+      });
+      if(!results.length){
+        container.innerHTML = `<div class="panel">${emptyState('search','Nenhum item encontrado','Tente buscar por "bomba", "v?cuo", "split", "capacitor" etc.')}</div>`;
+        refreshIcons();
+        return;
+      }
+      container.innerHTML = `
+        <div class="panel">
+          <div class="list">
+            ${results.map(it => `
+              <div class="list-item clickable" onclick="openLibraryItem('${it.id}')">
+                <div class="li-icon"><i data-lucide="${it.icon || 'book-open'}"></i></div>
+                <div class="li-body">
+                  <div class="li-title">${escapeHtml(it.name)}</div>
+                  <div class="li-sub">${escapeHtml(it.category)}</div>
+                </div>
+                <div class="li-meta"><span class="chevron"><i data-lucide="chevron-right"></i></span></div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+      refreshIcons();
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="lib-cats">
+        ${cats.map(cat => {
+          const items = LIBRARY.filter(i => i.category === cat);
+          return `
+            <div class="lib-cat">
+              <div class="lib-cat-head">
+                <div class="lib-cat-icon"><i data-lucide="${iconForCategory(cat)}"></i></div>
+                <div>
+                  <div class="lib-cat-title">${escapeHtml(cat)}</div>
+                  <div class="lib-cat-count">${items.length} itens com guia visual</div>
+                </div>
+              </div>
+              <div class="lib-items">
+                ${items.map(it => `
+                  <button class="lib-item-link" onclick="openLibraryItem('${it.id}')">
+                    <span><i data-lucide="${it.icon || 'file-text'}"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(it.name)}</span></span>
+                    <i data-lucide="chevron-right" style="width:16px;height:16px;color:#71839a;flex:0 0 16px"></i>
+                  </button>
+                `).join('')}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>`;
+    refreshIcons();
+  }
+
+  function openLibraryItem(id){
+    currentLibraryItemId = id;
+    showScreen('library-detail');
+  }
+
+  function diagramFor(kind){
+    // reuse manualSVG for consistent visuals; wrap in larger frame
+    return manualSVG(kind).replace('viewBox="0 0 240 180"', 'viewBox="0 0 240 180"');
+  }
+
+  function renderLibraryDetail(){
+    const it = LIBRARY.find(x => x.id === currentLibraryItemId);
+    const el = document.getElementById('libraryDetailContent');
+    if(!it){
+      el.innerHTML = `<div class="panel">${emptyState('book-x','Item n?o encontrado','O item selecionado n?o est? dispon?vel.')}</div>`;
+      refreshIcons();
+      return;
+    }
+    const related = LIBRARY.filter(x => x.category === it.category && x.id !== it.id).slice(0,6);
+    el.innerHTML = `
+      <div class="manual-layout">
+        <div>
+          <div class="manual-hero">
+            <div class="manual-hero-top">
+              <div class="manual-visual">${manualSVG(it.imageKind || it.diagramKind || 'generic')}</div>
+              <div style="flex:1;min-width:0">
+                <div class="manual-cat"><i data-lucide="${iconForCategory(it.category)}" style="width:14px;height:14px"></i>${escapeHtml(it.category)}</div>
+                <div class="manual-title">${escapeHtml(it.name)}</div>
+                <p class="manual-desc">${escapeHtml(it.description)}</p>
+                <div class="chips" style="margin-top:14px">
+                  <span class="chip"><i data-lucide="image"></i>Guia visual</span>
+                  <span class="chip"><i data-lucide="shield-check"></i>Seguir manual do fabricante</span>
+                  <span class="chip"><i data-lucide="list-checks"></i>Checklist de campo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-block">
+              <h3><i data-lucide="list-checks"></i>Especifica??es / dados</h3>
+              <div class="spec-list">
+                ${it.specs.map(([k,v]) => `
+                  <div class="spec-row">
+                    <div class="spec-k">${escapeHtml(k)}</div>
+                    <div class="spec-v">${escapeHtml(v)}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h3><i data-lucide="hard-hat"></i>Passo a passo (instala??o/aplica??o)</h3>
+              <div class="step-list">
+                ${it.install.map((s, i) => `
+                  <div class="step">
+                    <div class="step-n">${i+1}</div>
+                    <div class="step-text">${escapeHtml(s)}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h3><i data-lucide="circle-play"></i>Modo de utiliza??o</h3>
+              <ul>${it.use.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+            </div>
+
+            <div class="info-block">
+              <h3><i data-lucide="shield-alert"></i>Cuidados importantes</h3>
+              <ul>${it.care.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+            </div>
+
+            <div class="info-block">
+              <h3><i data-lucide="triangle-alert"></i>Problemas comuns</h3>
+              <div class="spec-list">
+                ${it.problems.map(([p,c]) => `
+                  <div style="padding:10px 0;border-bottom:1px dashed #263244">
+                    <div style="font-weight:700;color:#f1f5f9;font-size:13px;margin-bottom:4px">${escapeHtml(p)}</div>
+                    <div style="font-size:12px;color:#c2cfdb;line-height:1.65">${escapeHtml(c)}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h3><i data-lucide="wrench"></i>Solu??es recomendadas</h3>
+              <ul>${it.solutions.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+            </div>
+          </div>
+
+          <div class="section" style="margin-top:14px">
+            <div class="info-block">
+              <h3><i data-lucide="file-text"></i>Manual / documenta??o</h3>
+              <div class="pending-box">
+                <strong>Refer?ncia t?cnica (verificar modelo):</strong><br>
+                ${escapeHtml(it.manualNote || 'Consulte o manual oficial do fabricante para o modelo exato.')}
+              </div>
+              <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-secondary btn-sm" onclick="copyManualSummary('${it.id}')"><i data-lucide="copy"></i>Copiar resumo</button>
+                <button class="btn btn-ghost btn-sm" onclick="createNoteFromLibrary('${it.id}')"><i data-lucide="notebook-pen"></i>Criar anota??o</button>
+                <button class="btn btn-ghost btn-sm" onclick="window.print()"><i data-lucide="printer"></i>Imprimir / PDF</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="diagram-card">
+            <div class="diagram-head">
+              <h3><i data-lucide="image"></i>Diagrama visual</h3>
+              <span class="pill blue">Ilustrativo</span>
+            </div>
+            <div class="diagram-body">
+              ${manualSVG(it.diagramKind || it.imageKind || 'generic')}
+              <div class="diagram-caption">Ilustra??o de refer?ncia para apoio em campo. Confirme medidas, liga??es e procedimentos no manual do fabricante do modelo espec?fico.</div>
+              <div class="diagram-legend">
+                <span class="legend-item"><span class="legend-dot" style="background:#43c1ff"></span>Componente/linha</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#57e2ad"></span>Fluxo/sa?da</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#ffbf47"></span>Aten??o/medi??o</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-card">
+            <div class="diagram-head">
+              <h3><i data-lucide="clipboard-check"></i>Checklist r?pido</h3>
+            </div>
+            <div class="diagram-body">
+              <div class="step-list">
+                ${it.install.slice(0,5).map((s,i)=>`
+                  <div class="step" style="padding:8px 0">
+                    <div class="step-n" style="background:rgba(53,211,154,.12);color:#7ce8be">${i+1}</div>
+                    <div class="step-text" style="font-size:12px">${escapeHtml(s)}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          ${related.length ? `
+          <div class="panel">
+            <div class="panel-pad" style="padding-bottom:10px">
+              <div style="font-size:14px;font-weight:800;margin-bottom:4px">Itens relacionados</div>
+              <div class="subtle">Mais conte?dos desta categoria</div>
+            </div>
+            <div class="list">
+              ${related.map(r => `
+                <div class="list-item clickable" onclick="openLibraryItem('${r.id}')">
+                  <div class="li-icon gray"><i data-lucide="${r.icon || 'book-open'}"></i></div>
+                  <div class="li-body">
+                    <div class="li-title">${escapeHtml(r.name)}</div>
+                    <div class="li-sub">${escapeHtml(r.category)}</div>
+                  </div>
+                  <div class="li-meta"><span class="chevron"><i data-lucide="chevron-right"></i></span></div>
+                </div>`).join('')}
+            </div>
+          </div>` : ''}
+        </div>
+      </div>
+    `;
+    refreshIcons();
+  }
+
+  function copyManualSummary(id){
+    const it = LIBRARY.find(x=>x.id===id);
+    if(!it) return;
+    const text = [
+      `${it.name} (${it.category})`,
+      '',
+      it.description,
+      '',
+      'Passos principais:',
+      ...it.install.slice(0,6).map((x,i)=>`${i+1}. ${x}`),
+      '',
+      'Cuidados:',
+      ...it.care.map(x=>'- '+x),
+      '',
+      'Problemas comuns:',
+      ...it.problems.map(p=>`- ${p[0]}: ${p[1]}`)
+    ].join('\n');
+    navigator.clipboard?.writeText(text).then(()=>showToast('Resumo copiado.', 'success')).catch(()=>{
+      const ta = document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Resumo copiado.', 'success');
+    });
+  }
+
+  function createNoteFromLibrary(id){
+    const it = LIBRARY.find(x=>x.id===id);
+    if(!it) return;
+    openNoteModal(null, null, {
+      title: `Refer?ncia: ${it.name}`,
+      category: 'Instala??o',
+      body: `${it.description}\n\nPassos principais:\n- ${it.install.slice(0,5).join('\n- ')}\n\nPontos de aten??o:\n- ${it.care.join('\n- ')}\n\nObserva??o: ${it.manualNote || 'Consultar manual do fabricante.'}`
+    });
+  }
