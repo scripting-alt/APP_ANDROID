@@ -454,10 +454,6 @@
     @media (orientation:portrait){
       body{overflow-x:hidden}
     }
-    /* mobile portrait-friendly layout */
-    @media (max-width: 900px) and (orientation: landscape){
-      .main{padding-bottom: calc(var(--nav-h) + 20px + var(--safe-bottom));}
-    }
   </style>
 </head>
 <body>
@@ -1095,13 +1091,34 @@
     </nav>
   </div>
 
+
+  <!-- Global Search Overlay -->
+  <div class="modal-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="searchTitle" style="max-width:760px">
+      <div class="modal-header">
+        <div style="min-width:0;flex:1">
+          <div class="modal-title" id="searchTitle">Busca global</div>
+          <div class="modal-sub" id="searchMeta">Busque por clientes, serviços, biblioteca e anotações.</div>
+        </div>
+        <button class="icon-btn" id="closeSearch" aria-label="Fechar"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="search-bar" style="margin-bottom:14px">
+          <i data-lucide="search"></i>
+          <input class="input" id="globalSearchInput" placeholder="Buscar cliente, OS, equipamento, manual, anotação..." />
+        </div>
+        <div id="globalSearchResults" class="search-results"></div>
+      </div>
+    </div>
+  </div>
   <!-- Modal -->
   <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <div style="min-width:0">
           <div class="modal-title" id="modalTitle">Modal</div>
           <div class="modal-sub" id="modalSub" style="display:none"></div>
+          <div class="modal-sub" id="modalSubtitle" style="display:none"></div>
         </div>
         <button class="icon-btn" id="modalClose" aria-label="Fechar"><i data-lucide="x"></i></button>
       </div>
@@ -1624,13 +1641,20 @@
     "air-vent":'<path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 1 1 0-4h1.5"/><path d="m9 11 .83-1A2 2 0 0 1 11.32 9H14"/><path d="M3 20h20"/><path d="M6 8a2 2 0 0 1 4 0v9"/><rect x="6" y="4" width="16" height="4" rx="1"/>'
   };
   function refreshIcons(root=document){
-    root.querySelectorAll('[data-lucide]').forEach(el => {
-      const name = el.getAttribute('data-lucide');
-      const inner = ICON_PATHS[name] || '<circle cx="12" cy="12" r="3"/>';
-      el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
-      el.classList.add('lucide-icon');
-      el.removeAttribute('data-lucide');
-    });
+    try{
+      (root.querySelectorAll('[data-lucide]')||[]).forEach(el => {
+        const name = el.getAttribute('data-lucide');
+        const inner = ICON_PATHS[name];
+        if(inner){
+          el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+          el.classList.add('lucide-icon');
+        } else {
+          // leave as-is but mark so we don't loop forever; use a tiny fallback
+          el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="3"/></svg>';
+        }
+        el.removeAttribute('data-lucide');
+      });
+    }catch(e){ /* never block rendering */ }
   }
 
   function openModal({title, subtitle='', content='', footer=''}){
