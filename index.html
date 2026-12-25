@@ -3412,3 +3412,276 @@
     }
     showToast('Os compromissos de hoje não têm endereço/cliente com localização.', 'error');
   }
+
+  /* ---------- Modals / CRUD ---------- */
+  function openClientModal(clientId=null){
+    const c = clientId ? getClient(clientId) : null;
+    const isEdit = !!c;
+    openModal({
+      title: isEdit ? 'Editar cliente' : 'Novo cliente',
+      subtitle: isEdit ? 'Atualize os dados e a localização para rotas.' : 'Cadastre o cliente com endereço e coordenadas para GPS/rota.',
+      wide: true,
+      content: `
+        <div class="form-grid">
+          <div class="field full"><label>Nome *</label><input class="input" id="fClientName" value="${esc(c?.name)}" placeholder="Nome do cliente"></div>
+          <div class="field"><label>Telefone / WhatsApp</label><input class="input" id="fClientPhone" value="${esc(c?.phone)}" placeholder="(11) 99999-9999"></div>
+          <div class="field"><label>CPF/CNPJ (opcional)</label><input class="input" id="fClientDoc" value="${esc(c?.doc)}" placeholder="Documento"></div>
+          <div class="field full"><label>Endereço</label><input class="input" id="fClientAddress" value="${esc(c?.address)}" placeholder="Rua, número, bairro"></div>
+          <div class="field"><label>Cidade / UF</label><input class="input" id="fClientCity" value="${esc(c?.city || db.settings.defaultCity || db.settings.baseCity || '')}" placeholder="São Paulo - SP"></div>
+          <div class="field"><label>Data de cadastro</label><input class="input" id="fClientCreatedAt" type="date" value="${esc((c?.createdAt || todayISO()).slice(0,10))}"></div>
+          <div class="field"><label>Latitude (GPS)</label><input class="input" id="fClientLat" value="${c?.lat ?? ''}" placeholder="-23.55052"></div>
+          <div class="field"><label>Longitude (GPS)</label><input class="input" id="fClientLng" value="${c?.lng ?? ''}" placeholder="-46.63331"></div>
+          <div class="field full">
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn btn-secondary btn-sm" type="button" id="btnGeocodeClient"><i data-lucide="map-pin"></i>Buscar coordenadas pelo endereço</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="btnUseMyLocationClient"><i data-lucide="locate-fixed"></i>Usar minha localização</button>
+            </div>
+            <div class="hint">As coordenadas são usadas para traçar rota e calcular distância. Você pode salvar sem GPS.</div>
+          </div>
+          <div class="field full"><label>Observações</label><textarea class="input" id="fClientNotes" placeholder="Observações sobre o cliente, acesso, preferência de horário etc.">${esc(c?.notes)}</textarea></div>
+        </div>`,
+      footer: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteClientModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveClient"><i data-lucide="save"></i>Salvar cliente</button>`
+    });
+
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteClientModal').onclick = () => { closeModal(); deleteClient(c.id); };
+    const btnGeo = document.getElementById('btnGeocodeClient');
+    btnGeo.onclick = async () => {
+      const address = [val('fClientAddress'), val('fClientCity')].filter(Boolean).join(', ');
+      if(!address.trim()){ showToast('Preencha endereço e cidade para buscar coordenadas.', 'error'); return; }
+      try{
+        btnGeo.disabled = true; btnGeo.innerHTML = '<i data-lucide="loader-circle"></i>Buscando...'; refreshIcons();
+        const geo = await geocodeAddress(address);
+        document.getElementById('fClientLat').value = geo.lat.toFixed(6);
+        document.getElementById('fClientLng').value = geo.lng.toFixed(6);
+        showToast('Coordenadas encontradas.', 'success');
+      }catch(err){ showToast(err.message || 'Falha ao buscar coordenadas.', 'error'); }
+      finally{ btnGeo.disabled = false; btnGeo.innerHTML = '<i data-lucide="map-pin"></i>Buscar coordenadas pelo endereço'; refreshIcons(); }
+    };
+    const btnLoc = document.getElementById('btnUseMyLocationClient');
+    btnLoc.onclick = async () => {
+      try{
+        btnLoc.disabled = true; btnLoc.innerHTML = '<i data-lucide="loader-circle"></i>Obtendo...'; refreshIcons();
+        const pos = await getCurrentPosition();
+        document.getElementById('fClientLat').value = pos.lat.toFixed(6);
+        document.getElementById('fClientLng').value = pos.lng.toFixed(6);
+        showToast('Localização atual aplicada.', 'success');
+      }catch(err){ showToast(err.message || 'Não foi possível obter localização.', 'error'); }
+      finally{ btnLoc.disabled = false; btnLoc.innerHTML = '<i data-lucide="locate-fixed"></i>Usar minha localização'; refreshIcons(); }
+    };
+    document.getElementById('btnSaveClient').onclick = () => {
+      const name = val('fClientName').trim();
+      if(!name){ showToast('Informe o nome do cliente.', 'error'); return; }
+      const payload = {
+        name,
+        phone: val('fClientPhone').trim(),
+        doc: val('fClientDoc').trim(),
+        address: val('fClientAddress').trim(),
+        city: val('fClientCity').trim(),
+        lat: safeNum(val('fClientLat').trim()),
+        lng: safeNum(val('fClientLng').trim()),
+        notes: val('fClientNotes').trim(),
+        createdAt: val('fClientCreatedAt') || todayISO()
+      };
+      if(isEdit){ Object.assign(c, payload); }
+      else { db.clients.push({ id: uid(), equipments: [], ...payload }); }
+      saveDB();
+      closeModal();
+      render();
+      if(isEdit) openClientDetail(c.id);
+      showToast(isEdit ? 'Cliente atualizado.' : 'Cliente cadastrado.', 'success');
+    };
+  }
+
+  function deleteClient(id){
+    const c = getClient(id); if(!c) return;
+    if(!confirmDialog(`Excluir o cliente "${c.name}"? Os serviços, notas, agenda e orçamentos vinculados também serão removidos.`)) return;
+    db.clients = db.clients.filter(x => x.id !== id);
+    db.services = db.services.filter(x => x.clientId !== id);
+    db.notes = db.notes.filter(x => x.clientId !== id);
+    db.agenda = db.agenda.filter(x => x.clientId !== id);
+    db.budgets = db.budgets.filter(x => x.clientId !== id);
+    saveDB();
+    if(currentClientId === id) currentClientId = null;
+    showScreen('clients');
+    render();
+    showToast('Cliente excluído.', 'success');
+  }
+
+  function openEquipmentModal(clientId, equipmentId=null){
+    const client = getClient(clientId);
+    if(!client){ showToast('Cliente não encontrado.', 'error'); return; }
+    const eq = equipmentId ? (client.equipments||[]).find(e=>e.id===equipmentId) : null;
+    const isEdit = !!eq;
+    openModal({
+      title: isEdit ? 'Editar equipamento' : 'Novo equipamento',
+      subtitle: `${client.name} • Cadastre os dados do aparelho para histórico e manutenção.`,
+      content: `
+        <div class="form-grid">
+          <div class="field"><label>Marca</label><input class="input" id="fEqBrand" value="${esc(eq?.brand)}" placeholder="Ex.: LG"></div>
+          <div class="field"><label>Modelo</label><input class="input" id="fEqModel" value="${esc(eq?.model)}" placeholder="Ex.: S4-W12JA31A"></div>
+          <div class="field"><label>BTUs</label><input class="input" id="fEqBtus" type="number" value="${esc(eq?.btus ?? '')}" placeholder="12000"></div>
+          <div class="field"><label>Tipo</label>
+            <select class="input" id="fEqType">
+              ${['','Split Hi-Wall','Split Inverter','Multi Split','Cassete','Piso-teto','Janela','Portátil','Outro'].map(t=>`<option value="${t}" ${eq?.type===t?'selected':''}>${t || 'Selecionar...'}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Número de série</label><input class="input" id="fEqSerial" value="${esc(eq?.serial)}" placeholder="Opcional"></div>
+          <div class="field"><label>Local de instalação</label><input class="input" id="fEqLocation" value="${esc(eq?.location)}" placeholder="Sala, quarto, escritório..."></div>
+          <div class="field"><label>Data de instalação</label><input class="input" id="fEqInstallDate" type="date" value="${esc(eq?.installDate || '')}"></div>
+          <div class="field"><label>Garantia até</label><input class="input" id="fEqWarranty" type="date" value="${esc(eq?.warranty || '')}"></div>
+          <div class="field full"><label>Observações técnicas</label><textarea class="input" id="fEqNotes" placeholder="Capacidade, gás, acesso, particularidades...">${esc(eq?.notes)}</textarea></div>
+        </div>`,
+      footer: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteEqModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveEq"><i data-lucide="save"></i>Salvar equipamento</button>`
+    });
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteEqModal').onclick = () => { closeModal(); deleteEquipment(client.id, eq.id); };
+    document.getElementById('btnSaveEq').onclick = () => {
+      const brand = val('fEqBrand').trim();
+      const model = val('fEqModel').trim();
+      if(!brand && !model){ showToast('Informe ao menos marca ou modelo.', 'error'); return; }
+      const payload = {
+        brand, model,
+        btus: safeNum(val('fEqBtus')),
+        type: val('fEqType'),
+        serial: val('fEqSerial').trim(),
+        location: val('fEqLocation').trim(),
+        installDate: val('fEqInstallDate') || null,
+        warranty: val('fEqWarranty') || null,
+        notes: val('fEqNotes').trim()
+      };
+      if(isEdit) Object.assign(eq, payload);
+      else { client.equipments = client.equipments || []; client.equipments.push({ id: uid(), ...payload }); }
+      saveDB(); closeModal(); render(); openClientDetail(client.id); showToast(isEdit ? 'Equipamento atualizado.' : 'Equipamento adicionado.', 'success');
+    };
+  }
+
+  function deleteEquipment(clientId, eqId){
+    const client = getClient(clientId); if(!client) return;
+    const eq = (client.equipments||[]).find(e=>e.id===eqId);
+    if(!confirmDialog(`Excluir o equipamento "${eq ? (eq.brand+' '+eq.model).trim() : ''}"?`)) return;
+    client.equipments = (client.equipments||[]).filter(e=>e.id!==eqId);
+    db.services.forEach(s => { if(s.clientId===clientId && s.equipmentId===eqId) s.equipmentId=null; });
+    saveDB(); render(); openClientDetail(clientId); showToast('Equipamento excluído.', 'success');
+  }
+
+  function nextServiceCode(){
+    db._seq = Number(db._seq || 0) + 1;
+    const code = 'OS-' + String(db._seq).padStart(4,'0');
+    return code;
+  }
+
+  function openServiceModal(serviceId=null, presetClientId=null){
+    const s = serviceId ? db.services.find(x=>x.id===serviceId) : null;
+    const isEdit = !!s;
+    const clientId = s?.clientId || presetClientId || (db.clients[0]?.id || '');
+    const clientOptions = db.clients.map(c => `<option value="${c.id}" ${c.id===clientId?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+    const getEquipOptions = (cid, selectedId='') => {
+      const c = getClient(cid);
+      const eqs = c?.equipments || [];
+      return `<option value="">Sem equipamento vinculado</option>` + eqs.map(e => `<option value="${e.id}" ${e.id===selectedId?'selected':''}>${escapeHtml(equipmentShort(e))}</option>`).join('');
+    };
+    openModal({
+      title: isEdit ? 'Editar serviço' : 'Novo serviço',
+      subtitle: isEdit ? `Atualize a OS ${esc(s.code)}.` : 'Registre o atendimento com status, materiais, valor e fotos.',
+      wide: true,
+      content: `
+        <div class="form-grid">
+          <div class="field"><label>Cliente *</label><select class="input" id="fSvcClient">${clientOptions || '<option value="">Cadastre um cliente primeiro</option>'}</select></div>
+          <div class="field"><label>Equipamento</label><select class="input" id="fSvcEquipment">${getEquipOptions(clientId, s?.equipmentId || '')}</select></div>
+          <div class="field"><label>Tipo de serviço</label>
+            <select class="input" id="fSvcType">
+              ${['Instalação','Desinstalação','Higienização','Manutenção preventiva','Manutenção corretiva','Recarga de gás','Troca de peça','Desobstrução de dreno','Visita técnica','Outro'].map(t=>`<option ${s?.type===t?'selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Status</label>
+            <select class="input" id="fSvcStatus">
+              ${['Pendente','Em andamento','Concluído'].map(t=>`<option ${ (s?.status||'Pendente')===t?'selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Data</label><input class="input" id="fSvcDate" type="date" value="${esc((s?.date || todayISO()).slice(0,10))}"></div>
+          <div class="field"><label>Valor (R$)</label><input class="input" id="fSvcValue" type="number" step="0.01" min="0" value="${esc(s?.value ?? '')}" placeholder="0,00"></div>
+          <div class="field full"><label>Descrição do serviço</label><textarea class="input" id="fSvcDesc" placeholder="O que foi feito, diagnóstico, testes...">${esc(s?.description)}</textarea></div>
+          <div class="field full"><label>Peças / materiais utilizados</label><textarea class="input" id="fSvcMaterials" placeholder="Ex.: Suporte, gás R410A, fita, dreno..." style="min-height:80px">${esc(s?.materials)}</textarea></div>
+          <div class="field full"><label>Fotos (opcional)</label><input class="input" id="fSvcPhotos" type="file" accept="image/*" multiple>
+            <div class="hint">As fotos são salvas localmente no navegador (LocalStorage). Use poucas imagens para não pesar o armazenamento.</div>
+            <div id="svcPhotosPreview" class="thumbs" style="margin-top:10px">${(s?.photos||[]).map((src,idx)=>`<div class="thumb"><img src="${src}" alt="foto"><button type="button" onclick="removeServicePhoto('${s.id}', ${idx})">×</button></div>`).join('')}</div>
+          </div>
+          <div class="field full"><label>Observações internas</label><textarea class="input" id="fSvcNotes" placeholder="Observações para você/empresa..." style="min-height:80px">${esc(s?.notes)}</textarea></div>
+        </div>`,
+      footer: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteSvcModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveSvc"><i data-lucide="save"></i>Salvar serviço</button>`
+    });
+
+    const clientSel = document.getElementById('fSvcClient');
+    const eqSel = document.getElementById('fSvcEquipment');
+    clientSel.onchange = () => { eqSel.innerHTML = getEquipOptions(clientSel.value, ''); };
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteSvcModal').onclick = () => { closeModal(); deleteService(s.id); };
+
+    document.getElementById('btnSaveSvc').onclick = async () => {
+      const clientIdVal = val('fSvcClient');
+      if(!clientIdVal){ showToast('Selecione um cliente.', 'error'); return; }
+      const photosInput = document.getElementById('fSvcPhotos');
+      let photos = isEdit ? (s.photos || []).slice() : [];
+      if(photosInput.files && photosInput.files.length){
+        const newPhotos = await readFilesAsDataUrls(photosInput.files, 6 - photos.length);
+        photos = photos.concat(newPhotos);
+      }
+      const payload = {
+        clientId: clientIdVal,
+        equipmentId: val('fSvcEquipment') || null,
+        type: val('fSvcType'),
+        status: val('fSvcStatus'),
+        date: val('fSvcDate') || todayISO(),
+        value: Number(val('fSvcValue') || 0),
+        description: val('fSvcDesc').trim(),
+        materials: val('fSvcMaterials').trim(),
+        notes: val('fSvcNotes').trim(),
+        photos
+      };
+      if(isEdit){ Object.assign(s, payload); }
+      else { db.services.push({ id: uid(), code: nextServiceCode(), createdAt: nowISO(), ...payload }); }
+      saveDB(); closeModal(); render();
+      if(currentScreen === 'client-detail' && currentClientId) renderClientDetail();
+      showToast(isEdit ? 'Serviço atualizado.' : 'Serviço registrado.', 'success');
+    };
+  }
+
+  function removeServicePhoto(serviceId, index){
+    const s = db.services.find(x=>x.id===serviceId); if(!s) return;
+    s.photos = (s.photos||[]).filter((_,i)=>i!==index);
+    saveDB();
+    openServiceModal(serviceId);
+    showToast('Foto removida.', 'success');
+  }
+
+  function readFilesAsDataUrls(fileList, maxCount=4){
+    const files = Array.from(fileList || []).slice(0, Math.max(0,maxCount));
+    return Promise.all(files.map(file => new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    }))).then(list => list.filter(Boolean));
+  }
+
+  function deleteService(id){
+    const s = db.services.find(x=>x.id===id); if(!s) return;
+    if(!confirmDialog('Excluir este serviço?')) return;
+    db.services = db.services.filter(x=>x.id!==id);
+    saveDB(); render();
+    if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+    showToast('Serviço excluído.', 'success');
+  }
