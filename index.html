@@ -399,6 +399,37 @@
     .diagram-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
     .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#c3d2e1;padding:6px 8px;background:#111a24;border:1px solid #223247;border-radius:999px}
     .legend-dot{width:10px;height:10px;border-radius:3px}
+
+    /* route / gps */
+    #routeMap{height:62vh;min-height:420px;border-radius:16px;overflow:hidden;background:#0d141d;border:1px solid #223247;position:relative}
+    .maplibregl-map,.maplibregl-canvas{width:100% !important;height:100% !important}
+    .map-float{position:absolute;z-index:5;display:flex;gap:8px}
+    .map-float.right{right:12px;bottom:12px;flex-direction:column}
+    .map-layout{display:grid;grid-template-columns:1.4fr .9fr;gap:16px;align-items:start}
+    .map-card{padding:16px}
+    .map-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+    .map-toolbar h3{font-size:18px;margin:0}
+    .map-toolbar p{font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.5}
+    .map-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .route-stats,.map-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .route-stat{background:#111a24;border:1px solid #223247;border-radius:14px;padding:12px;min-width:0}
+    .route-stat .label{font-size:11px;color:var(--text-muted);display:block;margin-bottom:6px}
+    .route-stat .value{font-size:16px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .map-mini{margin-top:12px}
+    .gps-note{font-size:12px;color:var(--text-muted);line-height:1.6}
+    .stop-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .stop-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #1d2a38}
+    .stop-item:last-child{border-bottom:none;padding-bottom:0}
+    .stop-badge{width:30px;height:30px;border-radius:10px;background:rgba(57,184,255,.12);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}
+    .stop-badge svg{width:15px;height:15px}
+    .stop-body{min-width:0;flex:1}
+    .stop-title{font-size:13px;font-weight:700}
+    .stop-sub{font-size:12px;color:var(--text-muted);margin-top:3px;line-height:1.5}
+    .stop-actions{flex-shrink:0}
+    .leaflet-container{font-family:inherit;background:#0d141d}
+    .route-layout{display:grid;grid-template-columns:1.4fr .9fr;gap:16px}
+    @media (max-width: 1100px){ .map-layout,.route-layout,.route-grid{grid-template-columns:1fr} #routeMap{height:56vh;min-height:360px} }
+    @media (max-width: 700px){ .route-stats,.map-stats{grid-template-columns:1fr} #routeMap{height:52vh;min-height:320px} .map-toolbar{flex-direction:column;align-items:flex-start} }
   </style>
 </head>
 <body>
@@ -668,7 +699,8 @@
                   <p id="routeMapSubtitle">Selecione um destino ou use sua localização para calcular a rota.</p>
                 </div>
                 <div class="row" style="gap:8px;flex-wrap:wrap">
-                  <span class="pill blue" id="routeStatusPill">GPS pronto</span>
+                  <span class="pill blue" id="routeStatusPill">Mapa pronto</span>
+                  <button class="btn btn-secondary btn-sm" id="btnUseGpsTop"><i data-lucide="locate-fixed"></i>Usar minha localização</button>
                 </div>
               </div>
               <div id="routeMap"></div>
@@ -2956,16 +2988,26 @@ const initials = (name='') => {
   let radarMarkers = [];
 
   const MAP_STYLES = {
-    streets: 'https://tiles.openfreemap.org/styles/liberty',
+    streets: {
+      version: 8,
+      sources: {
+        osm: { type:'raster', tiles:[
+          'https://a.tile.openstreetmap.org/{z}/{x}/{y}.png',
+          'https://b.tile.openstreetmap.org/{z}/{x}/{y}.png',
+          'https://c.tile.openstreetmap.org/{z}/{x}/{y}.png'
+        ], tileSize:256, attribution:'&copy; OpenStreetMap contributors', maxzoom: 19 }
+      },
+      layers: [{ id:'osm', type:'raster', source:'osm', minzoom:0, maxzoom:22 }]
+    },
     satellite: {
       version: 8,
       sources: {
         esri: { type:'raster', tiles:[
           'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
-        ], tileSize:256, attribution:'Tiles &copy; Esri' },
+        ], tileSize:256, attribution:'Tiles &copy; Esri', maxzoom: 19 },
         labels: { type:'raster', tiles:[
           'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'
-        ], tileSize:256, attribution:'Labels &copy; Esri' }
+        ], tileSize:256, attribution:'Labels &copy; Esri', maxzoom: 19 }
       },
       layers: [
         { id:'esri', type:'raster', source:'esri' },
@@ -2978,32 +3020,40 @@ const initials = (name='') => {
     const el = document.getElementById('routeMap');
     if(!el) return;
     if(map){ setTimeout(()=>{ try{ map.resize(); }catch(e){} }, 80); return; }
-    if(typeof maplibregl === 'undefined'){ setRouteStatus('Mapa indisponível (MapLibre não carregou).', false); return; }
-    map = new maplibregl.Map({
-      container: el,
-      style: MAP_STYLES.streets,
-      center: [-51.9253, -14.2350],
-      zoom: 4,
-      pitch: 0,
-      bearing: 0,
-      attributionControl: true
-    });
-    map.addControl(new maplibregl.NavigationControl({visualizePitch:true, showCompass:true, showZoom:true}), 'top-right');
-    const geo = new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true}, trackUserLocation:false, showUserLocation:true, showAccuracyCircle:true});
-    map.addControl(geo, 'top-right');
-    map.addControl(new maplibregl.ScaleControl({maxWidth:120, unit:'metric'}), 'bottom-left');
-    map.on('load', () => {
-      ensureRouteLayers();
-      if(map3D) apply3D(true);
-      if(radarLayerOn) loadRadarCameras();
-      try{ map.resize(); }catch(e){}
-    });
-    map.on('style.load', () => {
-      ensureRouteLayers();
-      if(lastRouteData && lastRouteData.coords) setRouteLine(lastRouteData.coords);
-      if(map3D) apply3D(true);
-      if(radarLayerOn) loadRadarCameras();
-    });
+    if(typeof maplibregl === 'undefined'){ setRouteStatus('Mapa indisponível (MapLibre não carregou). Verifique a internet.', false); return; }
+    try{
+      map = new maplibregl.Map({
+        container: el,
+        style: MAP_STYLES.streets,
+        center: [-46.6333, -23.5505], // SP fallback
+        zoom: 11,
+        pitch: 0,
+        bearing: 0,
+        attributionControl: true
+      });
+      map.addControl(new maplibregl.NavigationControl({visualizePitch:true, showCompass:true, showZoom:true}), 'top-right');
+      const geo = new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true}, trackUserLocation:false, showUserLocation:true, showAccuracyCircle:true});
+      map.addControl(geo, 'top-right');
+      map.addControl(new maplibregl.ScaleControl({maxWidth:120, unit:'metric'}), 'bottom-left');
+      map.on('load', () => {
+        ensureRouteLayers();
+        if(map3D) apply3D(true);
+        if(radarLayerOn) loadRadarCameras();
+        try{ map.resize(); }catch(e){}
+        // auto center: GPS -> IP -> keep SP
+        autoCenterOnUser();
+      });
+      map.on('style.load', () => {
+        ensureRouteLayers();
+        if(lastRouteData && lastRouteData.coords) setRouteLine(lastRouteData.coords);
+        if(map3D) apply3D(true);
+        if(radarLayerOn) loadRadarCameras();
+      });
+      map.on('error', (e) => { console.warn('map error', e && e.error || e); });
+    }catch(err){
+      console.error(err);
+      setRouteStatus('Erro ao iniciar mapa: ' + (err.message||err), false);
+    }
   }
 
   function ensureRouteLayers(){
@@ -3139,14 +3189,69 @@ const initials = (name='') => {
     return new Promise((resolve, reject) => {
       if(!navigator.geolocation){ reject(new Error('Geolocalização não suportada neste navegador.')); return; }
       navigator.geolocation.getCurrentPosition(
-        pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy }),
+        pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy, source:'gps' }),
         err => {
           const msg = err.code === 1 ? 'Permissão de localização negada.' : err.code === 2 ? 'Localização indisponível.' : 'Tempo esgotado ao obter localização.';
-          reject(new Error(msg));
+          const e = new Error(msg); e.code = err.code; reject(e);
         },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
       );
     });
+  }
+
+  async function getApproxLocationByIP(){
+    // Fallback when GPS is denied/unavailable (approximate city-level)
+    const endpoints = [
+      'https://ipapi.co/json/',
+      'https://ipwho.is/'
+    ];
+    for(const url of endpoints){
+      try{
+        const res = await fetch(url, { headers: { 'Accept':'application/json' } });
+        if(!res.ok) continue;
+        const d = await res.json();
+        const lat = Number(d.latitude ?? d.lat);
+        const lng = Number(d.longitude ?? d.lon ?? d.lng);
+        if(Number.isFinite(lat) && Number.isFinite(lng)){
+          const city = d.city || d.town || '';
+          const region = d.region || d.region_code || d.state || '';
+          const country = d.country_name || d.country || '';
+          const label = [city, region, country].filter(Boolean).join(', ') || 'Localização aproximada por IP';
+          return { lat, lng, accuracy: 5000, source:'ip', label };
+        }
+      }catch(e){ /* try next */ }
+    }
+    throw new Error('Não foi possível obter localização por IP.');
+  }
+
+  async function getBestLocation(){
+    try{
+      return await getCurrentPosition();
+    }catch(err){
+      // fallback to IP
+      try{
+        const ip = await getApproxLocationByIP();
+        return ip;
+      }catch(e){
+        throw err; // keep original GPS error
+      }
+    }
+  }
+
+  async function autoCenterOnUser(){
+    try{
+      const pos = await getBestLocation();
+      if(!map || !Number.isFinite(pos.lat)) return;
+      routeOrigin = { lat: pos.lat, lng: pos.lng, label: pos.source==='ip' ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização' };
+      const originInput = document.getElementById('routeOrigin');
+      if(originInput && !originInput.value) originInput.value = pos.source==='ip' ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização atual';
+      addMarker(pos.lat, pos.lng, pos.source==='ip' ? 'Localização aproximada (IP)' : 'Minha localização', '#57e2ad');
+      map.easeTo({ center:[pos.lng, pos.lat], zoom: pos.source==='ip' ? 12 : 15 });
+      setRouteStatus(pos.source==='ip' ? 'Localização aproximada por IP' : 'GPS pronto', true);
+    }catch(e){
+      // keep default center
+      setRouteStatus('Mapa pronto (sem GPS)', null);
+    }
   }
 
   function setRouteStatus(text, ok=null){
@@ -3315,26 +3420,35 @@ const initials = (name='') => {
       const o = document.getElementById('routeOrigin');
       if(base && o && !o.value) o.value = base;
     }
-    setTimeout(()=>{ if(map) try{ map.resize(); }catch(e){} }, 120);
+    // force size after layout
+    [80, 250, 600].forEach(ms => setTimeout(()=>{ try{ if(map) map.resize(); }catch(e){} }, ms));
   }
 
   async function useCurrentLocationAsOrigin(){
     try{
-      setRouteStatus('Obtendo localização atual...');
-      const pos = await getCurrentPosition();
-      routeOrigin = { lat: pos.lat, lng: pos.lng, label: `Minha localização (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})` };
+      setRouteStatus('Obtendo localização...');
+      let pos;
+      try {
+        pos = await getCurrentPosition();
+      } catch (gpsErr) {
+        setRouteStatus('GPS indisponível, usando localização por IP...', null);
+        pos = await getApproxLocationByIP();
+        showToast('GPS indisponível. Usando localização aproximada por IP.', 'warning');
+      }
+      const isIp = pos.source === 'ip';
+      routeOrigin = { lat: pos.lat, lng: pos.lng, label: isIp ? (pos.label || 'Localização aproximada (IP)') : `Minha localização (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})` };
       const originInput = document.getElementById('routeOrigin');
-      if(originInput) originInput.value = 'Minha localização atual';
+      if(originInput) originInput.value = isIp ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização atual';
       ensureMap();
       clearMapOverlays();
-      addMarker(pos.lat, pos.lng, 'Minha localização', '#57e2ad');
+      addMarker(pos.lat, pos.lng, isIp ? 'Localização aproximada (IP)' : 'Minha localização', '#57e2ad');
       if(routeDestination && Number.isFinite(routeDestination.lat)){
         addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff');
         fitMapToPoints([routeOrigin, routeDestination]);
-      } else {
-        map.setView([pos.lat, pos.lng], 15);
+      } else if(map) {
+        map.easeTo({ center:[pos.lng, pos.lat], zoom: isIp ? 12 : 16, pitch: map3D ? 55 : 0 });
       }
-      setRouteStatus('Localização atual definida.', true);
+      setRouteStatus(isIp ? 'Origem aproximada por IP definida.' : 'Localização atual definida.', true);
     }catch(err){
       console.error(err);
       setRouteStatus(err.message || 'Não foi possível obter a localização.', false);
@@ -3999,6 +4113,7 @@ const initials = (name='') => {
     // routes
     on('btnUseGps','click', useCurrentLocationAsOrigin);
     on('btnSetOriginGps','click', useCurrentLocationAsOrigin);
+    on('btnUseGpsTop','click', useCurrentLocationAsOrigin);
     on('btnCalcRoute','click', handleCalcRoute);
     on('btnOpenGoogleMaps','click', ()=>openInMaps('google'));
     on('btnOpenWaze','click', ()=>openInMaps('waze'));
