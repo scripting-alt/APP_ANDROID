@@ -1088,7 +1088,7 @@
     return new Date(d.getTime() - off*60000).toISOString().slice(0,10);
   };
   const nowISO = () => new Date().toISOString();
-  const escapeHtml = (str='') => String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const escapeHtml = (str='') => String(str ?? '').replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const fmtDate = (iso) => {
     if(!iso) return '—';
     const p = String(iso).slice(0,10).split('-');
@@ -1115,7 +1115,14 @@
     if (d.length <= 11) d = '55' + d;
     return 'https://wa.me/' + d;
   };
-  const initials = (name='') => {
+  
+  const esc = (s) => escapeHtml(s ?? '');
+  const val = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
+  const checked = (id) => { const el = document.getElementById(id); return !!(el && el.checked); };
+  const safeNum = (v) => { if(v === '' || v === null || v === undefined) return null; const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
+  const fmtDateTime = (iso) => { if(!iso) return '—'; const d = new Date(iso); if(isNaN(d.getTime())) return fmtDate(iso); return d.toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'}); };
+  const categoryIcon = (cat) => iconForCategory(cat);
+const initials = (name='') => {
     const parts = String(name).trim().split(/\s+/).filter(Boolean);
     if(!parts.length) return '?';
     return ((parts[0][0]||'') + (parts.length>1 ? parts[parts.length-1][0] : '')).toUpperCase();
@@ -1148,7 +1155,7 @@
   };
   const debounce = (fn, ms=250) => { let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; };
   const deepClone = (obj) => JSON.parse(JSON.stringify(obj));
-  const safeNum = (v) => { if(v === '' || v === null || v === undefined) return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
+  // safeNum defined above
   const hasCoords = (obj) => obj && safeNum(obj.lat) !== null && safeNum(obj.lng) !== null;
   const fmtKm = (km) => {
     if(km === null || km === undefined || isNaN(km)) return '—';
@@ -1259,6 +1266,9 @@
 
   /* ---------- Storage / State ---------- */
   let db = loadDB();
+  function normalizeDB(data){ return migrateDB(data); }
+  function defaultDB(){ return getDefaultData(); }
+
 
   function loadDB(){
     try {
@@ -1639,9 +1649,14 @@
     overlay.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
   }
-  function confirmDialog({title='Confirmar', message='Deseja continuar?', confirmText='Confirmar', cancelText='Cancelar', danger=false, onConfirm}){
+  function confirmDialog(arg){
+    if(typeof arg === 'string'){
+      return window.confirm(arg);
+    }
+    const {title='Confirmar', message='Deseja continuar?', confirmText='Confirmar', cancelText='Cancelar', danger=false, onConfirm} = arg || {};
     openModal({
       title,
+      subtitle: '',
       content: `<p style="font-size:14px;color:#d7e3ef;line-height:1.75">${escapeHtml(message)}</p>`,
       footer: `
         <button class="btn btn-ghost" id="confirmCancel">${escapeHtml(cancelText)}</button>
@@ -1863,9 +1878,83 @@
     `);
   }
 
-    // Instalação
-    {
-      id:'inst-split', category:'Instalação de ar-condicionado', name:'Instalação de Split Hi-Wall', icon:'air-vent', imageKind:'split', diagramKind:'split',
+
+  /* ---------- Library Data (visual manuals) ---------- */
+  const LIBRARY = [
+    { id:'bomba-aspen', category:'Bombas de drenagem', name:'Bombas Aspen (visão geral)', icon:'droplets', imageKind:'pump', diagramKind:'pump',
+      description:'Bombas de drenagem removem a água de condensado quando o dreno por gravidade não é possível. A Aspen possui linhas compactas e de maior capacidade; a escolha depende da vazão e da altura manométrica exigidas pela instalação.',
+      specs:[['Aplicação','Remoção de condensado de evaporadoras'],['Tipo','Mini e maxi (varia por modelo)'],['Acionamento','Boia/sensor de nível (conforme modelo)'],['Alimentação','Conforme etiqueta/manual do modelo'],['Vazão / recalque','Pendente de documentação (varia por modelo)']],
+      install:['Desligue a alimentação elétrica antes de qualquer intervenção.','Posicione o reservatório nivelado e acessível para manutenção.','Conecte a entrada do dreno da evaporadora ao reservatório.','Conecte a descarga no trajeto recomendado, evitando sifões e dobras.','Faça a ligação elétrica conforme o esquema do modelo (alimentação e alarme, se houver).','Teste com água limpa para confirmar acionamento, vazão e estanqueidade.'],
+      use:['Use apenas para condensado de água limpa.','Mantenha a mangueira de descarga livre e bem fixada.','Verifique periodicamente o acionamento da boia/sensor.'],
+      care:['Limpe reservatório, boia e entradas conforme o ambiente.','Não opere a bomba a seco.','Mantenha acesso para inspeção.'],
+      problems:[['Bomba não liga','Sem alimentação, boia travada ou sensor sujo.'],['Vazamento','Mangueira solta/rachada ou reservatório desnivelado.'],['Ruído excessivo','Vibração, fixação ruim ou sujeira no mecanismo.'],['Não bombeia','Obstrução, ar na linha ou altura acima da capacidade.']],
+      solutions:['Conferir tensão e conexões pelo manual do modelo.','Limpar reservatório, boia e filtros.','Desobstruir e reorganizar a descarga.','Confirmar se o modelo atende a vazão/altura da instalação.'],
+      manualNote:'Especificações de vazão, altura manométrica, nível de ruído e esquema elétrico variam por modelo. Consulte o manual oficial da Aspen para o modelo exato.' },
+    { id:'mini-orange', category:'Bombas de drenagem', name:'Aspen Mini Orange', icon:'droplets', imageKind:'pump', diagramKind:'pump',
+      description:'Minibomba Aspen compacta, muito aplicada em splits e fan coils de pequeno porte. O desempenho e as conexões variam conforme a versão (ex.: Silence/Elite).',
+      specs:[['Fabricante','Aspen Pumps'],['Linha','Mini Orange'],['Aplicação típica','Splits / unidades compactas (conforme modelo)'],['Alimentação','Pendente de documentação (varia por versão)'],['Vazão máxima','Pendente de documentação (varia por versão)'],['Recalque máximo','Pendente de documentação (varia por versão)']],
+      install:['Instale o corpo da bomba protegido e o reservatório nivelado.','Conecte entrada de condensado e descarga com mangueiras bem fixadas.','Faça a ligação elétrica seguindo o diagrama da versão instalada.','Execute teste com água para validar acionamento e estanqueidade.'],
+      use:['Mantenha a descarga sem dobras.','Evite esmagamento ou aquecimento da mangueira.'],
+      care:['Higienize reservatório e sensor periodicamente.','Inspecione mangueiras quanto a ressecamento.'],
+      problems:[['Desarme por alarme','Descarga obstruída ou falha de bombeamento.'],['Gotejamento na evaporadora','Bomba não acionou ou entrada mal conectada.']],
+      solutions:['Desobstruir descarga e limpar sensor/boia.','Rever ligações elétricas e nivelamento.','Confirmar capacidade do modelo para a aplicação.'],
+      manualNote:'Não inventar especificações: consulte a ficha técnica/manual da versão Mini Orange instalada.' },
+    { id:'mini-aqua', category:'Bombas de drenagem', name:'Aspen Mini Aqua', icon:'droplets', imageKind:'pump', diagramKind:'pump',
+      description:'Minibomba de perfil compacto para locais com espaço limitado. A posição de montagem e os limites de desempenho dependem da versão.',
+      specs:[['Fabricante','Aspen Pumps'],['Linha','Mini Aqua'],['Aplicação típica','Evaporadoras com espaço reduzido'],['Alimentação','Pendente de documentação (varia por versão)'],['Vazão máxima','Pendente de documentação (varia por versão)'],['Ruído','Pendente de documentação (varia por versão)']],
+      install:['Posicione conforme orientação do fabricante (respeitar posição de montagem).','Conecte dreno de entrada e linha de descarga com fixação segura.','Ligue alimentação e alarme conforme o esquema do modelo.','Teste com água e verifique ausência de vazamentos.'],
+      use:['Usar quando o dreno por gravidade não for viável.','Garantir acesso para limpeza.'],
+      care:['Higienizar reservatório e checar boia/sensor.','Verificar lodo/alga na linha.'],
+      problems:[['Água retornando','Sifão/obstrução na descarga.'],['Intermitência','Sensor sujo ou conexão frouxa.']],
+      solutions:['Refazer rota da descarga evitando retenções.','Limpar sensor e reapertar conexões.','Validar especificações no manual da versão instalada.'],
+      manualNote:'Pendente de documentação do modelo específico. Use o manual oficial da Aspen correspondente.' },
+    { id:'maxi-orange', category:'Bombas de drenagem', name:'Aspen Maxi Orange', icon:'droplets', imageKind:'pump', diagramKind:'pump',
+      description:'Bomba para aplicações com maior demanda de vazão ou altura manométrica, como cassetes, dutados ou linhas longas.',
+      specs:[['Fabricante','Aspen Pumps'],['Linha','Maxi Orange'],['Aplicação típica','Cassetes, dutados e maior recalque'],['Alimentação','Pendente de documentação (varia por versão)'],['Vazão máxima','Pendente de documentação (varia por versão)'],['Recalque máximo','Pendente de documentação (varia por versão)']],
+      install:['Instale em base firme e nivelada, próxima ao ponto de coleta.','Dimensione a descarga conforme distância e altura de recalque.','Execute ligação elétrica e intertravamento de alarme quando previsto.','Teste com volume de água suficiente para acionar a boia.'],
+      use:['Ideal quando minibombas não atendem a altura/vazão.','Respeitar o limite de recalque do modelo.'],
+      care:['Fazer manutenção preventiva periódica.','Inspecionar válvula de retenção (se houver).'],
+      problems:[['Não alcança o ponto de descarte','Altura acima da capacidade do modelo.'],['Aciona alarme da evaporadora','Nível alto por obstrução ou falha de fiação.']],
+      solutions:['Confirmar recalque real e selecionar modelo compatível.','Revisar alarme e desobstruir descarga.','Consultar diagrama elétrico do manual.'],
+      manualNote:'Consulte o datasheet/manual oficial do modelo Maxi Orange para obter vazão, recalque e esquema elétrico corretos.' },
+    { id:'drenagem-sistemas', category:'Bombas de drenagem', name:'Sistemas de drenagem e boas práticas', icon:'pipe', imageKind:'pump', diagramKind:'split',
+      description:'A drenagem correta evita gotejamento, mau cheiro e danos. Priorize gravidade; quando não for possível, use bomba dimensionada corretamente.',
+      specs:[['Tipo','Gravidade ou bomba'],['Materiais comuns','Mangueira/PVC/isolamento (conforme projeto)'],['Caimento','Contínuo, sem contraqueda (seguir manual/projeto)'],['Pontos críticos','Sifões, barrigas, falta de acesso para limpeza']],
+      install:['Prefira dreno por gravidade sempre que houver desnível suficiente.','Garanta caimento contínuo até o descarte, sem "barrigas".','Evite emendas desnecessárias e fixe as conexões.','Isole o dreno quando houver risco de condensação externa.','Quando usar bomba, preveja acesso para limpeza e teste.'],
+      use:['Teste o dreno com água após instalação/manutenção.','Oriente o cliente sobre sinais de entupimento.'],
+      care:['Higienize bandeja e linha periodicamente.','Use produtos compatíveis.'],
+      problems:[['Gotejamento','Dreno entupido, sem caimento ou desconectado.'],['Retorno de água','Ponto baixo formando sifão.'],['Mau cheiro','Biofilme/sujeira na bandeja ou linha.']],
+      solutions:['Desobstruir e limpar bandeja.','Refazer traçado com caimento contínuo.','Aplicar higienização e definir preventiva.'],
+      manualNote:'Parâmetros de diâmetro e caimento devem seguir o manual do fabricante do equipamento e boas práticas de instalação.' },
+    { id:'drenagem-ligacao', category:'Bombas de drenagem', name:'Instalação e ligação elétrica de bomba de dreno', icon:'plug-zap', imageKind:'eletric', diagramKind:'eletric',
+      description:'A ligação elétrica deve seguir o diagrama do modelo da bomba e do equipamento. Muitas bombas possuem contato de alarme para segurança.',
+      specs:[['Alimentação','Conforme modelo (confirmar etiqueta/manual)'],['Contatos','Alimentação e alarme/segurança (quando houver)'],['Proteção','Desligar disjuntor antes de intervir'],['Ferramentas','Multímetro/alicate, ferramentas isoladas']],
+      install:['Desenergize o circuito e confirme ausência de tensão.','Identifique terminais de alimentação e alarme no manual.','Conecte a alimentação na tensão correta.','Interligue o contato de alarme ao circuito indicado pelo fabricante do A/C (se aplicável).','Organize cabos com proteção mecânica.','Teste enchendo o reservatório até acionar bomba e alarme.'],
+      use:['Nunca ligar em tensão diferente da especificada.','Manter conexões firmes e isoladas.'],
+      care:['Revisar conexões em preventivas.','Verificar aquecimento/carbonização.'],
+      problems:[['Não energiza','Fusível/disjuntor, ligação incorreta, cabo rompido.'],['Desarme indevido','Contato de alarme invertido ou mal configurado.']],
+      solutions:['Medir tensão/continuidade com instrumento adequado.','Corrigir bornes conforme diagrama.','Refazer emendas defeituosas.'],
+      manualNote:'Sempre seguir o esquema elétrico oficial do modelo da bomba e do fabricante do ar-condicionado.' },
+    { id:'drenagem-manutencao', category:'Bombas de drenagem', name:'Limpeza e manutenção de sistemas de drenagem', icon:'brush-cleaning', imageKind:'pump', diagramKind:'pump',
+      description:'Rotina de limpeza previne entupimentos e transbordamentos. A frequência depende do uso e do ambiente.',
+      specs:[['Periodicidade','Definir conforme uso/ambiente'],['Itens a limpar','Filtro, bandeja, mangueira, reservatório, boia'],['Produtos','Compatíveis com plásticos e serpentina'],['EPI','Luvas/óculos conforme produto e ambiente']],
+      install:['Desligue o equipamento e proteja a área.','Remova sujeira solta da bandeja/reservatório.','Lave com produto adequado e enxágue.','Desobstrua mangueiras (sopro/aspiração/fluxo de água).','Remonte e teste o escoamento com água.'],
+      use:['Registre a data da limpeza no histórico.','Recomende intervalo de preventiva.'],
+      care:['Não perfure bandeja/mangueiras.','Evitar produtos agressivos não recomendados.'],
+      problems:[['Entupimento recorrente','Biofilme, falta de caimento, falta de preventiva.'],['Boia travando','Resíduos no reservatório.']],
+      solutions:['Aumentar frequência de limpeza e revisar traçado.','Instalar/limpar acessórios conforme necessidade.'],
+      manualNote:'Siga as orientações do fabricante do equipamento e dos produtos de limpeza utilizados.' },
+    { id:'drenagem-problemas', category:'Bombas de drenagem', name:'Solução de problemas em drenagem', icon:'circle-alert', imageKind:'pump', diagramKind:'pump',
+      description:'Guia visual para diagnóstico rápido de falhas comuns em drenagem por gravidade ou com bomba.',
+      specs:[['Sintomas','Gotejamento, alarme, transbordo, ruído, mau cheiro'],['Ferramentas','Lanterna, soprador/aspirador, multímetro, recipiente'],['Teste básico','Verter água e observar fluxo completo'],['Registro','Documentar causa raiz na OS']],
+      install:['Identifique se o sistema é por gravidade ou com bomba.','Verifique caimento, obstruções e conexões.','Teste com água limpa e observe o fluxo completo.'],
+      use:['Sempre testar após a correção.'],
+      care:['Registrar a causa raiz no histórico do cliente.'],
+      problems:[['Goteja na evaporadora','Bandeja trincada, dreno entupido, unidade desnivelada.'],['Bomba cicla sem parar','Entrada constante de água, boia com defeito, retorno na descarga.'],['Desliga por segurança','Alarme atuando por nível alto.']],
+      solutions:['Nivelar evaporadora, limpar bandeja/dreno e testar.','Checar retenção/rota da descarga e estado da boia.','Corrigir causa do nível alto antes de religar.'],
+      manualNote:'Em caso de dúvida sobre o diagrama de alarme, consultar manual do modelo específico.' },
+
+    { id:'inst-split', category:'Instalação de ar-condicionado', name:'Instalação de Split Hi-Wall', icon:'air-vent', imageKind:'split', diagramKind:'split',
       description:'Procedimento visual de referência para instalação de ar-condicionado split. Sempre prevalecem as instruções do fabricante e normas técnicas aplicáveis.',
       specs:[['Tipo','Split Hi-Wall'],['Ferramentas','Furadeira, flangeador, torquímetro, bomba de vácuo, manifold, nível'],['Vácuo','Realizar conforme manual/ferramenta (vacuômetro)'],['Alimentação','Conforme etiqueta do equipamento'],['Dreno','Com caimento contínuo e teste com água']],
       install:['Avaliar local: estrutura, distância, alimentação elétrica e ponto de dreno.','Fixar placa da evaporadora nivelada e fazer furo com caimento.','Instalar suporte da condensadora em local ventilado e firme.','Passar tubulação, dreno e interligação elétrica com proteção.','Flangear conexões com qualidade e aplicar torque adequado.','Realizar teste de estanqueidade conforme procedimento técnico.','Fazer vácuo com vacuômetro e teste de subida (holding).','Abrir válvulas/liberar fluido conforme manual e testar funcionamento.','Verificar corrente, temperaturas, dreno e acabamento final.'],
@@ -1873,10 +1962,8 @@
       care:['Evitar curvas acentuadas e amassamentos na tubulação.','Garantir isolamento térmico contínuo.','Proteger conexões expostas quando necessário.'],
       problems:[['Vazamento de água','Dreno sem caimento, unidade desnivelada ou obstrução.'],['Baixo rendimento','Vazamento, vácuo insuficiente, obstrução de ar.'],['Vibração/ruído','Suporte frouxo, tubulação encostando, desalinhamento.']],
       solutions:['Rever nível, caimento e teste de dreno.','Conferir estanqueidade, vácuo e parâmetros elétricos/térmicos.','Reapertar fixações e corrigir pontos de contato.'],
-      manualNote:'Torques, bitolas, limite de distância/altura e carga adicional variam por fabricante/modelo. Consulte o manual do equipamento.'
-    },
-    {
-      id:'inst-inverter', category:'Instalação de ar-condicionado', name:'Instalação de Split Inverter', icon:'cpu', imageKind:'split', diagramKind:'split',
+      manualNote:'Torques, bitolas, limite de distância/altura e carga adicional variam por fabricante/modelo. Consulte o manual do equipamento.' },
+    { id:'inst-inverter', category:'Instalação de ar-condicionado', name:'Instalação de Split Inverter', icon:'cpu', imageKind:'split', diagramKind:'split',
       description:'A instalação inverter segue os princípios do split convencional, com atenção extra à qualidade elétrica, aterramento, comunicação e vácuo.',
       specs:[['Tipo','Split Inverter'],['Atenção elétrica','Alimentação estável, disjuntor/cabo conforme manual'],['Aterramento','Recomendado/obrigatório conforme fabricante'],['Vácuo','Etapa crítica (sensível à umidade/contaminação)'],['Comunicação','Interligação conforme diagrama do modelo']],
       install:['Seguir os passos da instalação de split convencional.','Confirmar seção de cabos e proteção conforme manual.','Garantir aterramento adequado e bornes firmes.','Evitar emendas indevidas na interligação.','Realizar vácuo rigoroso e teste de estanqueidade.','Testar operação e verificar parâmetros elétricos/térmicos.'],
@@ -1884,32 +1971,26 @@
       care:['Não pular etapa de vácuo.','Não usar cabos subdimensionados.','Evitar conexões frouxas.'],
       problems:[['Erro elétrico/comunicação','Ligação incorreta, falta de aterramento, queda de tensão.'],['Baixo desempenho','Vazamento, vácuo insuficiente, dimensionamento incorreto.']],
       solutions:['Revisar diagrama elétrico e aterramento.','Refazer estanqueidade/vácuo se necessário.','Consultar código de erro no manual do fabricante.'],
-      manualNote:'Parâmetros elétricos e limites de instalação são específicos por modelo. Consulte o manual oficial.'
-    },
-    {
-      id:'inst-condensadora', category:'Instalação de ar-condicionado', name:'Instalação da condensadora', icon:'fan', imageKind:'split', diagramKind:'split',
+      manualNote:'Parâmetros elétricos e limites de instalação são específicos por modelo. Consulte o manual oficial.' },
+    { id:'inst-condensadora', category:'Instalação de ar-condicionado', name:'Instalação da condensadora', icon:'fan', imageKind:'split', diagramKind:'split',
       description:'A condensadora deve ficar em local ventilado, com fixação segura e espaço para manutenção, respeitando distâncias mínimas do fabricante.',
       specs:[['Local','Ventilado, firme, com acesso de manutenção'],['Fixação','Suporte/estrutura compatível com o peso'],['Vibração','Coxins/isoladores quando recomendado'],['Distâncias mínimas','Pendente de documentação (manual do modelo)']],
       install:['Verificar capacidade da estrutura e usar suporte compatível.','Garantir espaço para entrada/saída de ar conforme manual.','Nivelar e fixar com buchas/parafusos adequados.','Conectar tubulação e interligação elétrica com folga de serviço.','Evitar recirculação de ar quente e obstruções.'],
-      use:['Manter área externa livre de objetos.', 'Evitar locais com corrosão severa quando possível.'],
+      use:['Manter área externa livre de objetos.','Evitar locais com corrosão severa quando possível.'],
       care:['Reapertar fixações periodicamente.','Limpar serpentina conforme necessidade.'],
       problems:[['Superaquecimento','Recirculação de ar, sujeira, falta de ventilação.'],['Vibração excessiva','Suporte frouxo, falta de coxim, tubulação tensionada.']],
       solutions:['Melhorar ventilação e limpar serpentina.','Revisar fixação e desacoplar vibrações.'],
-      manualNote:'As distâncias mínimas de instalação variam por fabricante. Não adotar medida fixa sem consultar o manual.'
-    },
-    {
-      id:'inst-evaporadora', category:'Instalação de ar-condicionado', name:'Instalação da evaporadora', icon:'air-vent', imageKind:'split', diagramKind:'split',
+      manualNote:'As distâncias mínimas de instalação variam por fabricante. Não adotar medida fixa sem consultar o manual.' },
+    { id:'inst-evaporadora', category:'Instalação de ar-condicionado', name:'Instalação da evaporadora', icon:'air-vent', imageKind:'split', diagramKind:'split',
       description:'A evaporadora deve ser instalada nivelada, com bom fluxo de ar e dreno com caimento adequado.',
       specs:[['Nivelamento','Essencial para evitar gotejamento'],['Fluxo de ar','Sem obstruções na entrada/saída'],['Dreno','Caimento contínuo e teste com água'],['Afastamentos','Conforme manual do modelo']],
       install:['Fixar placa de montagem nivelada e firme.','Fazer furação com caimento para o lado do dreno.','Conectar dreno antes de fixar totalmente (quando aplicável).','Evitar esmagar tubulação/dreno na curva.','Fixar evaporadora e testar dreno com água.','Vedar passagem para evitar infiltração de ar/água.'],
-      use:['Manter filtros limpos.', 'Orientar cliente sobre sinais de entupimento.'],
+      use:['Manter filtros limpos.','Orientar cliente sobre sinais de entupimento.'],
       care:['Higienizar filtros e bandeja periodicamente.','Checar nivelamento se houver gotejamento.'],
       problems:[['Gotejamento','Desnível, dreno obstruído ou desconectado.'],['Ruído','Peças mal encaixadas, turbina suja, fixação frouxa.']],
       solutions:['Renivelar, desobstruir e testar dreno.','Revisar encaixes e limpeza interna.'],
-      manualNote:'Consulte o manual para distâncias mínimas e procedimento específico do modelo.'
-    },
-    {
-      id:'inst-tubulacao', category:'Instalação de ar-condicionado', name:'Dimensionamento de tubulação frigorígena', icon:'ruler', imageKind:'split', diagramKind:'split',
+      manualNote:'Consulte o manual para distâncias mínimas e procedimento específico do modelo.' },
+    { id:'inst-tubulacao', category:'Instalação de ar-condicionado', name:'Dimensionamento de tubulação frigorígena', icon:'ruler', imageKind:'split', diagramKind:'split',
       description:'Diâmetros, comprimento máximo, desnível e carga adicional são definidos pelo fabricante. Tubulação fora de especificação compromete desempenho e vida útil.',
       specs:[['Diâmetros (líq/sucção)','Pendente de documentação (depende do modelo)'],['Comprimento máximo','Pendente de documentação (manual)'],['Desnível máximo','Pendente de documentação (manual)'],['Carga adicional','Pendente de documentação (manual)']],
       install:['Consultar etiqueta/manual para diâmetros e limites.','Usar cobre para refrigeração, limpo e desidratado.','Cortar com cortador e remover rebarbas corretamente.','Proteger contra umidade/sujeira durante passagem.','Isolar linhas conforme recomendação.','Minimizar curvas e comprimento sem forçar o tubo.'],
@@ -1917,10 +1998,8 @@
       care:['Evitar amassamentos e atrito com estrutura.','Fixar para reduzir vibração.'],
       problems:[['Rendimento ruim','Tubulação fora de especificação ou excesso de curvas.'],['Retorno de óleo comprometido','Traçado inadequado em desníveis.']],
       solutions:['Adequar projeto aos limites do fabricante.','Corrigir traçado e dimensionamento conforme manual.'],
-      manualNote:'Não usar tabela genérica sem validar o manual do modelo. Este item exige consulta ao fabricante.'
-    },
-    {
-      id:'inst-isolamento', category:'Instalação de ar-condicionado', name:'Isolamento térmico', icon:'layers', imageKind:'split', diagramKind:'split',
+      manualNote:'Não usar tabela genérica sem validar o manual do modelo. Este item exige consulta ao fabricante.' },
+    { id:'inst-isolamento', category:'Instalação de ar-condicionado', name:'Isolamento térmico', icon:'layers', imageKind:'split', diagramKind:'split',
       description:'O isolamento evita condensação, perda de capacidade e gotejamentos. Deve ser contínuo, bem vedado e com espessura adequada.',
       specs:[['Material comum','Espuma elastomérica (elastômero)'],['Aplicação','Linha de sucção e pontos críticos de condensação'],['Espessura','Pendente de documentação (depende do ambiente)'],['Acabamento','Fita/proteção UV quando exposto']],
       install:['Aplicar sobre tubos limpos e secos.','Garantir continuidade em curvas e emendas.','Vedar juntas para evitar entrada de ar úmido.','Proteger isolamento exposto ao sol/intempéries.'],
@@ -1928,10 +2007,8 @@
       care:['Substituir trechos ressecados ou danificados.','Evitar compressão excessiva.'],
       problems:[['Suor na tubulação','Isolamento ausente, fino ou com falhas.'],['Gotejamento no forro','Falha de vedação no isolamento.']],
       solutions:['Refazer isolamento com vedação completa.','Corrigir pontos críticos em curvas e conexões.'],
-      manualNote:'Espessura e tipo devem seguir boas práticas e especificação do fabricante/projeto.'
-    },
-    {
-      id:'inst-dreno', category:'Instalação de ar-condicionado', name:'Instalação de dreno', icon:'droplets', imageKind:'pump', diagramKind:'split',
+      manualNote:'Espessura e tipo devem seguir boas práticas e especificação do fabricante/projeto.' },
+    { id:'inst-dreno', category:'Instalação de ar-condicionado', name:'Instalação de dreno', icon:'droplets', imageKind:'pump', diagramKind:'split',
       description:'O dreno conduz o condensado para descarte adequado. Falhas de caimento e vedação são causas comuns de retorno de água.',
       specs:[['Tipo','Gravidade (preferencial) ou assistido por bomba'],['Teste','Escoamento com água após instalação'],['Isolamento','Quando houver risco de condensação externa'],['Traçado','Sem sifões/barrigas']],
       install:['Definir rota com caimento contínuo até o descarte.','Evitar pontos baixos que formem sifão.','Conectar firmemente na saída da evaporadora.','Fixar a mangueira para não movimentar.','Testar despejando água na bandeja.'],
@@ -1939,10 +2016,8 @@
       care:['Incluir limpeza de dreno na manutenção preventiva.'],
       problems:[['Vazamento','Sem caimento, obstrução, conexão frouxa.'],['Retorno de água','Sifonamento por traçado incorreto.']],
       solutions:['Corrigir caimento e conexões.','Desobstruir e retestar com água.'],
-      manualNote:'Siga o diâmetro e orientações do manual do equipamento.'
-    },
-    {
-      id:'inst-vacuo', category:'Instalação de ar-condicionado', name:'Vácuo no sistema', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
+      manualNote:'Siga o diâmetro e orientações do manual do equipamento.' },
+    { id:'inst-vacuo', category:'Instalação de ar-condicionado', name:'Vácuo no sistema', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
       description:'O vácuo remove ar e umidade do sistema antes da liberação do fluido refrigerante. É etapa crítica para desempenho e vida útil do compressor.',
       specs:[['Ferramentas','Bomba de vácuo, manifold, mangueiras, vacuômetro digital'],['Medição','Em mícrons, preferencialmente com vacuômetro no sistema'],['Teste de estanqueidade','Antes do vácuo, conforme procedimento técnico'],['Meta de vácuo','Pendente de documentação (seguir fabricante/procedimento)']],
       install:['Confirmar estanqueidade antes de evacuar.','Conectar vacuômetro o mais próximo possível do sistema.','Retirar núcleos de válvula quando o procedimento permitir.','Evacuar até o nível recomendado pelo fabricante.','Realizar teste de subida (holding test).','Se houver subida anormal, investigar vazamento/umidade e repetir.','Isolar e abrir válvulas/liberar fluido conforme manual.'],
@@ -1950,12 +2025,9 @@
       care:['Trocar óleo da bomba de vácuo conforme uso.','Usar mangueiras/conexões em bom estado.'],
       problems:[['Vácuo não desce','Vazamento, umidade, óleo contaminado, mangueiras ruins.'],['Vácuo sobe no teste','Vazamento ou umidade residual.']],
       solutions:['Verificar conexões e estanqueidade.','Trocar óleo da bomba e revisar mangueiras.','Aumentar tempo de evacuação quando houver umidade (avaliação técnica).'],
-      manualNote:'O valor alvo de mícron e tempo de hold devem seguir o manual/ferramenta e boas práticas do setor.'
-    },
+      manualNote:'O valor alvo de mícron e tempo de hold devem seguir o manual/ferramenta e boas práticas do setor.' },
 
-    // Ferramentas
-    {
-      id:'tool-bomba-vacuo', category:'Ferramentas e equipamentos', name:'Bomba de vácuo', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
+    { id:'tool-bomba-vacuo', category:'Ferramentas e equipamentos', name:'Bomba de vácuo', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
       description:'Equipamento usado para remover ar e umidade do sistema frigorífico antes da carga/liberação de fluido refrigerante.',
       specs:[['Função','Evacuação do sistema'],['Parâmetros','Vazão (CFM/m³/h), estágios, vácuo final'],['Acessórios','Óleo, mangueiras, vacuômetro'],['Valores típicos','Pendente de documentação (varia por modelo)']],
       install:['Verificar nível e condição do óleo antes do uso.','Conectar mangueiras curtas e em bom estado.','Usar vacuômetro para medir o vácuo real.'],
@@ -1963,10 +2035,8 @@
       care:['Trocar óleo regularmente.','Armazenar com tampas fechadas.','Evitar sugar líquidos/refrigerante para a bomba.'],
       problems:[['Não atinge vácuo profundo','Óleo contaminado, vazamento, mangueiras ruins.'],['Retorno de óleo','Desligamento sem isolar.']],
       solutions:['Substituir óleo e revisar conexões.','Isolar antes de desligar.'],
-      manualNote:'Consulte o manual do modelo para vazão, óleo recomendado e manutenção.'
-    },
-    {
-      id:'tool-manifold', category:'Ferramentas e equipamentos', name:'Manifold', icon:'gauge-circle', imageKind:'vacuo', diagramKind:'vacuo',
+      manualNote:'Consulte o manual do modelo para vazão, óleo recomendado e manutenção.' },
+    { id:'tool-manifold', category:'Ferramentas e equipamentos', name:'Manifold', icon:'gauge-circle', imageKind:'vacuo', diagramKind:'vacuo',
       description:'Conjunto de manômetros e válvulas para medir pressões, pressurizar, evacuar e auxiliar na carga/recuperação de refrigerante.',
       specs:[['Função','Medição e controle de acesso ao sistema'],['Tipos','Analógico ou digital'],['Compatibilidade','Depende do gás e conexões'],['Classe/precisão','Pendente de documentação (varia por modelo)']],
       install:['Confirmar compatibilidade com o fluido refrigerante.','Inspecionar mangueiras, gaxetas e engates.'],
@@ -1974,10 +2044,8 @@
       care:['Guardar com tampas nas conexões.','Calibrar/substituir se houver leituras inconsistentes.'],
       problems:[['Leitura errada','Manômetro descalibrado ou vazamento.'],['Vazamento na conexão','Gaxeta danificada ou engate frouxo.']],
       solutions:['Trocar gaxetas e revisar conexões.','Substituir/calibrar manômetros.'],
-      manualNote:'Verifique compatibilidade de pressão (especialmente para R410A) e conexões no manual do fabricante.'
-    },
-    {
-      id:'tool-vacuometro', category:'Ferramentas e equipamentos', name:'Vacuômetro digital', icon:'activity', imageKind:'vacuo', diagramKind:'vacuo',
+      manualNote:'Verifique compatibilidade de pressão (especialmente para R410A) e conexões no manual do fabricante.' },
+    { id:'tool-vacuometro', category:'Ferramentas e equipamentos', name:'Vacuômetro digital', icon:'activity', imageKind:'vacuo', diagramKind:'vacuo',
       description:'Instrumento que mede vácuo profundo em mícrons, permitindo validar evacuação e teste de subida (holding test).',
       specs:[['Função','Medição de vácuo profundo'],['Unidade','Mícrons'],['Faixa/precisão','Pendente de documentação (varia por modelo)'],['Sensor','Sensível a óleo/umidade']],
       install:['Conectar diretamente na linha de serviço quando possível.','Evitar mangueiras longas/ruins que afetem a leitura.'],
@@ -1985,10 +2053,8 @@
       care:['Manter sensor limpo e protegido.','Não expor a pressão acima do limite do instrumento.'],
       problems:[['Leitura travada/instável','Sensor contaminado por óleo/umidade.'],['Não liga','Bateria fraca ou dano interno.']],
       solutions:['Limpar sensor conforme manual.','Substituir bateria e verificar conexões.'],
-      manualNote:'Siga o procedimento de limpeza e faixa de operação do fabricante do vacuômetro.'
-    },
-    {
-      id:'tool-recolhedora', category:'Ferramentas e equipamentos', name:'Recolhedora de gás', icon:'cylinder', imageKind:'vacuo', diagramKind:'vacuo',
+      manualNote:'Siga o procedimento de limpeza e faixa de operação do fabricante do vacuômetro.' },
+    { id:'tool-recolhedora', category:'Ferramentas e equipamentos', name:'Recolhedora de gás', icon:'cylinder', imageKind:'vacuo', diagramKind:'vacuo',
       description:'Máquina para recuperar fluido refrigerante do sistema para cilindro adequado, permitindo manutenção segura.',
       specs:[['Função','Recuperação/remoção de refrigerante'],['Compatibilidade','Depende do modelo e do gás'],['Cilindro','Apropriado, identificado e dentro do limite'],['Taxa de recuperação','Pendente de documentação (varia por modelo)']],
       install:['Verificar compatibilidade com o gás e estado das mangueiras.','Conectar manifold, recolhedora e cilindro conforme manual.'],
@@ -1996,10 +2062,8 @@
       care:['Limpar filtro de entrada e manter manutenção em dia.','Não misturar gases no mesmo cilindro.'],
       problems:[['Recuperação lenta','Filtro sujo, alta temperatura, restrição.'],['Desliga por alta pressão','Cilindro quente/cheio ou bloqueio.']],
       solutions:['Limpar filtro, revisar conexões e condições do cilindro.','Usar cilindro adequado e observar limite de peso.'],
-      manualNote:'Siga as normas de segurança e o manual do equipamento para o gás utilizado.'
-    },
-    {
-      id:'tool-flangeador', category:'Ferramentas e equipamentos', name:'Flangeador', icon:'disc', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Siga as normas de segurança e o manual do equipamento para o gás utilizado.' },
+    { id:'tool-flangeador', category:'Ferramentas e equipamentos', name:'Flangeador', icon:'disc', imageKind:'eletric', diagramKind:'eletric',
       description:'Ferramenta para conformar a extremidade do tubo de cobre (flare), garantindo assentamento correto na conexão.',
       specs:[['Função','Conformação de flare'],['Medidas comuns','1/4", 3/8", 1/2", 5/8", 3/4" (varia)'],['Tipo','Excêntrico ou convencional'],['Requisito','Flare uniforme, sem trincas']],
       install:['Cortar o tubo com cortador apropriado.','Escarear e remover rebarbas sem deixar resíduos.'],
@@ -2007,10 +2071,8 @@
       care:['Manter ferramenta limpa e sem folgas.','Guardar em estojo.'],
       problems:[['Flare trincado','Altura errada ou ferramenta desgastada.'],['Vazamento na conexão','Flare irregular, sujo ou mal apertado.']],
       solutions:['Refazer o flare corretamente.','Limpar assentamento e aplicar torque adequado.'],
-      manualNote:'Consulte o manual da ferramenta para ajuste de altura e medidas suportadas.'
-    },
-    {
-      id:'tool-cortador', category:'Ferramentas e equipamentos', name:'Cortador de tubos', icon:'scissors', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Consulte o manual da ferramenta para ajuste de altura e medidas suportadas.' },
+    { id:'tool-cortador', category:'Ferramentas e equipamentos', name:'Cortador de tubos', icon:'scissors', imageKind:'eletric', diagramKind:'eletric',
       description:'Ferramenta para cortar tubos de cobre de forma limpa e perpendicular, facilitando um bom flangeamento.',
       specs:[['Função','Corte de tubo de cobre'],['Capacidade','Depende do modelo'],['Resultado esperado','Corte limpo e perpendicular'],['Lâmina','Substituível (conforme modelo)']],
       install:['Ajustar a lâmina ao tubo sem apertar excessivamente.'],
@@ -2018,10 +2080,8 @@
       care:['Substituir lâmina quando desgastada.','Manter roletes limpos.'],
       problems:[['Tubo ovalizado','Aperto excessivo durante o corte.'],['Corte irregular','Lâmina gasta ou avanço desigual.']],
       solutions:['Apertar aos poucos e trocar lâmina quando necessário.','Refazer corte se o tubo deformar.'],
-      manualNote:'Verifique a faixa de diâmetros suportada no manual do modelo.'
-    },
-    {
-      id:'tool-alicate-amperimetro', category:'Ferramentas e equipamentos', name:'Alicate amperímetro', icon:'zap', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Verifique a faixa de diâmetros suportada no manual do modelo.' },
+    { id:'tool-alicate-amperimetro', category:'Ferramentas e equipamentos', name:'Alicate amperímetro', icon:'zap', imageKind:'eletric', diagramKind:'eletric',
       description:'Instrumento para medição de corrente, tensão e outras grandezas elétricas. Essencial para diagnóstico seguro em climatização.',
       specs:[['Função','Medição elétrica (A, V, Ω etc.)'],['Tipo','True RMS recomendado para inverter'],['Segurança','Categoria CAT conforme aplicação'],['Faixas','Pendente de documentação (varia por modelo)']],
       install:['Inspecionar pontas de prova e estado do instrumento.'],
@@ -2029,10 +2089,8 @@
       care:['Trocar bateria e manter cabos em bom estado.','Não medir além da faixa especificada.'],
       problems:[['Leitura incorreta','Escala errada ou instrumento inadequado para carga inverter.'],['Sem leitura','Bateria/fusível interno.']],
       solutions:['Ajustar escala/modo correto.','Revisar fusível/bateria conforme manual.'],
-      manualNote:'Consulte o manual para categoria de segurança (CAT), faixas e proteção.'
-    },
-    {
-      id:'tool-detector-vazamento', category:'Ferramentas e equipamentos', name:'Detector de vazamento', icon:'radar', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Consulte o manual para categoria de segurança (CAT), faixas e proteção.' },
+    { id:'tool-detector-vazamento', category:'Ferramentas e equipamentos', name:'Detector de vazamento', icon:'radar', imageKind:'eletric', diagramKind:'eletric',
       description:'Equipamento para localizar vazamentos de fluido refrigerante em conexões, válvulas e tubulações.',
       specs:[['Função','Detecção de vazamento de refrigerante'],['Tipos','Eletrônico, ultrassom, fluorescente'],['Sensibilidade','Pendente de documentação (varia por modelo)'],['Compatibilidade','Verificar gases suportados']],
       install:['Calibrar/aquecer o sensor conforme instrução do fabricante.'],
@@ -2040,99 +2098,80 @@
       care:['Substituir sensor quando indicado.','Armazenar protegido de contaminantes.'],
       problems:[['Falso positivo','Contaminação, detergentes ou ambiente saturado.'],['Não detecta','Sensor vencido, sensibilidade baixa, varredura rápida.']],
       solutions:['Limpar área, recalibrar e refazer varredura lenta.','Confirmar com teste de estanqueidade por pressão controlada.'],
-      manualNote:'Sempre seguir o manual do detector e procedimentos seguros de teste de estanqueidade.'
-    },
+      manualNote:'Sempre seguir o manual do detector e procedimentos seguros de teste de estanqueidade.' },
 
-
-    // Componentes e peças
-    {
-      id:'comp-capacitores', category:'Componentes e peças', name:'Capacitores', icon:'battery-charging', imageKind:'eletric', diagramKind:'eletric',
+    { id:'comp-capacitores', category:'Componentes e peças', name:'Capacitores', icon:'battery-charging', imageKind:'eletric', diagramKind:'eletric',
       description:'Capacitores armazenam e liberam energia para auxiliar partida e/ou operação de motores (compressor e ventiladores). Devem ser substituídos por equivalente de mesma capacitância e tensão adequada.',
-      specs:[['Função','Partida/operação de motores'],['Tipos comuns','Partida e permanente (run)'],['Capacit?ncia (?F)','Conforme equipamento/peça original'],['Tensão (V)','Conforme equipamento/peça original'],['Teste','Com capacímetro']],
-      install:['Desligar energia e descarregar o capacitor com segurança.','Registrar a fia??o/terminais antes de remover (foto ajuda).','Instalar capacitor com mesma capacitância e tensão igual/superior conforme especificação.','Fixar adequadamente para evitar vibração.'],
+      specs:[['Função','Partida/operação de motores'],['Tipos comuns','Partida e permanente (run)'],['Capacitância (µF)','Conforme equipamento/peça original'],['Tensão (V)','Conforme equipamento/peça original'],['Teste','Com capacímetro']],
+      install:['Desligar energia e descarregar o capacitor com segurança.','Registrar a fiação/terminais antes de remover (foto ajuda).','Instalar capacitor com mesma capacitância e tensão igual/superior conforme especificação.','Fixar adequadamente para evitar vibração.'],
       use:['Usar apenas capacitor adequado ao motor/circuito.','Conferir aperto dos terminais.'],
       care:['Inspecionar estufamento, vazamento ou aquecimento.','Manter conexões limpas e firmes.'],
-      problems:[['Motor não parte','Capacitor aberto/perda de capacitância.'],['Aquecimento/ru?do','Capacitor fora de especificação ou motor com problema.']],
-      solutions:['Medir capacitância com capac?metro.','Substituir por peça equivalente e verificar causa (ventila??o/motor).'],
-      manualNote:'Capacit?ncia e tensão exatas devem ser obtidas da peça original ou manual do equipamento.'
-    },
-    {
-      id:'comp-sensores', category:'Componentes e peças', name:'Sensores (temperatura/NTC)', icon:'thermometer', imageKind:'eletric', diagramKind:'eletric',
-      description:'Sensores monitoram temperatura (ambiente, serpentina, descarga etc.) e enviam sinal ? placa eletrúnica. Falhas podem causar erros e mau funcionamento.',
-      specs:[['Função','Leitura de temperatura/condi??o'],['Tipos comuns','NTC (10k/20k/50k etc.) ? depende do modelo'],['Curva resist?ncia x temperatura','Pendente de documentação (específica por fabricante)'],['Localização','Ambiente, serpentina, descarga etc.']],
-      install:['Desenergizar o equipamento.','Instalar no mesmo ponto/encaixe original.','Garantir bom contato térmico quando aplic?vel.','Conectar plug/terminal corretamente na placa.'],
+      problems:[['Motor não parte','Capacitor aberto/perda de capacitância.'],['Aquecimento/ruído','Capacitor fora de especificação ou motor com problema.']],
+      solutions:['Medir capacitância com capacímetro.','Substituir por peça equivalente e verificar causa (ventilação/motor).'],
+      manualNote:'Capacitância e tensão exatas devem ser obtidas da peça original ou manual do equipamento.' },
+    { id:'comp-sensores', category:'Componentes e peças', name:'Sensores (temperatura/NTC)', icon:'thermometer', imageKind:'eletric', diagramKind:'eletric',
+      description:'Sensores monitoram temperatura (ambiente, serpentina, descarga etc.) e enviam sinal à placa eletrônica. Falhas podem causar erros e mau funcionamento.',
+      specs:[['Função','Leitura de temperatura/condição'],['Tipos comuns','NTC (10k/20k/50k etc.) — depende do modelo'],['Curva resistência x temperatura','Pendente de documentação (específica por fabricante)'],['Localização','Ambiente, serpentina, descarga etc.']],
+      install:['Desenergizar o equipamento.','Instalar no mesmo ponto/encaixe original.','Garantir bom contato térmico quando aplicável.','Conectar plug/terminal corretamente na placa.'],
       use:['Evitar dobrar excessivamente o bulbo/cabo.','Manter sensor fixo no alojamento correto.'],
-      care:['Inspecionar oxida??o em conectores.','Verificar isolamento do cabo.'],
+      care:['Inspecionar oxidação em conectores.','Verificar isolamento do cabo.'],
       problems:[['Erro de sensor','Sensor aberto/curto, mau contato, leitura fora da faixa.'],['Ciclo irregular','Sensor mal posicionado ou fora de especificação.']],
-      solutions:['Medir resist?ncia e comparar com tabela do fabricante.','Revisar conector/posicionamento e substituir se necessário.'],
-      manualNote:'A curva de resist?ncia (k? x ?C) varia por fabricante/modelo. Consulte o manual de serviço.'
-    },
-    {
-      id:'comp-placas', category:'Componentes e peças', name:'Placas eletrúnicas', icon:'cpu', imageKind:'eletric', diagramKind:'eletric',
-      description:'A placa eletrúnica comanda o funcionamento do equipamento (sensores, motores, compressor, comunicação). Diagnóstico deve ser feito com referência no manual.',
-      specs:[['Função','Controle e comando do sistema'],['Tipos','Placa evaporadora, condensadora, inversora'],['Tensão de alimenta??o','Conforme modelo'],['Compatibilidade','Espec?fica por modelo/versão']],
-      install:['Desenergizar e aguardar descarga de capacitores (especialmente inverter).','Confirmar código/versão exata da placa compatével.','Transferir conexões uma a uma (fotos/etiquetas ajudam).','Verificar isola??o e fixa??o para evitar curto/vibração.'],
+      solutions:['Medir resistência e comparar com tabela do fabricante.','Revisar conector/posicionamento e substituir se necessário.'],
+      manualNote:'A curva de resistência (kΩ x °C) varia por fabricante/modelo. Consulte o manual de serviço.' },
+    { id:'comp-placas', category:'Componentes e peças', name:'Placas eletrônicas', icon:'cpu', imageKind:'eletric', diagramKind:'eletric',
+      description:'A placa eletrônica comanda o funcionamento do equipamento (sensores, motores, compressor, comunicação). Diagnóstico deve ser feito com referência no manual.',
+      specs:[['Função','Controle e comando do sistema'],['Tipos','Placa evaporadora, condensadora, inversora'],['Tensão de alimentação','Conforme modelo'],['Compatibilidade','Específica por modelo/versão']],
+      install:['Desenergizar e aguardar descarga de capacitores (especialmente inverter).','Confirmar código/versão exata da placa compatível.','Transferir conexões uma a uma (fotos/etiquetas ajudam).','Verificar isolação e fixação para evitar curto/vibração.'],
       use:['Corrigir a causa da falha antes de trocar (curto, surto, umidade).','Proteger contra surtos quando indicado.'],
       care:['Manter placa seca e limpa.','Verificar conectores frouxos e sinais de queimado.'],
-      problems:[['Não liga','Fus?vel, alimenta??o, fonte da placa.'],['Comandos err?ticos','Mau contato, umidade, dano em componentes.']],
-      solutions:['Conferir alimenta??o/entradas e saídas conforme esquema.','Inspecionar trilhas e conectores; substituir por peça compatével.'],
-      manualNote:'Nunca substituir por placa "parecida" sem confirmar compatibilidade. Consulte manual/part number.'
-    },
-    {
-      id:'comp-compressores', category:'Componentes e peças', name:'Compressores', icon:'cog', imageKind:'eletric', diagramKind:'split',
-      description:'O compressor bombeia o fluido refrigerante no ciclo. Substitui??o exige procedimentos corretos de limpeza, vácuo e carga, além de corre??o da causa raiz.',
-      specs:[['Função','Compressão do fluido refrigerante'],['Tipos','Rotativo, scroll, alternativo, inverter (varia)'],['Fluido/?leo','Conforme fabricante/modelo'],['Dados elétricos','Pendente de documentação (modelo específico)']],
-      install:['Confirmar diagnóstico (não condenar sem testes).','Recuperar fluido e retirar compressor com segurança.','Corrigir causa da falha (contamina??o, elétrica, retorno de líquido).','Seguir procedimento de brasagem (com proteção de nitrog?nio quando aplic?vel).','Trocar filtro secador e avaliar limpeza do sistema.','Evacuar corretamente e carregar fluido conforme especificação.'],
-      use:['Operar dentro das condi??es especificadas.','Monitorar corrente e press?es na partida.'],
-      care:['Manter sistema limpo, seco e estanque.','Garantir ventila??o adequada da condensadora.'],
-      problems:[['Não parte','Elétrica, capacitor, placa, proteção térmica, travamento.'],['Baixa efici?ncia','Desgaste interno, carga incorreta, restri??o.']],
+      problems:[['Não liga','Fusível, alimentação, fonte da placa.'],['Comandos erráticos','Mau contato, umidade, dano em componentes.']],
+      solutions:['Conferir alimentação/entradas e saídas conforme esquema.','Inspecionar trilhas e conectores; substituir por peça compatível.'],
+      manualNote:'Nunca substituir por placa "parecida" sem confirmar compatibilidade. Consulte manual/part number.' },
+    { id:'comp-compressores', category:'Componentes e peças', name:'Compressores', icon:'cog', imageKind:'eletric', diagramKind:'split',
+      description:'O compressor bombeia o fluido refrigerante no ciclo. Substituição exige procedimentos corretos de limpeza, vácuo e carga, além de correção da causa raiz.',
+      specs:[['Função','Compressão do fluido refrigerante'],['Tipos','Rotativo, scroll, alternativo, inverter (varia)'],['Fluido/óleo','Conforme fabricante/modelo'],['Dados elétricos','Pendente de documentação (modelo específico)']],
+      install:['Confirmar diagnóstico (não condenar sem testes).','Recuperar fluido e retirar compressor com segurança.','Corrigir causa da falha (contaminação, elétrica, retorno de líquido).','Seguir procedimento de brasagem (com proteção de nitrogênio quando aplicável).','Trocar filtro secador e avaliar limpeza do sistema.','Evacuar corretamente e carregar fluido conforme especificação.'],
+      use:['Operar dentro das condições especificadas.','Monitorar corrente e pressões na partida.'],
+      care:['Manter sistema limpo, seco e estanque.','Garantir ventilação adequada da condensadora.'],
+      problems:[['Não parte','Elétrica, capacitor, placa, proteção térmica, travamento.'],['Baixa eficiência','Desgaste interno, carga incorreta, restrição.']],
       solutions:['Realizar testes elétricos e de pressão antes da troca.','Após troca, garantir vácuo profundo e carga correta.'],
-      manualNote:'Modelo, ?leo e fluidos são específicos. Consulte a etiqueta e o manual do fabricante.'
-    },
-    {
-      id:'comp-valvulas', category:'Componentes e peças', name:'Válvulas de serviço', icon:'circle-dot', imageKind:'split', diagramKind:'split',
+      manualNote:'Modelo, óleo e fluidos são específicos. Consulte a etiqueta e o manual do fabricante.' },
+    { id:'comp-valvulas', category:'Componentes e peças', name:'Válvulas de serviço', icon:'circle-dot', imageKind:'split', diagramKind:'split',
       description:'Válvulas de serviço (Schrader/serviço na condensadora) permitem acesso ao sistema para medição, vácuo e carga. Devem ser estanques e protegidas.',
-      specs:[['Função','Acesso ao circuito frigorígeno'],['Tipos comuns','Schrader, válvulas de serviço 2/3 vias'],['Tamanhos','Conforme linha/equipamento'],['Vedação','Tampas e n?cleos em bom estado']],
-      install:['Manter tampas de proteção sempre instaladas.','Usar ferramenta adequada para n?cleo Schrader.','Conferir estanqueidade após interven??o.'],
-      use:['Conectar mangueiras com cuidado para não danificar o n?cleo.','Fechar corretamente após procedimentos.'],
-      care:['Substituir n?cleos/gaxetas danificados.','Evitar sujeira na porta de serviço.'],
-      problems:[['Vazamento na válvula','N?cleo defeituoso, tampa sem vedação, assento danificado.'],['Dificuldade de acesso','Obstrução ou válvula travada.']],
-      solutions:['Trocar n?cleo Schrader e testar com detector/espuma.','Usar tampa com vedação adequada.'],
-      manualNote:'Tipos e posi??es variam por modelo. Consulte o manual do equipamento.'
-    },
-    {
-      id:'comp-tubulacoes', category:'Componentes e peças', name:'Tubulações de cobre', icon:'minus', imageKind:'split', diagramKind:'split',
-      description:'Tubos de cobre conduzem o fluido refrigerante entre evaporadora e condensadora. Devem ser próprios para refrigeração e instalados sem contamina??o.',
-      specs:[['Material','Cobre para refrigeração'],['Diâmetros','Definidos pelo fabricante do equipamento'],['Estado','Limpo, desidratado, sem amassados'],['Isolamento','Necess?rio conforme linha/aplicação']],
+      specs:[['Função','Acesso ao circuito frigorígeno'],['Tipos comuns','Schrader, válvulas de serviço 2/3 vias'],['Tamanhos','Conforme linha/equipamento'],['Vedação','Tampas e núcleos em bom estado']],
+      install:['Manter tampas de proteção sempre instaladas.','Usar ferramenta adequada para núcleo Schrader.','Conferir estanqueidade após intervenção.'],
+      use:['Conectar mangueiras com cuidado para não danificar o núcleo.','Fechar corretamente após procedimentos.'],
+      care:['Substituir núcleos/gaxetas danificados.','Evitar sujeira na porta de serviço.'],
+      problems:[['Vazamento na válvula','Núcleo defeituoso, tampa sem vedação, assento danificado.'],['Dificuldade de acesso','Obstrução ou válvula travada.']],
+      solutions:['Trocar núcleo Schrader e testar com detector/espuma.','Usar tampa com vedação adequada.'],
+      manualNote:'Tipos e posições variam por modelo. Consulte o manual do equipamento.' },
+    { id:'comp-tubulacoes', category:'Componentes e peças', name:'Tubulações de cobre', icon:'minus', imageKind:'split', diagramKind:'split',
+      description:'Tubos de cobre conduzem o fluido refrigerante entre evaporadora e condensadora. Devem ser próprios para refrigeração e instalados sem contaminação.',
+      specs:[['Material','Cobre para refrigeração'],['Diâmetros','Definidos pelo fabricante do equipamento'],['Estado','Limpo, desidratado, sem amassados'],['Isolamento','Necessário conforme linha/aplicação']],
       install:['Selecionar bitolas conforme manual do equipamento.','Cortar, escarear e proteger contra sujeira/umidade.','Evitar amassamentos e vibração por contato com estruturas.','Isolar corretamente.'],
       use:['Respeitar limites de comprimento e desnível do fabricante.'],
-      care:['Inspecionar pontos de atrito e corrosão.','Manter fixa??o adequada.'],
-      problems:[['Vazamento','Furo por atrito, flare mal feito, corrosão.'],['Restri??o','Amassamento ou dobra excessiva.']],
+      care:['Inspecionar pontos de atrito e corrosão.','Manter fixação adequada.'],
+      problems:[['Vazamento','Furo por atrito, flare mal feito, corrosão.'],['Restrição','Amassamento ou dobra excessiva.']],
       solutions:['Corrigir trecho danificado e refazer conexões.','Rever suporte e proteção mecânica.'],
-      manualNote:'Diâmetros e limites devem seguir o manual do modelo específico.'
-    },
-    {
-      id:'comp-conexoes', category:'Componentes e peças', name:'Conexões e flare', icon:'link', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Diâmetros e limites devem seguir o manual do modelo específico.' },
+    { id:'comp-conexoes', category:'Componentes e peças', name:'Conexões e flare', icon:'link', imageKind:'eletric', diagramKind:'eletric',
       description:'Conexões unem trechos de tubulação e equipamentos. A qualidade do flange (flare) e o torque correto são fundamentais para evitar vazamentos.',
-      specs:[['Tipos comuns','Flare, solda, porca, uni?o'],['Medidas','Compatéveis com a tubulação'],['Torque','Pendente de documentação (conforme fabricante/bitola)'],['Vedação','Assentamento limpo e sem danos']],
+      specs:[['Tipos comuns','Flare, solda, porca, união'],['Medidas','Compatíveis com a tubulação'],['Torque','Pendente de documentação (conforme fabricante/bitola)'],['Vedação','Assentamento limpo e sem danos']],
       install:['Usar porcas e flanges em bom estado.','Fazer flare uniforme e sem trincas.','Apertar com torque recomendado pelo fabricante.','Testar estanqueidade após montagem.'],
       use:['Evitar reapertos excessivos que deformem o flare.'],
-      care:['Proteger roscas e superf?cies de assentamento.','Substituir peças danificadas.'],
+      care:['Proteger roscas e superfícies de assentamento.','Substituir peças danificadas.'],
       problems:[['Vazamento no flare','Flare trincado, sujo, torque inadequado.'],['Porca espanada','Ferramenta incorreta ou desalinhamento.']],
-      solutions:['Refazer flare e usar chave adequada (preferencialmente torqu?metro).','Substituir porca/conexão danificada.'],
-      manualNote:'Valores de torque variam por bitola e fabricante. Consulte o manual.'
-    },
-    {
-      id:'comp-isolamentos', category:'Componentes e peças', name:'Isolamentos térmicos', icon:'layers', imageKind:'split', diagramKind:'split',
-      description:'Isolamentos térmicos para linhas frigor?ficas e drenos reduzem troca de calor e evitam condensa??o. Escolha conforme diâmetro e aplicação.',
-      specs:[['Material comum','Elast?mero expandido'],['Formato','Tubo esponjoso, fita, manta'],['Diâmetros','Compatéveis com a tubulação'],['Espessura','Pendente de documentação (depende do projeto/ambiente)']],
+      solutions:['Refazer flare e usar chave adequada (preferencialmente torquímetro).','Substituir porca/conexão danificada.'],
+      manualNote:'Valores de torque variam por bitola e fabricante. Consulte o manual.' },
+    { id:'comp-isolamentos', category:'Componentes e peças', name:'Isolamentos térmicos', icon:'layers', imageKind:'split', diagramKind:'split',
+      description:'Isolamentos térmicos para linhas frigoríficas e drenos reduzem troca de calor e evitam condensação. Escolha conforme diâmetro e aplicação.',
+      specs:[['Material comum','Elastômero expandido'],['Formato','Tubo esponjoso, fita, manta'],['Diâmetros','Compatíveis com a tubulação'],['Espessura','Pendente de documentação (depende do projeto/ambiente)']],
       install:['Aplicar sobre tubulação limpa e seca.','Vedar juntas e emendas completamente.','Proteger contra UV quando instalado externamente.'],
       use:['Cobrir toda a extensão necessária, incluindo conexões críticas.'],
       care:['Substituir trechos ressecados ou abertos.','Verificar após manutenções.'],
-      problems:[['Condensa??o externa','Emendas abertas, espessura insuficiente.'],['Degrada??o','Exposição ao sol sem proteção.']],
-      solutions:['Revedar com fita adequada e complementar isolamento.','Aplicar proteção UV/pintura compatével quando indicado.'],
-      manualNote:'Escolha espessura e tipo conforme recomenda??o do fabricante e condi??es do local.'
-    }
+      problems:[['Condensação externa','Emendas abertas, espessura insuficiente.'],['Degradação','Exposição ao sol sem proteção.']],
+      solutions:['Revedar com fita adequada e complementar isolamento.','Aplicar proteção UV/pintura compatível quando indicado.'],
+      manualNote:'Escolha espessura e tipo conforme recomendação do fabricante e condições do local.' }
   ];
 
   /* ---------- Library UI ---------- */
@@ -2360,38 +2399,6 @@
       </div>
     `;
     refreshIcons();
-  }
-
-  function copyManualSummary(id){
-    const it = LIBRARY.find(x=>x.id===id);
-    if(!it) return;
-    const text = [
-      `${it.name} (${it.category})`,
-      '',
-      it.description,
-      '',
-      'Passos principais:',
-      ...it.install.slice(0,6).map((x,i)=>`${i+1}. ${x}`),
-      '',
-      'Cuidados:',
-      ...it.care.map(x=>'- '+x),
-      '',
-      'Problemas comuns:',
-      ...it.problems.map(p=>`- ${p[0]}: ${p[1]}`)
-    ].join('\n');
-    navigator.clipboard?.writeText(text).then(()=>showToast('Resumo copiado.', 'success')).catch(()=>{
-      const ta = document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Resumo copiado.', 'success');
-    });
-  }
-
-  function createNoteFromLibrary(id){
-    const it = LIBRARY.find(x=>x.id===id);
-    if(!it) return;
-    openNoteModal(null, null, {
-      title: `Referência: ${it.name}`,
-      category: 'Instalação',
-      body: `${it.description}\n\nPassos principais:\n- ${it.install.slice(0,5).join('\n- ')}\n\nPontos de atenção:\n- ${it.care.join('\n- ')}\n\nObservação: ${it.manualNote || 'Consultar manual do fabricante.'}`
-    });
   }
 
   function copyManualSummary(id){
@@ -2782,139 +2789,6 @@
   }
 
   /* ---------- Navigation / Events ---------- */
-  function bindEvents(){
-    document.querySelectorAll('.nav-item[data-screen]').forEach(btn => {
-      btn.addEventListener('click', () => navigate(btn.dataset.screen));
-    });
-    document.querySelectorAll('.rail-btn[data-screen]').forEach(btn => {
-      btn.addEventListener('click', () => navigate(btn.dataset.screen));
-    });
-    const brandHome = document.getElementById('brandHome');
-    if(brandHome) brandHome.addEventListener('click', () => navigate('home'));
-    const btnGlobalSearch = document.getElementById('btnGlobalSearch');
-    if(btnGlobalSearch) btnGlobalSearch.addEventListener('click', () => {
-      if(typeof openGlobalSearch === 'function') openGlobalSearch();
-      else { const s = document.getElementById('clientSearch'); if(s){ navigate('clients'); setTimeout(()=>s.focus(),120);} }
-    });
-    const btnQuickAdd = document.getElementById('btnQuickAdd');
-    if(btnQuickAdd) btnQuickAdd.addEventListener('click', () => {
-      if(currentScreen === 'clients' || currentScreen === 'client-detail') { if(typeof openNewClientModal==='function') openNewClientModal(); return; }
-      if(currentScreen === 'services') { if(typeof openServiceModal==='function') openServiceModal(); return; }
-      if(currentScreen === 'agenda') { if(typeof openAgendaModal==='function') openAgendaModal(); return; }
-      if(currentScreen === 'notes') { if(typeof openNoteModal==='function') openNoteModal(); return; }
-      if(typeof openQuickAddModal==='function') openQuickAddModal();
-      else if(typeof openNewClientModal==='function') openNewClientModal();
-    });
-
-    // Home quick actions
-    const qaNewClient = document.getElementById('qaNewClient');
-    if(qaNewClient) qaNewClient.addEventListener('click', ()=> typeof openNewClientModal==='function' && openNewClientModal());
-    const qaNewService = document.getElementById('qaNewService');
-    if(qaNewService) qaNewService.addEventListener('click', ()=> typeof openServiceModal==='function' && openServiceModal());
-    const qaNewAgenda = document.getElementById('qaNewAgenda');
-    if(qaNewAgenda) qaNewAgenda.addEventListener('click', ()=> typeof openAgendaModal==='function' && openAgendaModal());
-    const qaOpenRoute = document.getElementById('qaOpenRoute');
-    if(qaOpenRoute) qaOpenRoute.addEventListener('click', ()=> navigate('route'));
-
-    const addClientBtn = document.getElementById('addClientBtn');
-    if(addClientBtn) addClientBtn.addEventListener('click', ()=> typeof openNewClientModal==='function' && openNewClientModal());
-    const addServiceBtn = document.getElementById('addServiceBtn');
-    if(addServiceBtn) addServiceBtn.addEventListener('click', ()=> typeof openServiceModal==='function' && openServiceModal());
-    const addAgendaBtn = document.getElementById('addAgendaBtn');
-    if(addAgendaBtn) addAgendaBtn.addEventListener('click', ()=> typeof openAgendaModal==='function' && openAgendaModal());
-    const addNoteBtn = document.getElementById('addNoteBtn');
-    if(addNoteBtn) addNoteBtn.addEventListener('click', ()=> typeof openNoteModal==='function' && openNoteModal());
-    const addBudgetBtn = document.getElementById('addBudgetBtn');
-    if(addBudgetBtn) addBudgetBtn.addEventListener('click', ()=> typeof openBudgetModal==='function' && openBudgetModal());
-
-    // Filters / search inputs
-    const clientSearch = document.getElementById('clientSearch');
-    if(clientSearch) clientSearch.addEventListener('input', ()=> { if(typeof renderClients==='function') renderClients(); });
-    const serviceSearch = document.getElementById('serviceSearch');
-    if(serviceSearch) serviceSearch.addEventListener('input', ()=> { if(typeof renderServices==='function') renderServices(); });
-    const serviceStatusFilter = document.getElementById('serviceStatusFilter');
-    if(serviceStatusFilter) serviceStatusFilter.addEventListener('change', ()=> { if(typeof renderServices==='function') renderServices(); });
-    const serviceTypeFilter = document.getElementById('serviceTypeFilter');
-    if(serviceTypeFilter) serviceTypeFilter.addEventListener('change', ()=> { if(typeof renderServices==='function') renderServices(); });
-    const noteSearch = document.getElementById('noteSearch');
-    if(noteSearch) noteSearch.addEventListener('input', ()=> { if(typeof renderNotes==='function') renderNotes(); });
-    const agendaFilter = document.getElementById('agendaFilter');
-    if(agendaFilter) agendaFilter.addEventListener('change', ()=> { if(typeof renderAgenda==='function') renderAgenda(); });
-    const financeFilter = document.getElementById('financeFilter');
-    if(financeFilter) financeFilter.addEventListener('change', ()=> { if(typeof renderFinance==='function') renderFinance(); });
-    const financeSearch = document.getElementById('financeSearch');
-    if(financeSearch) financeSearch.addEventListener('input', ()=> { if(typeof renderFinance==='function') renderFinance(); });
-
-    // Route buttons
-    const btnLocate = document.getElementById('btnLocate');
-    if(btnLocate) btnLocate.addEventListener('click', ()=> typeof locateUser==='function' && locateUser());
-    const btnBuildRoute = document.getElementById('btnBuildRoute');
-    if(btnBuildRoute) btnBuildRoute.addEventListener('click', ()=> typeof buildRoute==='function' && buildRoute());
-    const btnOpenGoogleMaps = document.getElementById('btnOpenGoogleMaps');
-    if(btnOpenGoogleMaps) btnOpenGoogleMaps.addEventListener('click', ()=> typeof openGoogleMaps==='function' && openGoogleMaps());
-    const btnClearRoute = document.getElementById('btnClearRoute');
-    if(btnClearRoute) btnClearRoute.addEventListener('click', ()=> typeof clearRouteSelection==='function' && clearRouteSelection());
-
-    // More screen cards
-    document.querySelectorAll('[data-go]').forEach(el => {
-      el.addEventListener('click', () => {
-        const go = el.getAttribute('data-go');
-        if(go) navigate(go);
-      });
-    });
-
-    // Modal close
-    const modalOverlay = document.getElementById('modalOverlay');
-    if(modalOverlay) modalOverlay.addEventListener('click', (e)=>{ if(e.target === modalOverlay) closeModal(); });
-    const modalClose = document.getElementById('modalClose');
-    if(modalClose) modalClose.addEventListener('click', closeModal);
-
-    // Settings buttons
-    const btnExportData = document.getElementById('btnExportData');
-    if(btnExportData) btnExportData.addEventListener('click', ()=> typeof exportData==='function' && exportData());
-    const btnImportData = document.getElementById('btnImportData');
-    if(btnImportData) btnImportData.addEventListener('click', ()=> document.getElementById('importFileInput')?.click());
-    const importFileInput = document.getElementById('importFileInput');
-    if(importFileInput) importFileInput.addEventListener('change', (e)=> typeof importData==='function' && importData(e));
-    const btnResetData = document.getElementById('btnResetData');
-    if(btnResetData) btnResetData.addEventListener('click', ()=> typeof resetData==='function' && resetData());
-
-    // Generic delegate for data-action buttons
-    document.body.addEventListener('click', (e)=>{
-      const btn = e.target.closest('[data-action]');
-      if(!btn) return;
-      const action = btn.getAttribute('data-action');
-      const id = btn.getAttribute('data-id');
-      const screen = btn.getAttribute('data-screen');
-      if(action === 'go' && screen){ navigate(screen); return; }
-      if(action === 'edit-client' && id && typeof openEditClientModal==='function') openEditClientModal(id);
-      if(action === 'delete-client' && id && typeof deleteClient==='function') deleteClient(id);
-      if(action === 'open-client' && id) { if(typeof showClientDetail==='function') showClientDetail(id); else { currentClientId=id; navigate('client-detail'); } }
-      if(action === 'edit-service' && id && typeof openServiceModal==='function') openServiceModal(id);
-      if(action === 'delete-service' && id && typeof deleteService==='function') deleteService(id);
-      if(action === 'edit-agenda' && id && typeof openAgendaModal==='function') openAgendaModal(id);
-      if(action === 'delete-agenda' && id && typeof deleteAgenda==='function') deleteAgenda(id);
-      if(action === 'edit-note' && id && typeof openNoteModal==='function') openNoteModal(id);
-      if(action === 'delete-note' && id && typeof deleteNote==='function') deleteNote(id);
-      if(action === 'toggle-note-fav' && id && typeof toggleNoteFavorite==='function') toggleNoteFavorite(id);
-      if(action === 'open-library' && id && typeof showLibraryDetail==='function') showLibraryDetail(id);
-      if(action === 'new-note-from-library' && id && typeof createNoteFromLibrary==='function') createNoteFromLibrary(id);
-    });
-  }
-
-  function init(){
-    bindEvents();
-    navigate('home');
-    render();
-    refreshIcons();
-  }
-
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-</script>
-</body>
-</html>
-
   /* ---------- Settings ---------- */
   function renderSettings(){
     const s = db.settings || {};
@@ -3097,8 +2971,8 @@
     const bounds = L.latLngBounds(valid.map(p => [p.lat,p.lng]));
     map.fitBounds(bounds.pad(0.18));
   }
-  function fmtKm(meters){ if(!Number.isFinite(meters)) return '-'; return (meters/1000).toFixed(1).replace('.',',') + ' km'; }
-  function fmtDuration(seconds){
+  function fmtKmMeters(meters){ if(!Number.isFinite(meters)) return '-'; return (meters/1000).toFixed(1).replace('.',',') + ' km'; }
+  function fmtDurationSec(seconds){
     if(!Number.isFinite(seconds)) return '-';
     const mins = Math.round(seconds/60);
     if(mins < 60) return `${mins} min`;
@@ -3233,9 +3107,9 @@
       lastRouteData = { origin, destination, distance: route.distance, duration: route.duration };
       const distEl = document.getElementById('routeDistance');
       const durEl = document.getElementById('routeDuration');
-      if(distEl) distEl.textContent = fmtKm(route.distance);
-      if(durEl) durEl.textContent = fmtDuration(route.duration);
-      setRouteStatus(`Rota: ${fmtKm(route.distance)} • ${fmtDuration(route.duration)}`, true);
+      if(distEl) distEl.textContent = fmtKmMeters(route.distance);
+      if(durEl) durEl.textContent = fmtDurationSec(route.duration);
+      setRouteStatus(`Rota: ${fmtKmMeters(route.distance)} • ${fmtDurationSec(route.duration)}`, true);
       renderRouteStops();
     }catch(err){
       console.error(err);
@@ -3285,9 +3159,9 @@
     syncRouteUI();
     renderRouteStops();
     if(lastRouteData){
-      const d = document.getElementById('routeDistance'); if(d) d.textContent = fmtKm(lastRouteData.distance);
-      const t = document.getElementById('routeDuration'); if(t) t.textContent = fmtDuration(lastRouteData.duration);
-      setRouteStatus(`Rota: ${fmtKm(lastRouteData.distance)} • ${fmtDuration(lastRouteData.duration)}`, true);
+      const d = document.getElementById('routeDistance'); if(d) d.textContent = fmtKmMeters(lastRouteData.distance);
+      const t = document.getElementById('routeDuration'); if(t) t.textContent = fmtDurationSec(lastRouteData.duration);
+      setRouteStatus(`Rota: ${fmtKmMeters(lastRouteData.distance)} • ${fmtDurationSec(lastRouteData.duration)}`, true);
     } else {
       const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
       const o = document.getElementById('routeOrigin');
@@ -3685,3 +3559,472 @@
     if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
     showToast('Serviço excluído.', 'success');
   }
+
+  function openNoteModal(noteId=null, presetClientId=null, preset={}){
+    const n = noteId ? db.notes.find(x=>x.id===noteId) : null;
+    const isEdit = !!n;
+    const clientOptions = `<option value="">Sem vínculo</option>` + db.clients.map(c => `<option value="${c.id}" ${(n?.clientId||presetClientId||'')===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+    openModal({
+      title: isEdit ? 'Editar anotação' : 'Nova anotação',
+      subtitle: 'Guarde observações técnicas, medições, senhas e lembretes.',
+      content: `
+        <div class="form-grid">
+          <div class="field full"><label>Título *</label><input class="input" id="fNoteTitle" value="${esc(n?.title || preset.title || '')}" placeholder="Ex.: Medição sala - João"></div>
+          <div class="field"><label>Categoria</label>
+            <select class="input" id="fNoteCategory">
+              ${['Medição','Cliente','Orçamento','Instalação','Manutenção','Garantia','Geral'].map(c=>`<option ${(n?.category||preset.category||'Geral')===c?'selected':''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><label>Cliente vinculado</label><select class="input" id="fNoteClient">${clientOptions}</select></div>
+          <div class="field full"><label>Conteúdo</label><textarea class="input" id="fNoteBody" style="min-height:180px" placeholder="Escreva sua anotação...">${esc(n?.body || preset.body || '')}</textarea></div>
+          <div class="field full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="fNoteFav" ${n?.favorite?'checked':''}> Marcar como favorita</label></div>
+        </div>`,
+      footer: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteNoteModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveNote"><i data-lucide="save"></i>Salvar anotação</button>`
+    });
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteNoteModal').onclick = () => { closeModal(); deleteNote(n.id); };
+    document.getElementById('btnSaveNote').onclick = () => {
+      const title = val('fNoteTitle').trim();
+      if(!title){ showToast('Informe o título da anotação.', 'error'); return; }
+      const payload = {
+        title,
+        category: val('fNoteCategory'),
+        clientId: val('fNoteClient') || null,
+        body: val('fNoteBody').trim(),
+        favorite: checked('fNoteFav'),
+        updatedAt: nowISO()
+      };
+      if(isEdit) Object.assign(n, payload);
+      else db.notes.push({ id: uid(), createdAt: nowISO(), ...payload });
+      saveDB(); closeModal(); render();
+      if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+      showToast(isEdit ? 'Anotação atualizada.' : 'Anotação criada.', 'success');
+    };
+  }
+  function deleteNote(id){
+    if(!confirmDialog('Excluir esta anotação?')) return;
+    db.notes = db.notes.filter(n=>n.id!==id);
+    saveDB(); render();
+    if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+    showToast('Anotação excluída.', 'success');
+  }
+
+  function openAgendaModal(agendaId=null, presetDate=null){
+    const a = agendaId ? db.agenda.find(x=>x.id===agendaId) : null;
+    const isEdit = !!a;
+    const clientOptions = `<option value="">Sem cliente vinculado</option>` + db.clients.map(c => `<option value="${c.id}" ${a?.clientId===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+    openModal({
+      title: isEdit ? 'Editar compromisso' : 'Novo compromisso',
+      subtitle: 'Agende instalações, manutenções, visitas ou retornos.',
+      content: `
+        <div class="form-grid">
+          <div class="field full"><label>Título *</label><input class="input" id="fAgTitle" value="${esc(a?.title)}" placeholder="Ex.: Instalação 12.000 BTUs"></div>
+          <div class="field"><label>Tipo</label><select class="input" id="fAgType">${['Instalação','Manutenção','Visita técnica','Retorno','Preventiva','Outro'].map(t=>`<option ${(a?.type||'Instalação')===t?'selected':''}>${t}</option>`).join('')}</select></div>
+          <div class="field"><label>Status</label><select class="input" id="fAgStatus">${['Pendente','Confirmado','Concluído','Cancelado'].map(t=>`<option ${(a?.status||'Pendente')===t?'selected':''}>${t}</option>`).join('')}</select></div>
+          <div class="field"><label>Data</label><input class="input" id="fAgDate" type="date" value="${esc((a?.date || presetDate || todayISO()).slice(0,10))}"></div>
+          <div class="field"><label>Hora</label><input class="input" id="fAgTime" type="time" value="${esc(a?.time || '')}"></div>
+          <div class="field full"><label>Cliente</label><select class="input" id="fAgClient">${clientOptions}</select></div>
+          <div class="field full"><label>Local / endereço</label><input class="input" id="fAgLocation" value="${esc(a?.location || '')}" placeholder="Endereço do atendimento"></div>
+          <div class="field full"><label>Observações</label><textarea class="input" id="fAgNotes" style="min-height:90px">${esc(a?.notes || '')}</textarea></div>
+        </div>`,
+      footer: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteAgModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveAg"><i data-lucide="save"></i>Salvar compromisso</button>`
+    });
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteAgModal').onclick = () => { closeModal(); deleteAgenda(a.id); };
+    document.getElementById('fAgClient').addEventListener('change', (e) => {
+      const c = getClient(e.target.value);
+      if(c && !val('fAgLocation').trim()) document.getElementById('fAgLocation').value = [c.address,c.city].filter(Boolean).join(', ');
+    });
+    document.getElementById('btnSaveAg').onclick = () => {
+      const title = val('fAgTitle').trim();
+      if(!title){ showToast('Informe o título do compromisso.', 'error'); return; }
+      const payload = {
+        title,
+        type: val('fAgType'),
+        status: val('fAgStatus'),
+        date: val('fAgDate') || todayISO(),
+        time: val('fAgTime') || '',
+        clientId: val('fAgClient') || null,
+        location: val('fAgLocation').trim(),
+        notes: val('fAgNotes').trim()
+      };
+      if(isEdit) Object.assign(a, payload); else db.agenda.push({ id: uid(), createdAt: nowISO(), ...payload });
+      saveDB(); closeModal(); render(); showToast(isEdit ? 'Compromisso atualizado.' : 'Compromisso criado.', 'success');
+    };
+  }
+  function deleteAgenda(id){
+    if(!confirmDialog('Excluir este compromisso?')) return;
+    db.agenda = db.agenda.filter(a=>a.id!==id);
+    saveDB(); render(); showToast('Compromisso excluído.', 'success');
+  }
+
+  function openBudgetModal(budgetId=null, presetClientId=null){
+    const b = budgetId ? db.budgets.find(x=>x.id===budgetId) : null;
+    const isEdit = !!b;
+    const clientOptions = `<option value="">Selecione...</option>` + db.clients.map(c => `<option value="${c.id}" ${(b?.clientId||presetClientId||'')===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
+    openModal({
+      title: isEdit ? 'Editar orçamento' : 'Novo orçamento',
+      subtitle: 'Controle valores de serviço, materiais e pagamento.',
+      content: `
+        <div class="form-grid">
+          <div class="field"><label>Cliente *</label><select class="input" id="fBudClient">${clientOptions}</select></div>
+          <div class="field"><label>Data</label><input class="input" id="fBudDate" type="date" value="${esc((b?.date||todayISO()).slice(0,10))}"></div>
+          <div class="field full"><label>Descrição</label><input class="input" id="fBudDesc" value="${esc(b?.description || '')}" placeholder="Ex.: Instalação + material"></div>
+          <div class="field"><label>Mão de obra (R$)</label><input class="input" id="fBudLabor" type="number" step="0.01" min="0" value="${esc(b?.labor ?? 0)}"></div>
+          <div class="field"><label>Materiais (R$)</label><input class="input" id="fBudMaterials" type="number" step="0.01" min="0" value="${esc(b?.materials ?? 0)}"></div>
+          <div class="field"><label>Valor total (R$)</label><input class="input" id="fBudTotal" type="number" step="0.01" min="0" value="${esc(b?.total ?? 0)}"></div>
+          <div class="field"><label>Valor pago (R$)</label><input class="input" id="fBudPaid" type="number" step="0.01" min="0" value="${esc(b?.paid ?? 0)}"></div>
+          <div class="field"><label>Status</label><select class="input" id="fBudStatus">${['Pendente','Aprovado','Parcial','Pago','Cancelado'].map(s=>`<option ${(b?.status||'Pendente')===s?'selected':''}>${s}</option>`).join('')}</select></div>
+          <div class="field"><label>Forma de pagamento</label><input class="input" id="fBudPayMethod" value="${esc(b?.paymentMethod || '')}" placeholder="Pix, cartão, dinheiro..."></div>
+          <div class="field full"><label>Observações</label><textarea class="input" id="fBudNotes" style="min-height:90px">${esc(b?.notes || '')}</textarea></div>
+        </div>`,
+      footer: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteBudModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveBud"><i data-lucide="save"></i>Salvar orçamento</button>`
+    });
+    const recalc = () => {
+      const labor = Number(val('fBudLabor')||0);
+      const materials = Number(val('fBudMaterials')||0);
+      const totalEl = document.getElementById('fBudTotal');
+      if(document.activeElement !== totalEl || !totalEl.dataset.touched){
+        totalEl.value = (labor + materials).toFixed(2);
+      }
+      const total = Number(val('fBudTotal')||0);
+      const paid = Number(val('fBudPaid')||0);
+      const status = document.getElementById('fBudStatus');
+      if(paid <= 0 && status.value === 'Pago') status.value = 'Pendente';
+      if(paid >= total && total > 0) status.value = 'Pago';
+      else if(paid > 0 && paid < total && status.value === 'Pago') status.value = 'Parcial';
+    };
+    ['fBudLabor','fBudMaterials','fBudPaid'].forEach(id => document.getElementById(id).addEventListener('input', recalc));
+    document.getElementById('fBudTotal').addEventListener('input', () => { document.getElementById('fBudTotal').dataset.touched = '1'; });
+    document.getElementById('btnCancelModal').onclick = closeModal;
+    if(isEdit) document.getElementById('btnDeleteBudModal').onclick = () => { closeModal(); deleteBudget(b.id); };
+    document.getElementById('btnSaveBud').onclick = () => {
+      const clientId = val('fBudClient');
+      if(!clientId){ showToast('Selecione um cliente.', 'error'); return; }
+      const total = Number(val('fBudTotal')||0);
+      const paid = Number(val('fBudPaid')||0);
+      let status = val('fBudStatus');
+      if(total > 0 && paid >= total) status = 'Pago';
+      else if(paid > 0 && paid < total && status === 'Pendente') status = 'Parcial';
+      const payload = {
+        clientId,
+        date: val('fBudDate') || todayISO(),
+        description: val('fBudDesc').trim(),
+        labor: Number(val('fBudLabor')||0),
+        materials: Number(val('fBudMaterials')||0),
+        total,
+        paid,
+        status,
+        paymentMethod: val('fBudPayMethod').trim(),
+        notes: val('fBudNotes').trim()
+      };
+      if(isEdit) Object.assign(b, payload); else db.budgets.push({ id: uid(), createdAt: nowISO(), ...payload });
+      saveDB(); closeModal(); render();
+      if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+      showToast(isEdit ? 'Orçamento atualizado.' : 'Orçamento criado.', 'success');
+    };
+  }
+  function deleteBudget(id){
+    if(!confirmDialog('Excluir este orçamento?')) return;
+    db.budgets = db.budgets.filter(b=>b.id!==id);
+    saveDB(); render();
+    if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
+    showToast('Orçamento excluído.', 'success');
+  }
+
+  /* ---------- Events / Init ---------- */
+  function bindEvents(){
+    // navigation
+    document.querySelectorAll('[data-screen]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const screen = el.dataset.screen;
+        if(!screen) return;
+        e.preventDefault();
+        showScreen(screen);
+      });
+    });
+    document.querySelectorAll('[data-action]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const action = el.dataset.action;
+        if(!action) return;
+        if(action === 'new-client') openClientModal();
+        if(action === 'new-service') openServiceModal();
+        if(action === 'new-note') openNoteModal();
+      });
+    });
+    document.querySelectorAll('[data-back]').forEach(el => {
+      el.addEventListener('click', () => {
+        const target = el.getAttribute('data-back');
+        if(target === 'clients') showScreen('clients');
+        else if(target === 'library') showScreen('library');
+        else if(target === 'more') showScreen('more');
+        else goBack('home');
+      });
+    });
+
+    // back buttons
+    const backClients = document.getElementById('backToClients');
+    if(backClients) backClients.addEventListener('click', ()=>showScreen('clients'));
+    const backLibrary = document.getElementById('backToLibrary');
+    if(backLibrary) backLibrary.addEventListener('click', ()=>showScreen('library'));
+
+    // header
+    const btnGlobalSearch = document.getElementById('btnGlobalSearch');
+    if(btnGlobalSearch) btnGlobalSearch.addEventListener('click', ()=>openGlobalSearch(''));
+    const btnQuickAdd = document.getElementById('btnQuickAdd');
+    if(btnQuickAdd) btnQuickAdd.addEventListener('click', openQuickAdd);
+    const closeSearch = document.getElementById('closeSearch');
+    if(closeSearch) closeSearch.addEventListener('click', closeGlobalSearch);
+    const searchOverlay = document.getElementById('searchOverlay');
+    if(searchOverlay) searchOverlay.addEventListener('click', (e)=>{ if(e.target.id==='searchOverlay') closeGlobalSearch(); });
+    const globalSearchInput = document.getElementById('globalSearchInput');
+    if(globalSearchInput) globalSearchInput.addEventListener('input', (e)=>renderGlobalSearch(e.target.value));
+
+    // modal close
+    const modalClose = document.getElementById('modalClose');
+    if(modalClose) modalClose.addEventListener('click', closeModal);
+    const modalOverlay = document.getElementById('modalOverlay');
+    if(modalOverlay) modalOverlay.addEventListener('click', (e)=>{ if(e.target.id==='modalOverlay') closeModal(); });
+
+    // top / page buttons
+    const on = (id, evt, fn) => { const el=document.getElementById(id); if(el) el.addEventListener(evt, fn); };
+    on('btnAddClient','click', ()=>openClientModal());
+    on('btnAddService','click', ()=>openServiceModal());
+    on('btnAddNote','click', ()=>openNoteModal());
+    on('btnAddAgenda','click', ()=>openAgendaModal());
+    on('btnAddBudget','click', ()=>openBudgetModal());
+    on('btnNewClient','click', ()=>openClientModal());
+    on('btnNewService','click', ()=>openServiceModal());
+    on('btnNewNote','click', ()=>openNoteModal());
+    on('btnNewAgenda','click', ()=>openAgendaModal());
+    on('btnNewBudget','click', ()=>openBudgetModal());
+    on('btnAddServiceFromClient','click', ()=>{ if(currentClientId) openServiceModal(null, currentClientId); });
+
+    // filters
+    on('clientSearch','input', renderClients);
+    on('clientSort','change', renderClients);
+    on('serviceSearch','input', renderServices);
+    on('serviceTypeFilter','change', renderServices);
+    on('serviceStatusFilter','change', renderServices);
+    on('librarySearch','input', renderLibrary);
+    on('noteSearch','input', renderNotes);
+    on('noteCategoryFilter','change', renderNotes);
+    on('noteFavFilter','change', ()=>{ /* adapt */ renderNotes(); });
+    on('notesSearch','input', renderNotes);
+    on('notesCategoryFilter','change', renderNotes);
+    on('agendaSearch','input', renderAgenda);
+    on('agendaFilter','change', ()=>{ /* adapt below */ renderAgenda(); });
+    on('agendaTypeFilter','change', renderAgenda);
+    on('agendaStatusFilter','change', renderAgenda);
+    on('financeSearch','input', renderFinance);
+    on('budgetSearch','input', ()=>{ const src=document.getElementById('budgetSearch'); const dst=document.getElementById('financeSearch'); if(dst && src){ dst.value = src.value; } renderFinance(); });
+    on('budgetStatusFilter','change', ()=>{ const src=document.getElementById('budgetStatusFilter'); const dst=document.getElementById('financeStatusFilter'); if(dst && src){ dst.value = src.value === 'all' ? '' : src.value; } renderFinance(); });
+    on('financeStatusFilter','change', renderFinance);
+
+    // home shortcuts
+    on('goToAgendaFromHome','click', ()=>showScreen('agenda'));
+    on('goToServicesFromHome','click', ()=>showScreen('services'));
+    on('heroPillPending','click', ()=>showScreen('services'));
+
+    // settings
+    on('btnSaveSettings','click', saveSettingsFromForm);
+    on('btnExportData','click', exportBackup);
+    on('btnImportData','click', ()=>document.getElementById('importFile')?.click());
+    const importFile = document.getElementById('importFile');
+    if(importFile) importFile.addEventListener('change', (e)=>{ importBackup(e.target.files[0]); e.target.value=''; });
+    on('btnResetDemo','click', reloadDemoData);
+    on('btnClearData','click', clearAllData);
+    on('btnClearAll','click', clearAllData);
+
+    // routes
+    on('btnUseGps','click', useCurrentLocationAsOrigin);
+    on('btnSetOriginGps','click', useCurrentLocationAsOrigin);
+    on('btnCalcRoute','click', handleCalcRoute);
+    on('btnOpenGoogleMaps','click', ()=>openInMaps('google'));
+    on('btnOpenWaze','click', ()=>openInMaps('waze'));
+    on('btnClearRoute','click', clearRoute);
+    on('btnRouteToday','click', planDayRoute);
+    on('routeDestinationSelect','change', ()=>{ const m=document.getElementById('routeDestinationManual'); if(m) m.value=''; });
+    on('routeDestinationManual','input', ()=>{ const s=document.getElementById('routeDestinationSelect'); if(s) s.value=''; });
+
+    // escape
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape'){ closeModal(); closeGlobalSearch(); }
+    });
+  }
+
+  function openQuickAdd(){
+    openModal({
+      title: 'Ação rápida',
+      subtitle: 'Escolha o que deseja criar.',
+      content: `
+        <div class="list">
+          <div class="list-item clickable" onclick="closeModal(); openClientModal()">
+            <div class="li-icon"><i data-lucide="user-plus"></i></div>
+            <div class="li-body"><div class="li-title">Novo cliente</div><div class="li-sub">Cadastrar cliente e endereço</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item clickable" onclick="closeModal(); openServiceModal()">
+            <div class="li-icon blue"><i data-lucide="clipboard-plus"></i></div>
+            <div class="li-body"><div class="li-title">Novo serviço</div><div class="li-sub">Registrar atendimento/OS</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item clickable" onclick="closeModal(); openNoteModal()">
+            <div class="li-icon amber"><i data-lucide="notebook-pen"></i></div>
+            <div class="li-body"><div class="li-title">Nova anotação</div><div class="li-sub">Salvar observação técnica</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item clickable" onclick="closeModal(); openAgendaModal()">
+            <div class="li-icon cyan"><i data-lucide="calendar-plus"></i></div>
+            <div class="li-body"><div class="li-title">Novo compromisso</div><div class="li-sub">Agendar visita ou manutenção</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item clickable" onclick="closeModal(); openBudgetModal()">
+            <div class="li-icon green"><i data-lucide="wallet"></i></div>
+            <div class="li-body"><div class="li-title">Novo orçamento</div><div class="li-sub">Registrar valores e pagamento</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+        </div>`,
+      footer: `<div style="flex:1"></div><button class="btn btn-secondary" id="btnCancelModal">Fechar</button>`
+    });
+    const c = document.getElementById('btnCancelModal'); if(c) c.onclick = closeModal;
+  }
+
+  // adapter: note filters in this HTML use different IDs
+  const _renderNotesOrig = renderNotes;
+  renderNotes = function(){
+    // bridge filter IDs from the actual HTML
+    const fav = document.getElementById('noteFavFilter');
+    const cat = document.getElementById('noteCategoryFilter');
+    const cat2 = document.getElementById('notesCategoryFilter');
+    const q1 = document.getElementById('noteSearch');
+    const q2 = document.getElementById('notesSearch');
+    if(q1 && q2 && q1.value && !q2.value) q2.value = q1.value;
+    if(cat && cat2 && !cat2.value && cat.value && cat.value !== 'all') cat2.value = cat.value;
+    if(fav && fav.value === 'fav' && cat2) cat2.value = '__fav__';
+    if(cat && cat.value === 'all' && cat2 && cat2.value !== '__fav__') { /* keep */ }
+    // call original
+    const q = (document.getElementById('noteSearch')?.value || document.getElementById('notesSearch')?.value || '').toLowerCase().trim();
+    const fCatSel = document.getElementById('noteCategoryFilter')?.value || '';
+    const favSel = document.getElementById('noteFavFilter')?.value || 'all';
+    let list = sortByDateDesc(db.notes, 'updatedAt');
+    if(favSel === 'fav') list = list.filter(n => n.favorite);
+    else if(fCatSel && fCatSel !== 'all') list = list.filter(n => n.category === fCatSel);
+    if(q) list = list.filter(n => (`${n.title} ${n.body} ${n.category} ${getClient(n.clientId)?.name||''}`).toLowerCase().includes(q));
+    const sub = document.getElementById('notesSubtitle'); if(sub) sub.textContent = `${list.length} ${list.length===1?'anotação':'anotações'}`;
+    const el = document.getElementById('notesList'); if(!el) return;
+    if(!list.length){ el.innerHTML = `<div class="panel" style="grid-column:1/-1">${emptyState('notebook-pen','Nenhuma anotação','Registre senhas de Wi-Fi, detalhes técnicos, observações e lembretes.')}</div>`; refreshIcons(); return; }
+    el.innerHTML = list.map(noteCard).join('');
+    refreshIcons();
+  };
+
+  // adapter for agenda filters
+  const _renderAgendaOrig = renderAgenda;
+  renderAgenda = function(){
+    const q = (document.getElementById('agendaSearch')?.value || '').toLowerCase().trim();
+    const f = document.getElementById('agendaFilter')?.value || 'upcoming';
+    let list = sortByDateAsc(db.agenda);
+    const today = todayISO();
+    if(f === 'today') list = list.filter(a => a.date === today);
+    else if(f === 'upcoming') list = list.filter(a => a.date >= today && a.status !== 'Concluído');
+    else if(f === 'done') list = list.filter(a => a.status === 'Concluído');
+    if(q) list = list.filter(a => { const c=getClient(a.clientId); const blob=`${a.title} ${a.type} ${a.status} ${a.location} ${a.notes} ${c?.name||''}`.toLowerCase(); return blob.includes(q); });
+    const pending = list.filter(a => a.status !== 'Concluído');
+    const done = list.filter(a => a.status === 'Concluído');
+    const sub = document.getElementById('agendaSubtitle'); if(sub) sub.textContent = `${pending.length} pendente(s) • ${done.length} concluído(s)`;
+    const el = document.getElementById('agendaList'); if(!el) return;
+    const sections = [];
+    if(pending.length) sections.push(`<div class="section"><div class="section-head"><div><div class="section-title" style="font-size:16px">Próximos compromissos</div></div></div><div class="list">${pending.map(agendaCard).join('')}</div></div>`);
+    if(done.length) sections.push(`<div class="section"><div class="section-head"><div><div class="section-title" style="font-size:16px">Concluídos</div></div></div><div class="list">${done.map(agendaCard).join('')}</div></div>`);
+    el.innerHTML = sections.length ? sections.join('') : `<div class="panel">${emptyState('calendar-clock','Nenhum compromisso','Agende instalações, manutenções, visitas e retornos.')}</div>`;
+    refreshIcons();
+  };
+
+  // adapter for finance filters/table IDs
+  const _renderFinanceOrig = renderFinance;
+  renderFinance = function(){
+    const q = (document.getElementById('budgetSearch')?.value || document.getElementById('financeSearch')?.value || '').toLowerCase().trim();
+    const fStatus = document.getElementById('budgetStatusFilter')?.value || 'all';
+    let list = sortByDateDesc(db.budgets);
+    if(fStatus && fStatus !== 'all') list = list.filter(b => b.status === fStatus);
+    if(q) list = list.filter(b => { const c=getClient(b.clientId); const blob=`${b.description} ${b.status} ${c?.name||''}`.toLowerCase(); return blob.includes(q); });
+
+    const totalBudgeted = db.budgets.reduce((s,b)=>s + Number(b.total||0), 0);
+    const totalReceived = db.budgets.reduce((s,b)=>s + Number(b.paid||0), 0);
+    const totalPending = Math.max(0, totalBudgeted - totalReceived);
+
+    const set = (id,val) => { const el=document.getElementById(id); if(el) el.textContent = val; };
+    set('finReceived', fmtMoney(totalReceived));
+    set('finPending', fmtMoney(totalPending));
+    set('finTotal', fmtMoney(totalBudgeted));
+    set('finCount', `${db.budgets.length} orçamento(s)`);
+    set('finTotalBudgeted', fmtMoney(totalBudgeted));
+    set('finTotalReceived', fmtMoney(totalReceived));
+    set('finTotalPending', fmtMoney(totalPending));
+    set('finMonthTotal', fmtMoney(totalBudgeted));
+
+    const tbody = document.getElementById('budgetTableBody');
+    const empty = document.getElementById('budgetEmpty');
+    const genericList = document.getElementById('financeList');
+    if(tbody){
+      if(!list.length){
+        tbody.innerHTML = '';
+        if(empty) empty.classList.remove('hidden');
+      } else {
+        if(empty) empty.classList.add('hidden');
+        tbody.innerHTML = list.map(b => {
+          const c = getClient(b.clientId);
+          const pending = Math.max(0, Number(b.total||0) - Number(b.paid||0));
+          return `<tr>
+            <td>${escapeHtml(fmtDate(b.date))}</td>
+            <td>${escapeHtml(c?.name || 'Cliente removido')}</td>
+            <td>${escapeHtml(b.description || 'Orçamento')}</td>
+            <td class="num">${fmtMoney(b.total)}</td>
+            <td class="num">${fmtMoney(b.paid)}</td>
+            <td class="num">${fmtMoney(pending)}</td>
+            <td>${statusPill(b.status)}</td>
+            <td class="nowrap">
+              <button class="mini-btn" onclick="openBudgetModal('${b.id}')" title="Editar"><i data-lucide="pencil"></i></button>
+              <button class="mini-btn" onclick="deleteBudget('${b.id}')" title="Excluir"><i data-lucide="trash-2"></i></button>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+    }
+    if(genericList){
+      if(!list.length){ genericList.innerHTML = `<tr><td colspan="7" style="padding:0">${emptyState('wallet','Nenhum orçamento encontrado','Crie um orçamento para controlar valores e pagamentos.')}</td></tr>`; }
+    }
+    refreshIcons();
+  };
+
+  function init(){
+    bindEvents();
+    try {
+      const name = (db.settings && db.settings.userName) ? db.settings.userName.split(' ')[0] : 'Técnico';
+      const g = document.getElementById('greetingText'); if(g && !g.textContent.includes(name)) g.textContent = `Olá, ${name}`;
+      const sub = document.getElementById('heroSubtitle');
+      if(sub){ const comp = db.settings?.companyName ? ` • ${db.settings.companyName}` : ''; sub.textContent = `Seu painel de gestão de instalações, manutenções e clientes de ar-condicionado${comp}.`; }
+      const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
+      const ro = document.getElementById('routeOrigin'); if(base && ro && !ro.value) ro.value = base;
+    } catch(e){}
+    render();
+    showScreen('home');
+    refreshIcons();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
