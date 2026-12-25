@@ -2249,7 +2249,7 @@ const initials = (name='') => {
         <div class="panel">
           <div class="list">
             ${results.map(it => `
-              <div class="list-item clickable" onclick="openLibraryItem('${it.id}')">
+              <div class="list-item clickable" data-lib-id="${it.id}" onclick="openLibraryItem('${it.id}')">
                 <div class="li-icon"><i data-lucide="${it.icon || 'book-open'}"></i></div>
                 <div class="li-body">
                   <div class="li-title">${escapeHtml(it.name)}</div>
@@ -2268,7 +2268,7 @@ const initials = (name='') => {
         ${cats.map(cat => {
           const items = LIBRARY.filter(i => i.category === cat);
           return `
-            <div class="lib-cat">
+            <div class="lib-cat" data-category="${escapeHtml(cat)}">
               <div class="lib-cat-head">
                 <div class="lib-cat-icon"><i data-lucide="${iconForCategory(cat)}"></i></div>
                 <div>
@@ -2278,7 +2278,7 @@ const initials = (name='') => {
               </div>
               <div class="lib-items">
                 ${items.map(it => `
-                  <button class="lib-item-link" onclick="openLibraryItem('${it.id}')">
+                  <button class="lib-item-link" data-lib-id="${it.id}" onclick="openLibraryItem('${it.id}')">
                     <span><i data-lucide="${it.icon || 'file-text'}"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(it.name)}</span></span>
                     <i data-lucide="chevron-right" style="width:16px;height:16px;color:#71839a;flex:0 0 16px"></i>
                   </button>
@@ -2991,17 +2991,8 @@ const initials = (name='') => {
   let radarMarkers = [];
 
   const MAP_STYLES = {
-    streets: {
-      version: 8,
-      sources: {
-        osm: { type:'raster', tiles:[
-          'https://a.tile.openstreetmap.org/{z}/{x}/{y}.png',
-          'https://b.tile.openstreetmap.org/{z}/{x}/{y}.png',
-          'https://c.tile.openstreetmap.org/{z}/{x}/{y}.png'
-        ], tileSize:256, attribution:'&copy; OpenStreetMap contributors', maxzoom: 19 }
-      },
-      layers: [{ id:'osm', type:'raster', source:'osm', minzoom:0, maxzoom:22 }]
-    },
+    // OpenFreeMap liberty: ruas com nomes (estilo Google Maps/Waze), uso público
+    streets: 'https://tiles.openfreemap.org/styles/liberty',
     satellite: {
       version: 8,
       sources: {
@@ -3299,7 +3290,7 @@ const initials = (name='') => {
         const label = a.title || a.type || 'Compromisso';
         const addr = a.location || [c?.address,c?.city].filter(Boolean).join(', ');
         if(addr || c){
-          opts.push(`<option value="agenda:${a.id}">${escapeHtml(fmtDate(a.date))} ${escapeHtml(a.time||'')} - ${escapeHtml(label0)}${addr?' — '+escapeHtml(addr):''}</option>`);
+          opts.push(`<option value="agenda:${a.id}">${escapeHtml(fmtDate(a.date))} ${escapeHtml(a.time||'')} - ${escapeHtml(label)}${addr?' — '+escapeHtml(addr):''}</option>`);
         }
       });
       sel.innerHTML = opts.join('');
