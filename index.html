@@ -1,0 +1,2196 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1017">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>ClimaPro — Gestão Profissional para Técnicos de Ar-Condicionado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <style>
+    :root{
+      --bg:#0a1017;
+      --bg-2:#0f1720;
+      --bg-elev:#141c26;
+      --bg-elev-2:#192330;
+      --bg-elev-3:#1e2a38;
+      --surface:#121a24;
+      --line:#243244;
+      --line-soft:#1b2735;
+      --text:#f1f5f9;
+      --text-muted:#9aabbd;
+      --text-dim:#708399;
+      --primary:#39b8ff;
+      --primary-2:#1593dd;
+      --primary-soft:rgba(57,184,255,.12);
+      --primary-glow:rgba(57,184,255,.25);
+      --success:#35d39a;
+      --success-soft:rgba(53,211,154,.12);
+      --warning:#ffbf47;
+      --warning-soft:rgba(255,191,71,.12);
+      --danger:#ff6f6f;
+      --danger-soft:rgba(255,111,111,.12);
+      --purple:#a78bfa;
+      --purple-soft:rgba(167,139,250,.12);
+      --cyan:#22d3ee;
+      --radius:18px;
+      --radius-md:14px;
+      --radius-sm:10px;
+      --shadow:0 10px 30px rgba(0,0,0,.32);
+      --transition:220ms cubic-bezier(.2,.8,.2,1);
+      --nav-h:78px;
+      --header-h:68px;
+      --safe-bottom:env(safe-area-inset-bottom, 0px);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%}
+    body{
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      background:var(--bg);color:var(--text);overflow:hidden;font-size:14px;line-height:1.45;
+    }
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{cursor:pointer;border:none;background:none}
+    input,select,textarea{
+      width:100%;background:#0e1620;border:1px solid var(--line);color:var(--text);
+      padding:13px 14px;border-radius:12px;outline:none;transition:border-color var(--transition), box-shadow var(--transition);min-height:48px;
+    }
+    textarea{min-height:100px;resize:vertical;line-height:1.55}
+    input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(57,184,255,.10)}
+    input::placeholder,textarea::placeholder{color:#6f8298}
+    label{display:block;font-size:12px;font-weight:600;color:#bfccda;margin-bottom:6px;letter-spacing:.2px}
+    a{color:var(--primary);text-decoration:none}
+    img,svg{display:block}
+
+    .app{height:100%;max-width:1440px;margin:0 auto;position:relative;display:flex;flex-direction:column;background:var(--bg);isolation:isolate}
+    .topbar{
+      height:var(--header-h);min-height:var(--header-h);padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+      background:linear-gradient(180deg,#101923 0%, rgba(14,21,30,.94) 100%);
+      border-bottom:1px solid var(--line-soft);position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);
+    }
+    .topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.2px;min-width:0;cursor:pointer}
+    .brand-mark{
+      width:38px;height:38px;border-radius:12px;flex:0 0 38px;background:linear-gradient(135deg,#44c2ff 0%,#1688d8 100%);
+      display:flex;align-items:center;justify-content:center;color:#062133;box-shadow:0 8px 20px rgba(57,184,255,.28);
+    }
+    .brand-mark svg{width:20px;height:20px}
+    .brand span em{color:var(--primary);font-style:normal}
+    .brand-sub{font-size:10px;color:var(--text-dim);font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+    .page-title-wrap{min-width:0}
+    .page-title{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .page-subtitle{font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+    .topbar-actions{display:flex;align-items:center;gap:8px}
+    .icon-btn{
+      width:42px;height:42px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:var(--text-muted);
+      background:transparent;border:1px solid transparent;transition:all var(--transition);position:relative;flex:0 0 42px;
+    }
+    .icon-btn:hover{background:var(--bg-elev-2);color:var(--text)}
+    .icon-btn:active{transform:scale(.96)}
+    .icon-btn svg{width:20px;height:20px}
+    .icon-btn.primary{background:var(--primary-soft);color:var(--primary);border-color:rgba(57,184,255,.18)}
+    .badge-dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 2px #101923}
+
+    .workspace{flex:1;display:flex;min-height:0;overflow:hidden}
+    .side-rail{
+      width:84px;flex:0 0 84px;border-right:1px solid var(--line-soft);background:#0d141d;display:none;flex-direction:column;align-items:center;padding:14px 10px;gap:8px;
+    }
+    .rail-btn{
+      width:58px;min-height:58px;border-radius:16px;color:#8295a9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:700;
+      border:1px solid transparent;transition:all var(--transition);
+    }
+    .rail-btn svg{width:22px;height:22px}
+    .rail-btn:hover{background:#17212d;color:var(--text)}
+    .rail-btn.active{background:rgba(57,184,255,.10);color:var(--primary);border-color:rgba(57,184,255,.14)}
+    @media (min-width:1100px){ .side-rail{display:flex;} .bottom-nav{display:none !important;} .main{padding-bottom:28px !important;} .fab{bottom:24px !important;} }
+
+    .main{flex:1;overflow-y:auto;overflow-x:hidden;padding:20px 20px calc(var(--nav-h) + 28px + var(--safe-bottom));scroll-behavior:smooth;-webkit-overflow-scrolling:touch;min-width:0}
+    .main::-webkit-scrollbar{width:8px}
+    .main::-webkit-scrollbar-thumb{background:#2a394b;border-radius:8px}
+    .main::-webkit-scrollbar-track{background:transparent}
+
+    .bottom-nav{
+      position:absolute;left:0;right:0;bottom:0;height:calc(var(--nav-h) + var(--safe-bottom));padding-bottom:var(--safe-bottom);
+      background:rgba(13,20,29,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line-soft);display:grid;grid-template-columns:repeat(5,1fr);z-index:40;
+    }
+    .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#7f91a6;font-size:11px;font-weight:600;transition:all var(--transition);position:relative;padding:8px 4px;min-width:0}
+    .nav-item svg{width:22px;height:22px;transition:transform var(--transition)}
+    .nav-item.active{color:var(--primary)}
+    .nav-item.active svg{transform:translateY(-1px)}
+    .nav-indicator{position:absolute;top:8px;width:44px;height:32px;border-radius:12px;background:rgba(57,184,255,.10);opacity:0;transition:opacity var(--transition);pointer-events:none}
+    .nav-item.active .nav-indicator{opacity:1}
+
+    .screen{display:none;animation:fadeSlide .28s ease}
+    .screen.active{display:block}
+    @keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+    .section{margin-bottom:22px}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .section-title{font-size:17px;font-weight:800;letter-spacing:-.1px}
+    .section-sub{font-size:12px;color:var(--text-muted);margin-top:4px}
+    .link-btn{color:var(--primary);font-size:12px;font-weight:700;padding:6px 0;white-space:nowrap}
+    .link-btn:hover{text-decoration:underline}
+
+    .hero{
+      background:
+        radial-gradient(ellipse 60% 80% at 90% 10%, rgba(57,184,255,.18), transparent 60%),
+        radial-gradient(ellipse 40% 50% at 10% 90%, rgba(53,211,154,.10), transparent 60%),
+        linear-gradient(180deg,#162333 0%, #121b27 100%);
+      border:1px solid #223247;border-radius:24px;padding:22px;margin-bottom:20px;position:relative;overflow:hidden;
+    }
+    .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .hero-date{font-size:12px;color:#9db2c8;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+    .hero-date svg{width:14px;height:14px;color:var(--primary)}
+    .hero h1{font-size:30px;line-height:1.15;font-weight:900;letter-spacing:-.6px;margin-bottom:6px}
+    .hero p{color:#a9bacc;font-size:14px;max-width:640px}
+    .hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+    .hero-pill{
+      display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);font-size:12px;font-weight:600;color:#dbe7f3;
+    }
+    .hero-pill svg{width:14px;height:14px;color:var(--primary)}
+    .hero-pill.good svg{color:var(--success)}
+    .hero-pill.warn svg{color:var(--warning)}
+    .hero-right{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+    .weather-like{min-width:160px;padding:16px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.06)}
+    .weather-like .label{font-size:11px;color:#9ab0c5;margin-bottom:6px}
+    .weather-like .big{font-size:24px;font-weight:900;letter-spacing:-.4px}
+    .weather-like .sub{font-size:11px;color:#8ea5ba;margin-top:6px}
+
+    .cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    @media (max-width:980px){.cards-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:460px){.cards-grid{gap:10px}}
+    .stat-card{
+      background:linear-gradient(180deg,#182333 0%, #131c27 100%);border:1px solid var(--line-soft);border-radius:18px;padding:16px;min-width:0;position:relative;overflow:hidden;
+    }
+    .stat-card::before{content:"";position:absolute;right:-18px;top:-18px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle, rgba(57,184,255,.14), transparent 70%)}
+    .stat-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+    .stat-label{font-size:12px;color:var(--text-muted);font-weight:600;line-height:1.35}
+    .stat-icon{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:0 0 40px}
+    .stat-icon svg{width:20px;height:20px}
+    .stat-icon.blue{background:var(--primary-soft);color:var(--primary)}
+    .stat-icon.green{background:var(--success-soft);color:var(--success)}
+    .stat-icon.amber{background:var(--warning-soft);color:var(--warning)}
+    .stat-icon.purple{background:var(--purple-soft);color:var(--purple)}
+    .stat-icon.red{background:var(--danger-soft);color:var(--danger)}
+    .stat-icon.cyan{background:rgba(34,211,238,.12);color:#67e8f9}
+    .stat-value{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.6px}
+    .stat-meta{font-size:11px;color:var(--text-dim);margin-top:8px;display:flex;align-items:center;gap:6px}
+    .stat-meta svg{width:13px;height:13px}
+
+    .quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media (max-width:980px){.quick-actions{grid-template-columns:repeat(2,1fr)}}
+    .quick-btn{
+      background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;text-align:left;
+      transition:all var(--transition);min-width:0;
+    }
+    .quick-btn:hover{background:var(--bg-elev-2);border-color:#31465d;transform:translateY(-1px)}
+    .quick-btn:active{transform:scale(.99)}
+    .quick-btn .qb-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 46px}
+    .quick-btn .qb-icon svg{width:22px;height:22px}
+    .quick-btn .qb-title{font-size:14px;font-weight:700;margin-bottom:3px}
+    .quick-btn .qb-sub{font-size:11px;color:var(--text-muted);line-height:1.35}
+
+    .panel{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+    .panel-pad{padding:16px}
+    .list{display:flex;flex-direction:column}
+    .list-item{padding:14px 16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line-soft);transition:background var(--transition);min-width:0}
+    .list-item:last-child{border-bottom:none}
+    .list-item.clickable{cursor:pointer}
+    .list-item.clickable:hover{background:#18222e}
+    .li-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 44px;background:var(--primary-soft);color:var(--primary)}
+    .li-icon svg{width:20px;height:20px}
+    .li-icon.green{background:var(--success-soft);color:var(--success)}
+    .li-icon.amber{background:var(--warning-soft);color:var(--warning)}
+    .li-icon.red{background:var(--danger-soft);color:var(--danger)}
+    .li-icon.gray{background:#202a36;color:#9fb1c5}
+    .li-icon.purple{background:var(--purple-soft);color:var(--purple)}
+    .li-icon.cyan{background:rgba(34,211,238,.12);color:#67e8f9}
+    .li-body{flex:1;min-width:0}
+    .li-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .li-sub{font-size:12px;color:var(--text-muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .li-meta{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto}
+    .chevron{color:#6f8298;display:flex;align-items:center}
+    .chevron svg{width:18px;height:18px}
+
+    .pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap;border:1px solid transparent}
+    .pill.blue{background:var(--primary-soft);color:#83d2ff;border-color:rgba(57,184,255,.16)}
+    .pill.green{background:var(--success-soft);color:#7ce8be;border-color:rgba(53,211,154,.16)}
+    .pill.amber{background:var(--warning-soft);color:#ffd57d;border-color:rgba(255,191,71,.16)}
+    .pill.red{background:var(--danger-soft);color:#ff9f9f;border-color:rgba(255,111,111,.16)}
+    .pill.gray{background:#1f2935;color:#acbccd;border-color:#2a3747}
+    .pill.purple{background:var(--purple-soft);color:#c7b4ff;border-color:rgba(167,139,250,.16)}
+    .pill.cyan{background:rgba(34,211,238,.10);color:#8be9f7;border-color:rgba(34,211,238,.16)}
+
+    .toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+    .search-wrap{position:relative;flex:1;min-width:200px}
+    .search-wrap .search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#73859a;display:flex;pointer-events:none}
+    .search-wrap .search-icon svg{width:18px;height:18px}
+    .search-wrap input{padding-left:40px;background:var(--bg-elev);min-height:46px}
+    .filter-select{width:auto;min-width:150px;background:var(--bg-elev);min-height:46px;padding:10px 12px}
+    @media (max-width:700px){.filter-select{flex:1;width:100%}}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid transparent;transition:all var(--transition);white-space:nowrap;min-height:46px}
+    .btn svg{width:18px;height:18px}
+    .btn:active{transform:scale(.98)}
+    .btn-primary{background:linear-gradient(135deg,#43c1ff,#1b95de);color:#062235;box-shadow:0 8px 20px rgba(57,184,255,.22)}
+    .btn-primary:hover{filter:brightness(1.06)}
+    .btn-secondary{background:var(--bg-elev-2);color:var(--text);border-color:var(--line)}
+    .btn-secondary:hover{background:#223144}
+    .btn-ghost{background:transparent;color:var(--text-muted);border-color:var(--line)}
+    .btn-ghost:hover{background:var(--bg-elev-2);color:var(--text)}
+    .btn-danger{background:var(--danger-soft);color:#ff9f9f;border-color:rgba(255,111,111,.2)}
+    .btn-danger:hover{background:rgba(255,111,111,.18)}
+    .btn-sm{padding:8px 12px;min-height:36px;font-size:12px;border-radius:10px}
+    .btn-block{width:100%}
+
+    .empty{padding:36px 20px;text-align:center;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+    .empty-icon{width:66px;height:66px;border-radius:22px;background:#18222f;color:#7f95aa;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+    .empty-icon svg{width:30px;height:30px}
+    .empty-title{font-size:15px;font-weight:800;color:#dce8f4}
+    .empty-text{font-size:13px;max-width:340px;line-height:1.6}
+
+    .modal-overlay{position:fixed;inset:0;background:rgba(4,8,13,.62);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;z-index:120;padding:0}
+    .modal-overlay.show{display:flex}
+    .modal{width:min(900px,100%);max-height:94vh;background:#121a24;border:1px solid var(--line);border-radius:24px 24px 0 0;box-shadow:var(--shadow);display:flex;flex-direction:column;animation:sheetUp .24s ease;overflow:hidden}
+    @media (min-width:860px){.modal-overlay{align-items:center;padding:20px}.modal{border-radius:22px;max-height:90vh}}
+    @keyframes sheetUp{from{transform:translateY(28px);opacity:.65}to{transform:translateY(0);opacity:1}}
+    .modal-header{padding:16px 18px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#121a24;z-index:2}
+    .modal-title{font-size:18px;font-weight:800}
+    .modal-sub{font-size:12px;color:var(--text-muted);margin-top:3px}
+    .modal-body{padding:18px;overflow-y:auto}
+    .modal-footer{padding:14px 18px;border-top:1px solid var(--line-soft);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;background:#121a24}
+    .modal-footer .btn{min-width:120px}
+    @media (max-width:560px){.modal-footer .btn{flex:1}}
+
+    .field{margin-bottom:14px}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    @media (max-width:640px){.field-row,.field-row-3{grid-template-columns:1fr}}
+    .hint{font-size:11px;color:var(--text-dim);margin-top:5px;line-height:1.5}
+
+    .detail-hero{background:linear-gradient(180deg,#182435 0%, #131c27 100%);border:1px solid #223247;border-radius:22px;padding:20px;margin-bottom:16px}
+    .detail-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .detail-avatar{width:60px;height:60px;border-radius:20px;background:linear-gradient(135deg,#44c2ff,#1b7fc2);color:#062133;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex:0 0 60px}
+    .detail-name{font-size:24px;font-weight:900;line-height:1.2;margin-bottom:6px;letter-spacing:-.3px}
+    .detail-line{font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+    .detail-line svg{width:15px;height:15px;color:#89a2bb;flex:0 0 15px}
+    .detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .chip{padding:8px 11px;border-radius:999px;background:#1a2431;border:1px solid #28384a;color:#cfe0ef;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+    .chip svg{width:13px;height:13px;color:var(--primary)}
+
+    .tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab-btn{padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;color:var(--text-muted);background:transparent;border:1px solid transparent;white-space:nowrap}
+    .tab-btn.active{color:var(--primary);background:var(--primary-soft);border-color:rgba(57,184,255,.12)}
+    .tab-pane{display:none}
+    .tab-pane.active{display:block}
+
+    .service-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px;margin-bottom:12px}
+    .service-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+    .service-type{font-size:15px;font-weight:800;margin-bottom:4px}
+    .service-meta{font-size:12px;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:6px 12px}
+    .service-meta span{display:inline-flex;align-items:center;gap:6px}
+    .service-meta svg{width:14px;height:14px}
+    .service-desc{font-size:13px;color:#cfdae7;line-height:1.65;margin-top:10px;white-space:pre-wrap}
+    .service-footer{margin-top:12px;padding-top:12px;border-top:1px dashed #27364a;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .price{font-weight:900;color:#9be7c8;font-size:16px}
+    .muted{color:var(--text-muted)}
+
+    .mini-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    @media (max-width:800px){.mini-stat-grid{grid-template-columns:1fr}}
+    .mini-stat{padding:14px;border-radius:14px;background:#121a24;border:1px solid #213144}
+    .mini-stat .k{font-size:11px;color:var(--text-muted);margin-bottom:5px}
+    .mini-stat .v{font-size:20px;font-weight:900}
+
+    .notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media (max-width:1100px){.notes-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:680px){.notes-grid{grid-template-columns:1fr}}
+    .note-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px;display:flex;flex-direction:column;min-width:0}
+    .note-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .note-cat{font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.45px}
+    .note-title{font-size:15px;font-weight:800;margin-top:5px;line-height:1.35;word-break:break-word}
+    .note-body{font-size:13px;color:#c7d5e3;line-height:1.7;white-space:pre-wrap;flex:1;word-break:break-word}
+    .note-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
+    .note-date{font-size:11px;color:var(--text-dim)}
+    .note-actions{display:flex;gap:4px}
+    .mini-btn{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#90a4b9}
+    .mini-btn:hover{background:#1d2835;color:var(--text)}
+    .mini-btn.starred{color:#ffcc5f}
+    .mini-btn.danger:hover{color:#ff9f9f;background:rgba(255,111,111,.1)}
+    .mini-btn svg{width:16px;height:16px}
+
+    .lib-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media (max-width:980px){.lib-cats{grid-template-columns:1fr}}
+    .lib-cat{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px;transition:all var(--transition)}
+    .lib-cat:hover{border-color:#345172}
+    .lib-cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .lib-cat-icon{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary);flex:0 0 48px}
+    .lib-cat-icon svg{width:22px;height:22px}
+    .lib-cat-title{font-size:16px;font-weight:800}
+    .lib-cat-count{font-size:12px;color:var(--text-muted);margin-top:2px}
+    .lib-items{display:flex;flex-direction:column;gap:8px}
+    .lib-item-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px;border-radius:11px;color:#cfdae7;font-size:13px;background:#111923;border:1px solid #1b2736}
+    .lib-item-link:hover{background:#172232;border-color:#294058;color:var(--text)}
+    .lib-item-link span{display:flex;align-items:center;gap:8px;min-width:0}
+    .lib-item-link span svg{width:15px;height:15px;color:#81a9c7;flex:0 0 15px}
+
+    .manual-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,.9fr);gap:16px;align-items:start}
+    @media (max-width:1100px){.manual-layout{grid-template-columns:1fr}}
+    .manual-hero{background:linear-gradient(180deg,#172536 0%, #131c27 100%);border:1px solid #223247;border-radius:22px;padding:20px;margin-bottom:16px}
+    .manual-hero-top{display:flex;gap:18px;align-items:flex-start}
+    @media (max-width:700px){.manual-hero-top{flex-direction:column}}
+    .manual-visual{width:160px;min-height:160px;border-radius:20px;background:linear-gradient(180deg,#1f3144,#162333);border:1px solid #2a3f56;display:flex;align-items:center;justify-content:center;color:#7fd2ff;flex:0 0 160px;position:relative;overflow:hidden;padding:10px}
+    .manual-visual .manual-svg{width:100%;height:100%;position:relative;z-index:2}
+    .manual-visual::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%, rgba(57,184,255,.22), transparent 60%)}
+    .manual-cat{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.45px;margin-bottom:10px}
+    .manual-title{font-size:28px;font-weight:900;line-height:1.15;margin-bottom:8px;letter-spacing:-.4px}
+    .manual-desc{font-size:14px;color:#cfdae7;line-height:1.75}
+    .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media (max-width:900px){.info-grid{grid-template-columns:1fr}}
+    .info-block{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px}
+    .info-block h3{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .info-block h3 svg{width:17px;height:17px;color:var(--primary)}
+    .info-block p,.info-block li{font-size:13px;color:#cfdae7;line-height:1.72}
+    .info-block ul,.info-block ol{padding-left:18px;margin:0}
+    .info-block li+li{margin-top:7px}
+    .spec-list{display:flex;flex-direction:column;gap:0}
+    .spec-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed #27364a;font-size:13px}
+    .spec-row:last-child{border-bottom:none}
+    .spec-k{color:var(--text-muted)}
+    .spec-v{color:var(--text);font-weight:600;text-align:right}
+    .pending-box{padding:12px 14px;border-radius:12px;background:rgba(255,191,71,.08);border:1px solid rgba(255,191,71,.18);color:#f6d68f;font-size:13px;line-height:1.65}
+    .step-list{display:flex;flex-direction:column;gap:10px}
+    .step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #263549}
+    .step:last-child{border-bottom:none;padding-bottom:0}
+    .step-n{width:28px;height:28px;border-radius:9px;background:rgba(57,184,255,.12);color:#84d3ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 28px}
+    .step-text{font-size:13px;color:#d2deea;line-height:1.7;padding-top:2px}
+    .diagram-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden}
+    .diagram-head{padding:14px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .diagram-head h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;margin:0}
+    .diagram-head h3 svg{width:17px;height:17px;color:var(--primary)}
+    .diagram-body{padding:14px}
+    .diagram-svg{width:100%;height:auto;display:block;border-radius:14px;background:#0f1720;border:1px solid #223146}
+    .diagram-caption{font-size:11px;color:var(--text-dim);margin-top:10px;line-height:1.6}
+    .diagram-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#c3d2e1;padding:6px 8px;background:#111a24;border:1px solid #223247;border-radius:999px}
+    .legend-dot{width:10px;height:10px;border-radius:3px}
+  </style>
+    .quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media (max-width:980px){.quick-actions{grid-template-columns:repeat(2,1fr)}}
+    .quick-btn{
+      background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;text-align:left;
+      transition:all var(--transition);min-width:0;
+    }
+    .quick-btn:hover{background:var(--bg-elev-2);border-color:#31465d;transform:translateY(-1px)}
+    .quick-btn:active{transform:scale(.99)}
+    .quick-btn .qb-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 46px}
+    .quick-btn .qb-icon svg{width:22px;height:22px}
+    .quick-btn .qb-title{font-size:14px;font-weight:700;margin-bottom:3px}
+    .quick-btn .qb-sub{font-size:11px;color:var(--text-muted);line-height:1.35}
+
+    .panel{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+    .panel-pad{padding:16px}
+    .list{display:flex;flex-direction:column}
+    .list-item{padding:14px 16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line-soft);transition:background var(--transition);min-width:0}
+    .list-item:last-child{border-bottom:none}
+    .list-item.clickable{cursor:pointer}
+    .list-item.clickable:hover{background:#18222e}
+    .li-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 44px;background:var(--primary-soft);color:var(--primary)}
+    .li-icon svg{width:20px;height:20px}
+    .li-icon.green{background:var(--success-soft);color:var(--success)}
+    .li-icon.amber{background:var(--warning-soft);color:var(--warning)}
+    .li-icon.red{background:var(--danger-soft);color:var(--danger)}
+    .li-icon.gray{background:#202a36;color:#9fb1c5}
+    .li-icon.purple{background:var(--purple-soft);color:var(--purple)}
+    .li-icon.cyan{background:rgba(34,211,238,.12);color:#67e8f9}
+    .li-body{flex:1;min-width:0}
+    .li-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .li-sub{font-size:12px;color:var(--text-muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .li-meta{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto}
+    .chevron{color:#6f8298;display:flex;align-items:center}
+    .chevron svg{width:18px;height:18px}
+
+    .pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap;border:1px solid transparent}
+    .pill.blue{background:var(--primary-soft);color:#83d2ff;border-color:rgba(57,184,255,.16)}
+    .pill.green{background:var(--success-soft);color:#7ce8be;border-color:rgba(53,211,154,.16)}
+    .pill.amber{background:var(--warning-soft);color:#ffd57d;border-color:rgba(255,191,71,.16)}
+    .pill.red{background:var(--danger-soft);color:#ff9f9f;border-color:rgba(255,111,111,.16)}
+    .pill.gray{background:#1f2935;color:#acbccd;border-color:#2a3747}
+    .pill.purple{background:var(--purple-soft);color:#c7b4ff;border-color:rgba(167,139,250,.16)}
+    .pill.cyan{background:rgba(34,211,238,.10);color:#8be9f7;border-color:rgba(34,211,238,.16)}
+
+    .toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+    .search-wrap{position:relative;flex:1;min-width:200px}
+    .search-wrap .search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#73859a;display:flex;pointer-events:none}
+    .search-wrap .search-icon svg{width:18px;height:18px}
+    .search-wrap input{padding-left:40px;background:var(--bg-elev);min-height:46px}
+    .filter-select{width:auto;min-width:150px;background:var(--bg-elev);min-height:46px;padding:10px 12px}
+    @media (max-width:700px){.filter-select{flex:1;width:100%}}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid transparent;transition:all var(--transition);white-space:nowrap;min-height:46px}
+    .btn svg{width:18px;height:18px}
+    .btn:active{transform:scale(.98)}
+    .btn-primary{background:linear-gradient(135deg,#43c1ff,#1b95de);color:#062235;box-shadow:0 8px 20px rgba(57,184,255,.22)}
+    .btn-primary:hover{filter:brightness(1.06)}
+    .btn-secondary{background:var(--bg-elev-2);color:var(--text);border-color:var(--line)}
+    .btn-secondary:hover{background:#223144}
+    .btn-ghost{background:transparent;color:var(--text-muted);border-color:var(--line)}
+    .btn-ghost:hover{background:var(--bg-elev-2);color:var(--text)}
+    .btn-danger{background:var(--danger-soft);color:#ff9f9f;border-color:rgba(255,111,111,.2)}
+    .btn-danger:hover{background:rgba(255,111,111,.18)}
+    .btn-sm{padding:8px 12px;min-height:36px;font-size:12px;border-radius:10px}
+    .btn-block{width:100%}
+
+    .empty{padding:36px 20px;text-align:center;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+    .empty-icon{width:66px;height:66px;border-radius:22px;background:#18222f;color:#7f95aa;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+    .empty-icon svg{width:30px;height:30px}
+    .empty-title{font-size:15px;font-weight:800;color:#dce8f4}
+    .empty-text{font-size:13px;max-width:340px;line-height:1.6}
+
+    .modal-overlay{position:fixed;inset:0;background:rgba(4,8,13,.62);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;z-index:120;padding:0}
+    .modal-overlay.show{display:flex}
+    .modal{width:min(920px,100%);max-height:94vh;background:#121a24;border:1px solid var(--line);border-radius:24px 24px 0 0;box-shadow:var(--shadow);display:flex;flex-direction:column;animation:sheetUp .24s ease;overflow:hidden}
+    @media (min-width:860px){.modal-overlay{align-items:center;padding:20px}.modal{border-radius:22px;max-height:90vh}}
+    @keyframes sheetUp{from{transform:translateY(28px);opacity:.65}to{transform:translateY(0);opacity:1}}
+    .modal-header{padding:16px 18px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#121a24;z-index:2}
+    .modal-title{font-size:18px;font-weight:800}
+    .modal-sub{font-size:12px;color:var(--text-muted);margin-top:3px}
+    .modal-body{padding:18px;overflow-y:auto}
+    .modal-footer{padding:14px 18px;border-top:1px solid var(--line-soft);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;background:#121a24}
+    .modal-footer .btn{min-width:120px}
+    @media (max-width:560px){.modal-footer .btn{flex:1}}
+
+    .field{margin-bottom:14px}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    @media (max-width:640px){.field-row,.field-row-3{grid-template-columns:1fr}}
+    .hint{font-size:11px;color:var(--text-dim);margin-top:5px;line-height:1.5}
+
+    .detail-hero{background:linear-gradient(180deg,#182435 0%, #131c27 100%);border:1px solid #223247;border-radius:22px;padding:20px;margin-bottom:16px}
+    .detail-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .detail-avatar{width:60px;height:60px;border-radius:20px;background:linear-gradient(135deg,#44c2ff,#1b7fc2);color:#062133;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex:0 0 60px}
+    .detail-name{font-size:24px;font-weight:900;line-height:1.2;margin-bottom:6px;letter-spacing:-.3px}
+    .detail-line{font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+    .detail-line svg{width:15px;height:15px;color:#89a2bb;flex:0 0 15px}
+    .detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .chip{padding:8px 11px;border-radius:999px;background:#1a2431;border:1px solid #28384a;color:#cfe0ef;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+    .chip svg{width:13px;height:13px;color:var(--primary)}
+
+    .tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+    .tabs::-webkit-scrollbar{display:none}
+    .tab-btn{padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;color:var(--text-muted);background:transparent;border:1px solid transparent;white-space:nowrap}
+    .tab-btn.active{color:var(--primary);background:var(--primary-soft);border-color:rgba(57,184,255,.12)}
+    .tab-pane{display:none}
+    .tab-pane.active{display:block}
+
+    .service-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px;margin-bottom:12px}
+    .service-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+    .service-type{font-size:15px;font-weight:800;margin-bottom:4px}
+    .service-meta{font-size:12px;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:6px 12px}
+    .service-meta span{display:inline-flex;align-items:center;gap:6px}
+    .service-meta svg{width:14px;height:14px}
+    .service-desc{font-size:13px;color:#cfdae7;line-height:1.65;margin-top:10px;white-space:pre-wrap}
+    .service-footer{margin-top:12px;padding-top:12px;border-top:1px dashed #27364a;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .price{font-weight:900;color:#9be7c8;font-size:16px}
+    .muted{color:var(--text-muted)}
+
+    .mini-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    @media (max-width:800px){.mini-stat-grid{grid-template-columns:1fr}}
+    .mini-stat{padding:14px;border-radius:14px;background:#121a24;border:1px solid #213144}
+    .mini-stat .k{font-size:11px;color:var(--text-muted);margin-bottom:5px}
+    .mini-stat .v{font-size:20px;font-weight:900}
+
+    .notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media (max-width:1100px){.notes-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:680px){.notes-grid{grid-template-columns:1fr}}
+    .note-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px;display:flex;flex-direction:column;min-width:0}
+    .note-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .note-cat{font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.45px}
+    .note-title{font-size:15px;font-weight:800;margin-top:5px;line-height:1.35;word-break:break-word}
+    .note-body{font-size:13px;color:#c7d5e3;line-height:1.7;white-space:pre-wrap;flex:1;word-break:break-word}
+    .note-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
+    .note-date{font-size:11px;color:var(--text-dim)}
+    .note-actions{display:flex;gap:4px}
+    .mini-btn{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#90a4b9}
+    .mini-btn:hover{background:#1d2835;color:var(--text)}
+    .mini-btn.starred{color:#ffcc5f}
+    .mini-btn.danger:hover{color:#ff9f9f;background:rgba(255,111,111,.1)}
+    .mini-btn svg{width:16px;height:16px}
+
+    .lib-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media (max-width:980px){.lib-cats{grid-template-columns:1fr}}
+    .lib-cat{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px;transition:all var(--transition)}
+    .lib-cat:hover{border-color:#345172}
+    .lib-cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .lib-cat-icon{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary);flex:0 0 48px}
+    .lib-cat-icon svg{width:22px;height:22px}
+    .lib-cat-title{font-size:16px;font-weight:800}
+    .lib-cat-count{font-size:12px;color:var(--text-muted);margin-top:2px}
+    .lib-items{display:flex;flex-direction:column;gap:8px}
+    .lib-item-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px;border-radius:11px;color:#cfdae7;font-size:13px;background:#111923;border:1px solid #1b2736}
+    .lib-item-link:hover{background:#172232;border-color:#294058;color:var(--text)}
+    .lib-item-link span{display:flex;align-items:center;gap:8px;min-width:0}
+    .lib-item-link span svg{width:15px;height:15px;color:#81a9c7;flex:0 0 15px}
+
+    .manual-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,.9fr);gap:16px;align-items:start}
+    @media (max-width:1100px){.manual-layout{grid-template-columns:1fr}}
+    .manual-hero{background:linear-gradient(180deg,#172536 0%, #131c27 100%);border:1px solid #223247;border-radius:22px;padding:20px;margin-bottom:16px}
+    .manual-hero-top{display:flex;gap:18px;align-items:flex-start}
+    @media (max-width:700px){.manual-hero-top{flex-direction:column}}
+    .manual-visual{width:170px;min-height:170px;border-radius:20px;background:linear-gradient(180deg,#1f3144,#162333);border:1px solid #2a3f56;display:flex;align-items:center;justify-content:center;color:#7fd2ff;flex:0 0 170px;position:relative;overflow:hidden;padding:10px}
+    .manual-visual .manual-svg{width:100%;height:100%;position:relative;z-index:2}
+    .manual-visual::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%, rgba(57,184,255,.22), transparent 60%)}
+    .manual-cat{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.45px;margin-bottom:10px}
+    .manual-title{font-size:28px;font-weight:900;line-height:1.15;margin-bottom:8px;letter-spacing:-.4px}
+    .manual-desc{font-size:14px;color:#cfdae7;line-height:1.75}
+    .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media (max-width:900px){.info-grid{grid-template-columns:1fr}}
+    .info-block{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px}
+    .info-block h3{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .info-block h3 svg{width:17px;height:17px;color:var(--primary)}
+    .info-block p,.info-block li{font-size:13px;color:#cfdae7;line-height:1.72}
+    .info-block ul,.info-block ol{padding-left:18px;margin:0}
+    .info-block li+li{margin-top:7px}
+    .spec-list{display:flex;flex-direction:column;gap:0}
+    .spec-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed #27364a;font-size:13px}
+    .spec-row:last-child{border-bottom:none}
+    .spec-k{color:var(--text-muted)}
+    .spec-v{color:var(--text);font-weight:600;text-align:right}
+    .pending-box{padding:12px 14px;border-radius:12px;background:rgba(255,191,71,.08);border:1px solid rgba(255,191,71,.18);color:#f6d68f;font-size:13px;line-height:1.65}
+    .step-list{display:flex;flex-direction:column;gap:10px}
+    .step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #263549}
+    .step:last-child{border-bottom:none;padding-bottom:0}
+    .step-n{width:28px;height:28px;border-radius:9px;background:rgba(57,184,255,.12);color:#84d3ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 28px}
+    .step-text{font-size:13px;color:#d2deea;line-height:1.7;padding-top:2px}
+    .diagram-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden}
+    .diagram-head{padding:14px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .diagram-head h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;margin:0}
+    .diagram-head h3 svg{width:17px;height:17px;color:var(--primary)}
+    .diagram-body{padding:14px}
+    .diagram-svg{width:100%;height:auto;display:block;border-radius:14px;background:#0f1720;border:1px solid #223146}
+    .diagram-caption{font-size:11px;color:var(--text-dim);margin-top:10px;line-height:1.6}
+    .diagram-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#c3d2e1;padding:6px 8px;background:#111a24;border:1px solid #223247;border-radius:999px}
+    .legend-dot{width:10px;height:10px;border-radius:3px}
+    .agenda-group{margin-bottom:16px}
+    .agenda-date{font-size:12px;font-weight:800;color:#9db2c8;margin-bottom:10px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.45px}
+    .agenda-date::after{content:"";height:1px;background:#223144;flex:1}
+    .agenda-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start}
+    .agenda-time{min-width:56px;text-align:center;padding-top:2px}
+    .agenda-time .time{font-size:15px;font-weight:900;color:var(--primary)}
+    .agenda-time .dur{font-size:10px;color:var(--text-dim);margin-top:3px}
+    .agenda-body{flex:1;min-width:0}
+    .agenda-title{font-size:14px;font-weight:800;margin-bottom:4px}
+    .agenda-sub{font-size:12px;color:var(--text-muted);line-height:1.6}
+    .agenda-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+
+    .finance-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+    @media (max-width:900px){.finance-summary{grid-template-columns:1fr}}
+    .money-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:18px}
+    .money-label{font-size:12px;color:var(--text-muted);margin-bottom:8px;font-weight:600}
+    .money-value{font-size:30px;font-weight:900;letter-spacing:-.6px}
+    .money-value.green{color:#7ae7b8}.money-value.amber{color:#ffd57d}.money-value.blue{color:#84d3ff}
+    .money-meta{font-size:11px;color:var(--text-dim);margin-top:8px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:separate;border-spacing:0;min-width:760px}
+    th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line-soft);font-size:13px;vertical-align:middle}
+    th{font-size:11px;color:#9cadc0;font-weight:800;text-transform:uppercase;letter-spacing:.45px;background:#131b25;position:sticky;top:0}
+    tr:hover td{background:#17202b}
+    td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+    .map-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,.9fr);gap:16px;align-items:stretch}
+    @media (max-width:1100px){.map-layout{grid-template-columns:1fr}}
+    .map-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:20px;overflow:hidden;min-width:0}
+    .map-toolbar{padding:14px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .map-toolbar h3{font-size:15px;font-weight:800;margin-bottom:4px}
+    .map-toolbar p{font-size:12px;color:var(--text-muted)}
+    #routeMap{height:520px;width:100%;background:#0f1720}
+    @media (max-width:700px){#routeMap{height:380px}}
+    .map-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+    .route-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .route-stat{padding:14px;background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:16px}
+    .route-stat .k{font-size:11px;color:var(--text-muted);margin-bottom:5px}
+    .route-stat .v{font-size:22px;font-weight:900;letter-spacing:-.4px}
+    .route-stat .s{font-size:11px;color:var(--text-dim);margin-top:5px}
+    .route-list{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:280px}
+    .route-list-head{padding:14px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .route-list-head h3{font-size:14px;font-weight:800}
+    .route-items{overflow:auto;max-height:420px}
+    .route-item{padding:13px 16px;border-bottom:1px solid var(--line-soft);display:flex;gap:12px;align-items:flex-start}
+    .route-item:last-child{border-bottom:none}
+    .route-badge{width:28px;height:28px;border-radius:9px;background:rgba(57,184,255,.12);color:#84d3ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:0 0 28px}
+    .route-item .t{font-size:13px;font-weight:700;margin-bottom:3px}
+    .route-item .s{font-size:12px;color:var(--text-muted);line-height:1.55}
+    .route-item .m{font-size:11px;color:#9bd4ff;margin-top:6px}
+    .route-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .route-actions .btn{flex:1}
+
+    .menu-list{display:flex;flex-direction:column;gap:10px}
+    .menu-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all var(--transition);text-align:left;width:100%}
+    .menu-card:hover{background:#18222e;border-color:#32475f}
+    .menu-card .mc-icon{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:0 0 48px}
+    .menu-card .mc-icon svg{width:22px;height:22px}
+    .menu-card .mc-body{flex:1;min-width:0}
+    .menu-card .mc-title{font-size:15px;font-weight:800;margin-bottom:3px}
+    .menu-card .mc-sub{font-size:12px;color:var(--text-muted);line-height:1.45}
+
+    .setting-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
+    .setting-row:last-child{border-bottom:none}
+    .setting-title{font-size:14px;font-weight:700;margin-bottom:4px}
+    .setting-desc{font-size:12px;color:var(--text-muted);line-height:1.6}
+    .toast-wrap{position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px + var(--safe-bottom));transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:220;pointer-events:none;width:min(560px, calc(100vw - 32px));align-items:center}
+    .toast{background:#1f2b39;color:#eef5fb;padding:12px 16px;border-radius:12px;border:1px solid #34475b;box-shadow:0 10px 28px rgba(0,0,0,.35);font-size:13px;font-weight:600;pointer-events:auto;animation:toastIn .2s ease, toastOut .2s ease 2.8s forwards;max-width:100%}
+    .toast.success{border-color:rgba(53,211,154,.3);background:#152a22}
+    .toast.error{border-color:rgba(255,111,111,.3);background:#2a181a}
+    @keyframes toastIn{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes toastOut{to{transform:translateY(10px);opacity:0}}
+
+    .fab{position:fixed;right:18px;bottom:calc(var(--nav-h) + 18px + var(--safe-bottom));width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#43c1ff,#1b95de);color:#062235;display:none;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(57,184,255,.35);z-index:45;border:none}
+    .fab svg{width:24px;height:24px}
+    .fab:active{transform:scale(.96)}
+    @media (max-width:1100px){.fab.show{display:inline-flex}}
+
+    .hidden{display:none !important}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .space-between{justify-content:space-between}
+    .text-muted{color:var(--text-muted)}
+    .divider{height:1px;background:var(--line-soft);margin:14px 0}
+    .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;font-weight:700;padding:6px 0;margin-bottom:10px}
+    .back-link:hover{color:var(--text)}
+    .back-link svg{width:18px;height:18px}
+    .kpi-row{display:flex;gap:10px;flex-wrap:wrap}
+    .kpi{padding:10px 12px;background:#121a24;border:1px solid #223247;border-radius:12px;min-width:120px}
+    .kpi .k{font-size:11px;color:var(--text-muted);margin-bottom:4px}
+    .kpi .v{font-size:18px;font-weight:900}
+    .photo-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .photo-thumb{width:62px;height:62px;border-radius:10px;object-fit:cover;border:1px solid #2a3a4d;background:#0f151d}
+    .file-input{padding:10px;border:1px dashed #355273;background:#101821;border-radius:12px}
+    .tag-list{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:#182333;border:1px solid #293a4f;color:#cbdaea;border-radius:999px;font-size:11px;font-weight:600}
+    .subtle{font-size:12px;color:var(--text-muted)}
+    .danger-text{color:#ff9f9f}
+    .nowrap{white-space:nowrap}
+
+    .leaflet-container{font-family:inherit;background:#0f1720}
+    .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#182333;color:#f1f5f9}
+    .leaflet-control-zoom a{background:#182333 !important;color:#f1f5f9 !important;border-color:#2a3c52 !important}
+    .leaflet-bar a:hover{background:#223144 !important}
+    .route-marker{
+      width:30px;height:30px;border-radius:10px 10px 10px 4px;background:linear-gradient(135deg,#43c1ff,#1a8ad3);color:#062235;
+      display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;border:2px solid #dff4ff;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(-45deg);
+    }
+    .route-marker span{transform:rotate(45deg)}
+    .route-marker.start{background:linear-gradient(135deg,#57e2ad,#20b67f)}
+
+    @media (max-width:520px){
+      .main{padding:14px 14px calc(var(--nav-h) + 22px + var(--safe-bottom))}
+      .topbar{padding:0 14px}
+      .hero{padding:18px}
+      .hero h1{font-size:26px}
+      .stat-value{font-size:26px}
+      .detail-name{font-size:22px}
+      .manual-title{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand" id="brandHome" title="Ir para o início">
+          <div class="brand-mark"><i data-lucide="wind"></i></div>
+          <div>
+            <span>Clima<em>Pro</em></span>
+            <div class="brand-sub">Gestão técnica</div>
+          </div>
+        </div>
+        <div class="page-title-wrap" id="pageTitleWrap" style="display:none">
+          <div class="page-title" id="pageTitle">Início</div>
+          <div class="page-subtitle" id="pageSubtitle"></div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnGlobalSearch" title="Buscar" aria-label="Buscar"><i data-lucide="search"></i></button>
+        <button class="icon-btn primary" id="btnQuickAdd" title="Novo" aria-label="Novo"><i data-lucide="plus"></i></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="side-rail" id="sideRail">
+        <button class="rail-btn active" data-screen="home"><i data-lucide="house"></i><span>Início</span></button>
+        <button class="rail-btn" data-screen="clients"><i data-lucide="users"></i><span>Clientes</span></button>
+        <button class="rail-btn" data-screen="services"><i data-lucide="wrench"></i><span>Serviços</span></button>
+        <button class="rail-btn" data-screen="library"><i data-lucide="book-open"></i><span>Biblioteca</span></button>
+        <button class="rail-btn" data-screen="route"><i data-lucide="map"></i><span>Rotas</span></button>
+        <button class="rail-btn" data-screen="more"><i data-lucide="menu"></i><span>Mais</span></button>
+      </aside>
+
+      <main class="main" id="main">
+        <!-- HOME -->
+        <section class="screen active" id="screen-home">
+          <div class="hero">
+            <div class="hero-top">
+              <div>
+                <div class="hero-date"><i data-lucide="calendar-days"></i><span id="homeDate">—</span></div>
+                <h1 id="greetingText">Olá, Técnico</h1>
+                <p id="heroSubtitle">Seu painel de gestão de instalações, manutenções e clientes de ar-condicionado.</p>
+                <div class="hero-pills">
+                  <div class="hero-pill" id="heroPillNext"><i data-lucide="clock-3"></i><span>Sem próximos agendamentos</span></div>
+                  <div class="hero-pill" id="heroPillPending"><i data-lucide="circle-alert"></i><span>0 pendências</span></div>
+                  <div class="hero-pill good" id="heroPillDone"><i data-lucide="badge-check"></i><span>0 concluídos</span></div>
+                </div>
+              </div>
+              <div class="hero-right">
+                <div class="weather-like">
+                  <div class="label">Resumo do dia</div>
+                  <div class="big" id="heroDayCount">0</div>
+                  <div class="sub" id="heroDayLabel">agendamentos para hoje</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="cards-grid">
+              <div class="stat-card">
+                <div class="stat-top">
+                  <div class="stat-label">Clientes cadastrados</div>
+                  <div class="stat-icon blue"><i data-lucide="users"></i></div>
+                </div>
+                <div class="stat-value" id="statClients">0</div>
+                <div class="stat-meta" id="statClientsMeta"><i data-lucide="database"></i><span>base ativa</span></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top">
+                  <div class="stat-label">Serviços concluídos</div>
+                  <div class="stat-icon green"><i data-lucide="badge-check"></i></div>
+                </div>
+                <div class="stat-value" id="statDone">0</div>
+                <div class="stat-meta" id="statDoneMeta"><i data-lucide="trending-up"></i><span>histórico total</span></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top">
+                  <div class="stat-label">Serviços pendentes</div>
+                  <div class="stat-icon amber"><i data-lucide="clock-3"></i></div>
+                </div>
+                <div class="stat-value" id="statPending">0</div>
+                <div class="stat-meta" id="statPendingMeta"><i data-lucide="list-todo"></i><span>aguardando execução</span></div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top">
+                  <div class="stat-label">Próximas manutenções</div>
+                  <div class="stat-icon purple"><i data-lucide="calendar-clock"></i></div>
+                </div>
+                <div class="stat-value" id="statUpcoming">0</div>
+                <div class="stat-meta" id="statUpcomingMeta"><i data-lucide="route"></i><span>na agenda</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <div>
+                <div class="section-title">Ações rápidas</div>
+                <div class="section-sub">Acesse as principais operações do dia a dia</div>
+              </div>
+            </div>
+            <div class="quick-actions">
+              <button class="quick-btn" id="qaNewClient">
+                <div class="qb-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-lucide="user-plus"></i></div>
+                <div>
+                  <div class="qb-title">Novo cliente</div>
+                  <div class="qb-sub">Cadastro completo com endereço e GPS</div>
+                </div>
+              </button>
+              <button class="quick-btn" id="qaNewService">
+                <div class="qb-icon" style="background:var(--success-soft);color:var(--success)"><i data-lucide="clipboard-list"></i></div>
+                <div>
+                  <div class="qb-title">Registrar serviço</div>
+                  <div class="qb-sub">OS, fotos, status e valores</div>
+                </div>
+              </button>
+              <button class="quick-btn" id="qaRoute">
+                <div class="qb-icon" style="background:rgba(34,211,238,.12);color:#67e8f9"><i data-lucide="map-pinned"></i></div>
+                <div>
+                  <div class="qb-title">Rotas & GPS</div>
+                  <div class="qb-sub">Mapa, rota e distância em km</div>
+                </div>
+              </button>
+              <button class="quick-btn" id="qaAgenda">
+                <div class="qb-icon" style="background:var(--purple-soft);color:var(--purple)"><i data-lucide="calendar-plus"></i></div>
+                <div>
+                  <div class="qb-title">Agendar visita</div>
+                  <div class="qb-sub">Instalação, retorno ou preventiva</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <div>
+                <div class="section-title">Próximos compromissos</div>
+                <div class="section-sub">Agenda dos próximos atendimentos</div>
+              </div>
+              <button class="link-btn" id="homeSeeAgenda">Ver agenda</button>
+            </div>
+            <div class="panel">
+              <div class="list" id="homeAgendaList"></div>
+            </div>
+          </div>
+
+          <div class="section" style="margin-bottom:0">
+            <div class="section-head">
+              <div>
+                <div class="section-title">Atividades recentes</div>
+                <div class="section-sub">Últimos serviços e registros</div>
+              </div>
+              <button class="link-btn" id="homeSeeServices">Ver serviços</button>
+            </div>
+            <div class="panel">
+              <div class="list" id="homeRecentList"></div>
+            </div>
+          </div>
+        </section>
+        <!-- CLIENTS -->
+        <section class="screen" id="screen-clients">
+          <div class="section-head">
+            <div>
+              <div class="section-title">Clientes</div>
+              <div class="section-sub" id="clientsSubtitle">Gerencie sua base de clientes</div>
+            </div>
+            <button class="btn btn-primary" id="btnAddClient"><i data-lucide="plus"></i><span>Novo cliente</span></button>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span class="search-icon"><i data-lucide="search"></i></span>
+              <input type="text" id="clientSearch" placeholder="Buscar por nome, telefone, cidade ou endereço...">
+            </div>
+            <select class="filter-select" id="clientSort">
+              <option value="recent">Mais recentes</option>
+              <option value="name">Nome (A-Z)</option>
+              <option value="city">Cidade</option>
+            </select>
+          </div>
+          <div class="panel">
+            <div class="list" id="clientsList"></div>
+          </div>
+        </section>
+
+        <!-- CLIENT DETAIL -->
+        <section class="screen" id="screen-client-detail">
+          <button class="back-link" id="backToClients"><i data-lucide="arrow-left"></i> Voltar para clientes</button>
+          <div id="clientDetailContent"></div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="screen" id="screen-services">
+          <div class="section-head">
+            <div>
+              <div class="section-title">Serviços / OS</div>
+              <div class="section-sub" id="servicesSubtitle">Histórico e acompanhamento de atendimentos</div>
+            </div>
+            <button class="btn btn-primary" id="btnAddService"><i data-lucide="plus"></i><span>Novo serviço</span></button>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span class="search-icon"><i data-lucide="search"></i></span>
+              <input type="text" id="serviceSearch" placeholder="Buscar por cliente, tipo, descrição ou OS...">
+            </div>
+            <select class="filter-select" id="serviceStatusFilter">
+              <option value="all">Todos os status</option>
+              <option value="Pendente">Pendente</option>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Concluído">Concluído</option>
+            </select>
+            <select class="filter-select" id="serviceTypeFilter">
+              <option value="all">Todos os tipos</option>
+              <option value="Instalação de ar-condicionado">Instalação</option>
+              <option value="Desinstalação">Desinstalação</option>
+              <option value="Higienização">Higienização</option>
+              <option value="Manutenção preventiva">Manutenção preventiva</option>
+              <option value="Manutenção corretiva">Manutenção corretiva</option>
+              <option value="Recarga de gás">Recarga de gás</option>
+              <option value="Troca de peças">Troca de peças</option>
+              <option value="Limpeza de dreno">Limpeza de dreno</option>
+            </select>
+          </div>
+          <div id="servicesList"></div>
+        </section>
+
+        <!-- LIBRARY -->
+        <section class="screen" id="screen-library">
+          <div class="section-head">
+            <div>
+              <div class="section-title">Biblioteca técnica</div>
+              <div class="section-sub">Manuais visuais, diagramas e referências de campo</div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span class="search-icon"><i data-lucide="search"></i></span>
+              <input type="text" id="librarySearch" placeholder="Buscar manual, ferramenta, peça, bomba...">
+            </div>
+          </div>
+          <div id="libraryContent"></div>
+        </section>
+
+        <!-- LIBRARY DETAIL -->
+        <section class="screen" id="screen-library-detail">
+          <button class="back-link" id="backToLibrary"><i data-lucide="arrow-left"></i> Voltar para biblioteca</button>
+          <div id="libraryDetailContent"></div>
+        </section>
+
+        <!-- ROUTES / GPS -->
+        <section class="screen" id="screen-route">
+          <div class="section-head">
+            <div>
+              <div class="section-title">Rotas & GPS</div>
+              <div class="section-sub">Localize-se, trace rotas e acompanhe a distância em km</div>
+            </div>
+            <button class="btn btn-primary" id="btnUseGps"><i data-lucide="locate-fixed"></i><span>Usar meu GPS</span></button>
+          </div>
+
+          <div class="map-layout">
+            <div class="map-card">
+              <div class="map-toolbar">
+                <div>
+                  <h3 id="routeMapTitle">Mapa de atendimento</h3>
+                  <p id="routeMapSubtitle">Selecione um destino ou use sua localização para calcular a rota.</p>
+                </div>
+                <div class="row">
+                  <span class="pill blue" id="routeStatusPill">GPS pronto</span>
+                </div>
+              </div>
+              <div id="routeMap"></div>
+            </div>
+
+            <div class="map-side">
+              <div class="panel panel-pad">
+                <div class="field" style="margin-bottom:10px">
+                  <label>Origem</label>
+                  <div class="row" style="gap:8px">
+                    <input type="text" id="routeOrigin" placeholder="Minha localização atual (GPS)" style="flex:1">
+                    <button class="btn btn-secondary btn-sm" id="btnSetOriginGps" title="Usar GPS"><i data-lucide="crosshair"></i></button>
+                  </div>
+                  <div class="hint" id="originHint">Dica: clique em “Usar meu GPS” para definir a origem automaticamente.</div>
+                </div>
+                <div class="field" style="margin-bottom:10px">
+                  <label>Destino (cliente / agenda / endereço)</label>
+                  <select id="routeDestinationSelect">
+                    <option value="">Selecionar destino...</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:10px">
+                  <label>Ou digite um endereço</label>
+                  <input type="text" id="routeDestinationManual" placeholder="Rua, número, bairro, cidade">
+                </div>
+                <div class="route-actions">
+                  <button class="btn btn-primary" id="btnCalcRoute"><i data-lucide="route"></i>Calcular rota</button>
+                  <button class="btn btn-secondary" id="btnOpenGoogleMaps"><i data-lucide="external-link"></i>Abrir no Maps</button>
+                </div>
+                <div class="route-actions">
+                  <button class="btn btn-ghost" id="btnOpenWaze"><i data-lucide="navigation"></i>Abrir no Waze</button>
+                  <button class="btn btn-ghost" id="btnClearRoute"><i data-lucide="x"></i>Limpar</button>
+                </div>
+              </div>
+
+              <div class="route-stats">
+                <div class="route-stat">
+                  <div class="k">Distância</div>
+                  <div class="v" id="routeDistance">—</div>
+                  <div class="s">quilômetros estimados</div>
+                </div>
+                <div class="route-stat">
+                  <div class="k">Tempo estimado</div>
+                  <div class="v" id="routeDuration">—</div>
+                  <div class="s">deslocamento de carro</div>
+                </div>
+              </div>
+
+              <div class="route-list">
+                <div class="route-list-head">
+                  <h3>Paradas do dia</h3>
+                  <button class="link-btn" id="btnRouteToday">Traçar dia</button>
+                </div>
+                <div class="route-items" id="routeStopsList"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- MORE -->
+        <section class="screen" id="screen-more">
+          <div class="section-head">
+            <div>
+              <div class="section-title">Mais recursos</div>
+              <div class="section-sub">Ferramentas complementares de gestão</div>
+            </div>
+          </div>
+          <div class="menu-list">
+            <button class="menu-card" data-go="route">
+              <div class="mc-icon" style="background:rgba(34,211,238,.12);color:#67e8f9"><i data-lucide="map-pinned"></i></div>
+              <div class="mc-body">
+                <div class="mc-title">Rotas & GPS</div>
+                <div class="mc-sub">Localização atual, rota no mapa, distância em km e tempo estimado</div>
+              </div>
+              <div class="chevron"><i data-lucide="chevron-right"></i></div>
+            </button>
+            <button class="menu-card" data-go="notes">
+              <div class="mc-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-lucide="notebook-pen"></i></div>
+              <div class="mc-body">
+                <div class="mc-title">Anotações</div>
+                <div class="mc-sub">Bloco de notas técnico com categorias, favoritos e vínculos</div>
+              </div>
+              <div class="chevron"><i data-lucide="chevron-right"></i></div>
+            </button>
+            <button class="menu-card" data-go="agenda">
+              <div class="mc-icon" style="background:var(--purple-soft);color:var(--purple)"><i data-lucide="calendar-days"></i></div>
+              <div class="mc-body">
+                <div class="mc-title">Agenda</div>
+                <div class="mc-sub">Instalações, visitas, retornos e lembretes de manutenção</div>
+              </div>
+              <div class="chevron"><i data-lucide="chevron-right"></i></div>
+            </button>
+            <button class="menu-card" data-go="finance">
+              <div class="mc-icon" style="background:var(--success-soft);color:var(--success)"><i data-lucide="wallet"></i></div>
+              <div class="mc-body">
+                <div class="mc-title">Financeiro</div>
+                <div class="mc-sub">Orçamentos, pagamentos, recebidos e valores pendentes</div>
+              </div>
+              <div class="chevron"><i data-lucide="chevron-right"></i></div>
+            </button>
+            <button class="menu-card" data-go="settings">
+              <div class="mc-icon" style="background:#202a36;color:#b8c9da"><i data-lucide="settings-2"></i></div>
+              <div class="mc-body">
+                <div class="mc-title">Configurações</div>
+                <div class="mc-sub">Perfil, base de GPS, backup e preferências</div>
+              </div>
+              <div class="chevron"><i data-lucide="chevron-right"></i></div>
+            </button>
+          </div>
+
+          <div class="section" style="margin-top:22px;margin-bottom:0">
+            <div class="panel panel-pad">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#44c2ff,#1688d8);display:flex;align-items:center;justify-content:center;color:#062133;flex:0 0 52px"><i data-lucide="wind"></i></div>
+                <div style="min-width:0">
+                  <div style="font-weight:900;font-size:16px">ClimaPro</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.6">Sistema profissional para técnicos de ar-condicionado. Clientes, OS, agenda, biblioteca visual, rotas GPS e financeiro em um só lugar.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOTES -->
+        <section class="screen" id="screen-notes">
+          <button class="back-link" data-back="more"><i data-lucide="arrow-left"></i> Voltar</button>
+          <div class="section-head">
+            <div>
+              <div class="section-title">Anotações</div>
+              <div class="section-sub">Registre observações técnicas e lembretes</div>
+            </div>
+            <button class="btn btn-primary" id="btnAddNote"><i data-lucide="plus"></i><span>Nova nota</span></button>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span class="search-icon"><i data-lucide="search"></i></span>
+              <input type="text" id="noteSearch" placeholder="Buscar anotações...">
+            </div>
+            <select class="filter-select" id="noteCategoryFilter">
+              <option value="all">Todas as categorias</option>
+              <option value="Geral">Geral</option>
+              <option value="Instalação">Instalação</option>
+              <option value="Manutenção">Manutenção</option>
+              <option value="Orçamento">Orçamento</option>
+              <option value="Cliente">Cliente</option>
+              <option value="Estoque">Estoque</option>
+            </select>
+            <select class="filter-select" id="noteFavFilter">
+              <option value="all">Todas</option>
+              <option value="fav">Somente favoritas</option>
+            </select>
+          </div>
+          <div id="notesList" class="notes-grid"></div>
+        </section>
+
+        <!-- AGENDA -->
+        <section class="screen" id="screen-agenda">
+          <button class="back-link" data-back="more"><i data-lucide="arrow-left"></i> Voltar</button>
+          <div class="section-head">
+            <div>
+              <div class="section-title">Agenda</div>
+              <div class="section-sub">Compromissos, visitas e manutenções</div>
+            </div>
+            <button class="btn btn-primary" id="btnAddAgenda"><i data-lucide="plus"></i><span>Novo agendamento</span></button>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span class="search-icon"><i data-lucide="search"></i></span>
+              <input type="text" id="agendaSearch" placeholder="Buscar por cliente, título ou local...">
+            </div>
+            <select class="filter-select" id="agendaFilter">
+              <option value="upcoming">Próximos</option>
+              <option value="today">Hoje</option>
+              <option value="all">Todos</option>
+              <option value="done">Concluídos</option>
+            </select>
+          </div>
+          <div id="agendaList"></div>
+        </section>
+
+        <!-- FINANCE -->
+        <section class="screen" id="screen-finance">
+          <button class="back-link" data-back="more"><i data-lucide="arrow-left"></i> Voltar</button>
+          <div class="section-head">
+            <div>
+              <div class="section-title">Financeiro</div>
+              <div class="section-sub">Orçamentos, recebimentos e pendências</div>
+            </div>
+            <button class="btn btn-primary" id="btnAddBudget"><i data-lucide="plus"></i><span>Novo orçamento</span></button>
+          </div>
+          <div class="finance-summary">
+            <div class="money-card">
+              <div class="money-label">Total recebido</div>
+              <div class="money-value green" id="finReceived">R$ 0,00</div>
+              <div class="money-meta">Pagamentos confirmados</div>
+            </div>
+            <div class="money-card">
+              <div class="money-label">Valores pendentes</div>
+              <div class="money-value amber" id="finPending">R$ 0,00</div>
+              <div class="money-meta">A receber</div>
+            </div>
+            <div class="money-card">
+              <div class="money-label">Total orçado</div>
+              <div class="money-value blue" id="finTotal">R$ 0,00</div>
+              <div class="money-meta" id="finCount">0 orçamentos</div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <span class="search-icon"><i data-lucide="search"></i></span>
+              <input type="text" id="budgetSearch" placeholder="Buscar orçamento ou cliente...">
+            </div>
+            <select class="filter-select" id="budgetStatusFilter">
+              <option value="all">Todos</option>
+              <option value="Pago">Pago</option>
+              <option value="Parcial">Parcial</option>
+              <option value="Pendente">Pendente</option>
+            </select>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Cliente</th>
+                    <th>Descrição</th>
+                    <th class="num">Total</th>
+                    <th class="num">Pago</th>
+                    <th class="num">Pendente</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="budgetTableBody"></tbody>
+              </table>
+            </div>
+            <div id="budgetEmpty" class="empty hidden">
+              <div class="empty-icon"><i data-lucide="wallet"></i></div>
+              <div class="empty-title">Nenhum orçamento encontrado</div>
+              <div class="empty-text">Crie um orçamento para controlar valores, pagamentos e pendências.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="screen" id="screen-settings">
+          <button class="back-link" data-back="more"><i data-lucide="arrow-left"></i> Voltar</button>
+          <div class="section-head">
+            <div>
+              <div class="section-title">Configurações</div>
+              <div class="section-sub">Personalize o aplicativo e gerencie seus dados</div>
+            </div>
+          </div>
+
+          <div class="panel panel-pad" style="margin-bottom:14px">
+            <div class="section-title" style="font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px"><i data-lucide="user-circle" style="width:18px;height:18px;color:var(--primary)"></i>Perfil do técnico</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="settingsName">Seu nome (saudação)</label>
+                <input type="text" id="settingsName" placeholder="Ex.: João Silva">
+              </div>
+              <div class="field">
+                <label for="settingsCompany">Nome da empresa (opcional)</label>
+                <input type="text" id="settingsCompany" placeholder="Ex.: JS Climatização">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="settingsPhone">Telefone/WhatsApp profissional</label>
+                <input type="text" id="settingsPhone" placeholder="(00) 00000-0000">
+              </div>
+              <div class="field">
+                <label for="settingsCity">Cidade base (para rotas)</label>
+                <input type="text" id="settingsCity" placeholder="Ex.: São Paulo - SP">
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="settingsAddress">Endereço base / ponto de partida</label>
+              <input type="text" id="settingsAddress" placeholder="Endereço de saída para cálculo de rotas">
+              <div class="hint">Usado como referência nas rotas quando o GPS não estiver disponível.</div>
+            </div>
+            <div style="margin-top:14px;display:flex;justify-content:flex-end">
+              <button class="btn btn-primary" id="btnSaveSettings"><i data-lucide="save"></i>Salvar configurações</button>
+            </div>
+          </div>
+
+          <div class="panel panel-pad" style="margin-bottom:14px">
+            <div class="section-title" style="font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i data-lucide="database" style="width:18px;height:18px;color:var(--primary)"></i>Dados e backup</div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Dados de demonstração</div>
+                <div class="setting-desc">Restaura clientes, equipamentos, serviços, agenda, notas, orçamentos e coordenadas de exemplo.</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btnResetDemo">Restaurar demo</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Exportar backup</div>
+                <div class="setting-desc">Baixe um arquivo JSON com todos os dados salvos no aplicativo.</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btnExportData">Exportar</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Importar backup</div>
+                <div class="setting-desc">Restaure dados a partir de um arquivo JSON exportado anteriormente.</div>
+              </div>
+              <div>
+                <input type="file" id="importFile" accept="application/json" class="hidden">
+                <button class="btn btn-secondary btn-sm" id="btnImportData">Importar</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title danger-text">Apagar todos os dados</div>
+                <div class="setting-desc">Remove todos os registros deste dispositivo. Esta ação não pode ser desfeita.</div>
+              </div>
+              <button class="btn btn-danger btn-sm" id="btnClearData">Apagar tudo</button>
+            </div>
+          </div>
+
+          <div class="panel panel-pad">
+            <div class="section-title" style="font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--primary)"></i>Sobre o aplicativo</div>
+            <p class="subtle" style="line-height:1.75">O <strong style="color:#e8f1f8">ClimaPro</strong> salva os dados localmente no seu navegador/dispositivo (LocalStorage). As funções de mapa usam OpenStreetMap/Leaflet e, para cálculo de rota e geocodificação, consultam serviços públicos (OSRM/Nominatim) quando há internet. A localização GPS é usada somente com sua permissão, no próprio dispositivo.</p>
+            <div class="chips" style="margin-top:12px">
+              <span class="chip"><i data-lucide="smartphone"></i>Mobile-first</span>
+              <span class="chip"><i data-lucide="wifi-off"></i>Dados offline</span>
+              <span class="chip"><i data-lucide="map"></i>GPS + Rotas</span>
+              <span class="chip"><i data-lucide="hard-drive"></i>Backup JSON</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <button class="fab" id="fab" aria-label="Adicionar"><i data-lucide="plus"></i></button>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-screen="home">
+        <span class="nav-indicator"></span>
+        <i data-lucide="house"></i>
+        <span>Início</span>
+      </button>
+      <button class="nav-item" data-screen="clients">
+        <span class="nav-indicator"></span>
+        <i data-lucide="users"></i>
+        <span>Clientes</span>
+      </button>
+      <button class="nav-item" data-screen="services">
+        <span class="nav-indicator"></span>
+        <i data-lucide="wrench"></i>
+        <span>Serviços</span>
+      </button>
+      <button class="nav-item" data-screen="library">
+        <span class="nav-indicator"></span>
+        <i data-lucide="book-open"></i>
+        <span>Biblioteca</span>
+      </button>
+      <button class="nav-item" data-screen="more">
+        <span class="nav-indicator"></span>
+        <i data-lucide="menu"></i>
+        <span>Mais</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div style="min-width:0">
+          <div class="modal-title" id="modalTitle">Modal</div>
+          <div class="modal-sub" id="modalSub" style="display:none"></div>
+        </div>
+        <button class="icon-btn" id="modalClose" aria-label="Fechar"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script>
+  /* ==========================================================
+     ClimaPro - Gestão Profissional para Técnicos de Ar-Condicionado
+     SPA + LocalStorage + Leaflet/OSRM/Nominatim
+     ========================================================== */
+  const STORAGE_KEY = 'climapro_v2';
+  const LEGACY_KEY = 'climapro_v1';
+
+  const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8);
+  const todayISO = () => {
+    const d = new Date();
+    const off = d.getTimezoneOffset();
+    return new Date(d.getTime() - off*60000).toISOString().slice(0,10);
+  };
+  const nowISO = () => new Date().toISOString();
+  const escapeHtml = (str='') => String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const fmtDate = (iso) => {
+    if(!iso) return '—';
+    const p = String(iso).slice(0,10).split('-');
+    if(p.length !== 3) return iso;
+    return `${p[2]}/${p[1]}/${p[0]}`;
+  };
+  const fmtDateLong = (iso) => {
+    if(!iso) return '—';
+    const d = new Date(String(iso).slice(0,10) + 'T12:00:00');
+    return d.toLocaleDateString('pt-BR', {weekday:'short', day:'2-digit', month:'short'});
+  };
+  const fmtMoney = (v) => Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const parseMoney = (v) => {
+    if (v === null || v === undefined || v === '') return 0;
+    if (typeof v === 'number') return v;
+    const s = String(v).replace(/\s/g,'').replace('R$','');
+    if (s.indexOf(',') > -1) return parseFloat(s.replace(/\./g,'').replace(',','.')) || 0;
+    return parseFloat(s) || 0;
+  };
+  const phoneDigits = (s='') => String(s).replace(/\D/g,'');
+  const whatsappLink = (phone) => {
+    let d = phoneDigits(phone);
+    if(!d) return null;
+    if (d.length <= 11) d = '55' + d;
+    return 'https://wa.me/' + d;
+  };
+  const initials = (name='') => {
+    const parts = String(name).trim().split(/\s+/).filter(Boolean);
+    if(!parts.length) return '?';
+    return ((parts[0][0]||'') + (parts.length>1 ? parts[parts.length-1][0] : '')).toUpperCase();
+  };
+  const relativeDayLabel = (iso) => {
+    if(!iso) return 'Sem data';
+    const d = String(iso).slice(0,10);
+    const t = todayISO();
+    if (d === t) return 'Hoje';
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+    const toff = tomorrow.getTimezoneOffset();
+    const tom = new Date(tomorrow.getTime()-toff*60000).toISOString().slice(0,10);
+    if (d === tom) return 'Amanhã';
+    const yest = new Date(); yest.setDate(yest.getDate()-1);
+    const yoff = yest.getTimezoneOffset();
+    const yes = new Date(yest.getTime()-yoff*60000).toISOString().slice(0,10);
+    if (d === yes) return 'Ontem';
+    return fmtDate(d);
+  };
+  const isPast = (iso) => {
+    if(!iso) return false;
+    return String(iso).slice(0,10) < todayISO();
+  };
+  const isToday = (iso) => String(iso||'').slice(0,10) === todayISO();
+  const daysFromNow = (iso) => {
+    if(!iso) return 9999;
+    const a = new Date(todayISO()+'T00:00:00');
+    const b = new Date(String(iso).slice(0,10)+'T00:00:00');
+    return Math.round((b-a)/86400000);
+  };
+  const debounce = (fn, ms=250) => { let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; };
+  const deepClone = (obj) => JSON.parse(JSON.stringify(obj));
+  const safeNum = (v) => { if(v === '' || v === null || v === undefined) return null; const n = Number(v); return Number.isFinite(n) ? n : null; };
+  const hasCoords = (obj) => obj && safeNum(obj.lat) !== null && safeNum(obj.lng) !== null;
+  const fmtKm = (km) => {
+    if(km === null || km === undefined || isNaN(km)) return '—';
+    return km < 10 ? km.toFixed(1).replace('.',',') + ' km' : Math.round(km).toString() + ' km';
+  };
+  const fmtDuration = (min) => {
+    if(min === null || min === undefined || isNaN(min)) return '—';
+    const m = Math.round(min);
+    if(m < 60) return m + ' min';
+    const h = Math.floor(m/60); const r = m % 60;
+    return h + 'h' + (r ? ' ' + r + 'min' : '');
+  };
+
+  function getDefaultData(){
+    const today = new Date();
+    const d = (offset) => {
+      const dt = new Date(today);
+      dt.setDate(dt.getDate()+offset);
+      const off = dt.getTimezoneOffset();
+      return new Date(dt.getTime()-off*60000).toISOString().slice(0,10);
+    };
+    const clients = [
+      {
+        id: uid(), name:'Mariana Costa', phone:'(11) 98765-4321', address:'Rua das Acácias, 245 - Apto 32', city:'São Paulo - SP',
+        lat:-23.5614, lng:-46.6559,
+        doc:'', notes:'Prefere atendimento pela manhã. Portaria libera acesso após 8h.', createdAt: d(-40),
+        equipments:[
+          {id:uid(), brand:'LG', model:'Dual Inverter S4-W12JA31A', btus:12000, type:'Split Inverter', serial:'LGNV12024A3321', location:'Sala', installDate:d(-35), warranty:d(330), notes:'Instalação com 3m de linha frigorígena. Dreno com bomba auxiliar.'},
+          {id:uid(), brand:'Samsung', model:'WindFree AR12', btus:12000, type:'Split Inverter', serial:'SMWF12023B9981', location:'Quarto casal', installDate:d(-400), warranty:d(-35), notes:'Cliente relatou ruído leve na evaporadora no modo turbo.'}
+        ]
+      },
+      {
+        id: uid(), name:'Carlos Eduardo Lima', phone:'(11) 97654-2109', address:'Av. Brasil, 1020 - Sala 6', city:'Guarulhos - SP',
+        lat:-23.4543, lng:-46.5337,
+        doc:'12.345.678/0001-90', notes:'Escritório comercial. Atendimento fora do horário comercial aos sábados.', createdAt: d(-20),
+        equipments:[
+          {id:uid(), brand:'Daikin', model:'FTXM18Q', btus:18000, type:'Split Inverter', serial:'DK1800Q7782', location:'Sala de reunião', installDate:d(-18), warranty:d(347), notes:'Condensadora instalada na laje técnica.'}
+        ]
+      },
+      {
+        id: uid(), name:'Padaria Pão Quente', phone:'(11) 96543-8899', address:'Rua do Comércio, 88', city:'São Paulo - SP',
+        lat:-23.5505, lng:-46.6333,
+        doc:'45.987.321/0001-10', notes:'Equipamento trabalha muitas horas por dia. Priorizar manutenção preventiva.', createdAt: d(-90),
+        equipments:[
+          {id:uid(), brand:'Midea', model:'Xtreme Save Connect', btus:24000, type:'Split Inverter', serial:'MD2400XS5510', location:'Salão principal', installDate:d(-300), warranty:d(65), notes:'Ambiente com gordura no ar; limpeza de filtros quinzenal recomendada.'},
+          {id:uid(), brand:'Carrier', model:'Cassete 36K', btus:36000, type:'Cassete', serial:'CR36CST0021', location:'Área de produção', installDate:d(-800), warranty:d(-435), notes:'Verificar bandeja de dreno a cada manutenção.'}
+        ]
+      },
+      {
+        id: uid(), name:'Ana Paula Ribeiro', phone:'(11) 95432-1100', address:'Rua Ipês, 77 - Casa 2', city:'São Bernardo do Campo - SP',
+        lat:-23.6899, lng:-46.5646,
+        doc:'321.654.987-00', notes:'Casa com dois gatos. Cliente pede higienização sem cheiro forte.', createdAt: d(-5),
+        equipments:[
+          {id:uid(), brand:'Fujitsu', model:'AOBG09JMCA', btus:9000, type:'Split', serial:'FJ900JMC441', location:'Quarto infantil', installDate:d(-5), warranty:d(360), notes:'Instalação nova. Tubulação embutida.'}
+        ]
+      }
+    ];
+
+    const c = (i)=>clients[i].id;
+    const e = (ci,ei)=>clients[ci].equipments[ei].id;
+
+    const services = [
+      {id:uid(), code:'OS-1001', clientId:c(0), equipmentId:e(0,0), type:'Instalação de ar-condicionado', date:d(-35), description:'Instalação completa de split inverter 12.000 BTUs na sala. Fixação de suportes, passagem de tubulação, interligação elétrica, vácuo e teste de funcionamento.', materials:'Suporte condensadora, 3m tubulação 1/4 e 3/8, isolamento térmico, cabo PP 3x2,5mm, fita vinil.', value:850, status:'Concluído', notes:'Cliente orientado sobre limpeza de filtros.', photos:[], createdAt:d(-35)},
+      {id:uid(), code:'OS-1002', clientId:c(2), equipmentId:e(2,0), type:'Higienização', date:d(-10), description:'Higienização completa da evaporadora com desmontagem parcial, lavagem de filtros e bandeja, limpeza de serpentina e verificação de dreno.', materials:'Lona de limpeza, detergente neutro, bactericida, saco coletor.', value:320, status:'Concluído', notes:'Ambiente com bastante gordura. Sugerida próxima limpeza em 90 dias.', photos:[], createdAt:d(-10)},
+      {id:uid(), code:'OS-1003', clientId:c(2), equipmentId:e(2,1), type:'Manutenção preventiva', date:d(-2), description:'Revisão geral do cassete: medição de corrente, verificação de dreno, reaperto de conexões elétricas e teste de dreno.', materials:'Fita PVC, parafusos.', value:450, status:'Concluído', notes:'Bandeja com início de acúmulo de sujeira. Limpar novamente na próxima visita.', photos:[], createdAt:d(-2)},
+      {id:uid(), code:'OS-1004', clientId:c(1), equipmentId:e(1,0), type:'Manutenção corretiva', date:d(0), description:'Atendimento por baixo rendimento. Verificação de pressão, teste de estanqueidade e inspeção elétrica.', materials:'Nitrogênio para teste (consumo).', value:280, status:'Em andamento', notes:'Aguardando confirmação do cliente para recarga se necessário.', photos:[], createdAt:d(0)},
+      {id:uid(), code:'OS-1005', clientId:c(0), equipmentId:e(0,1), type:'Limpeza de dreno', date:d(2), description:'Verificar obstrução no dreno e ruído na evaporadora.', materials:'A definir.', value:180, status:'Pendente', notes:'Levar bomba de drenagem de teste.', photos:[], createdAt:d(-1)},
+      {id:uid(), code:'OS-1006', clientId:c(3), equipmentId:e(3,0), type:'Instalação de ar-condicionado', date:d(5), description:'Instalação de split 9.000 BTUs no quarto infantil com acabamento em canaleta.', materials:'Canaleta 2m, suporte, tubulação 1/4 e 3/8, isolamento.', value:750, status:'Pendente', notes:'Confirmar com cliente posição da condensadora.', photos:[], createdAt:d(-3)}
+    ];
+
+    const agenda = [
+      {id:uid(), title:'Manutenção corretiva - Escritório', type:'Visita técnica', date:d(0), time:'14:00', clientId:c(1), serviceId:null, location:'Av. Brasil, 1020 - Guarulhos', notes:'Levar manifold e detector de vazamento.', status:'Pendente'},
+      {id:uid(), title:'Limpeza de dreno - Mariana Costa', type:'Manutenção', date:d(2), time:'09:30', clientId:c(0), serviceId:null, location:'Rua das Acácias, 245 - SP', notes:'Verificar ruído na evaporadora do quarto.', status:'Pendente'},
+      {id:uid(), title:'Instalação Split 9.000 BTUs', type:'Instalação', date:d(5), time:'08:00', clientId:c(3), serviceId:null, location:'Rua Ipês, 77 - SBC', notes:'Levar furadeira SDS e canaletas.', status:'Pendente'},
+      {id:uid(), title:'Preventiva trimestral - Padaria', type:'Manutenção preventiva', date:d(12), time:'07:30', clientId:c(2), serviceId:null, location:'Rua do Comércio, 88 - SP', notes:'Atender antes da abertura da loja.', status:'Pendente'},
+      {id:uid(), title:'Retorno garantia - Mariana Costa', type:'Retorno', date:d(-8), time:'10:00', clientId:c(0), serviceId:null, location:'Rua das Acácias, 245 - SP', notes:'Revisão pós-instalação.', status:'Concluído'}
+    ];
+
+    const notes = [
+      {id:uid(), title:'Medidas padrão de tubulação', category:'Instalação', body:'Conferir sempre no manual do fabricante. Como referência de campo (confirmar por modelo):\n- 7.000/9.000 BTUs: líquido 1/4" | sucção 3/8"\n- 12.000 BTUs: líquido 1/4" | sucção 3/8" ou 1/2" conforme fabricante\n- 18.000 BTUs: líquido 1/4" | sucção 1/2"\n- 24.000 BTUs: líquido 3/8" | sucção 5/8"\n\nNunca assumir sem checar a etiqueta/manual da unidade.', favorite:true, clientId:null, equipmentId:null, createdAt:d(-15), updatedAt:d(-15)},
+      {id:uid(), title:'Checklist de instalação', category:'Instalação', body:'[ ] Confirmar tensão/local da alimentação\n[ ] Fixar suporte nivelado\n[ ] Flangear e torquear conexões\n[ ] Teste de estanqueidade (nitrogênio)\n[ ] Vácuo com vacuômetro\n[ ] Abrir válvulas e testar funcionamento\n[ ] Verificar dreno e isolamento\n[ ] Orientar cliente sobre filtros/garantia', favorite:true, clientId:null, equipmentId:null, createdAt:d(-12), updatedAt:d(-12)},
+      {id:uid(), title:'Padaria - observar dreno do cassete', category:'Cliente', body:'Na última visita a bandeja do cassete estava com início de sujeira. Agendar preventiva e levar pastilha de limpeza/bomba de teste.', favorite:false, clientId:c(2), equipmentId:e(2,1), createdAt:d(-2), updatedAt:d(-2)},
+      {id:uid(), title:'Orçamento de materiais para estoque', category:'Estoque', body:'Comprar: fita vinil, isolamento 1/4 e 3/8, porcas de flare, cabo PP 3x2,5, suporte 12k, gás R410A (verificar estoque atual antes).', favorite:false, clientId:null, equipmentId:null, createdAt:d(-6), updatedAt:d(-1)}
+    ];
+
+    const budgets = [
+      {id:uid(), clientId:c(1), date:d(-7), description:'Manutenção corretiva + possível recarga de gás R410A', items:[
+        {id:uid(), type:'Mão de obra', description:'Diagnóstico e manutenção corretiva', qty:1, unit:280, total:280},
+        {id:uid(), type:'Material', description:'Recarga de gás R410A (estimativa)', qty:1, unit:220, total:220}
+      ], laborTotal:280, materialsTotal:220, total:500, paid:280, status:'Parcial', notes:'Recarga pendente de aprovação.', createdAt:d(-7)},
+      {id:uid(), clientId:c(3), date:d(-3), description:'Instalação de Split 9.000 BTUs com material', items:[
+        {id:uid(), type:'Mão de obra', description:'Instalação padrão split', qty:1, unit:650, total:650},
+        {id:uid(), type:'Material', description:'Kit instalação (tubulação 3m + suporte + cabo)', qty:1, unit:220, total:220},
+        {id:uid(), type:'Material', description:'Canaleta 2m', qty:1, unit:60, total:60}
+      ], laborTotal:650, materialsTotal:280, total:930, paid:0, status:'Pendente', notes:'Aguardando agendamento.', createdAt:d(-3)},
+      {id:uid(), clientId:c(2), date:d(-10), description:'Higienização completa 24.000 BTUs', items:[
+        {id:uid(), type:'Mão de obra', description:'Higienização completa com desmontagem parcial', qty:1, unit:320, total:320}
+      ], laborTotal:320, materialsTotal:0, total:320, paid:320, status:'Pago', notes:'Pago via PIX.', createdAt:d(-10)}
+    ];
+
+    return {
+      version: 2,
+      _seq: 1006,
+      settings: { userName: 'Técnico', companyName: '', businessPhone: '', baseCity: 'São Paulo - SP', baseAddress: '' },
+      clients, services, agenda, notes, budgets
+    };
+  }
+  /* ---------- Storage / State ---------- */
+  let db = loadDB();
+
+  function loadDB(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+      if(!raw) {
+        const seed = getDefaultData();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+        return seed;
+      }
+      const parsed = JSON.parse(raw);
+      const migrated = migrateDB(parsed);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+      return migrated;
+    } catch (e) {
+      console.error('Erro ao carregar dados, restaurando demo.', e);
+      const seed = getDefaultData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+  }
+  function saveDB(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  }
+  function migrateDB(data){
+    const base = getDefaultData();
+    data = (data && typeof data === 'object') ? data : {};
+    data.version = 2;
+    data._seq = Number(data._seq) || 1006;
+    data.settings = Object.assign({userName:'Técnico', companyName:'', businessPhone:'', baseCity:'', baseAddress:''}, base.settings, data.settings||{});
+    data.clients = Array.isArray(data.clients) ? data.clients : [];
+    data.services = Array.isArray(data.services) ? data.services : [];
+    data.agenda = Array.isArray(data.agenda) ? data.agenda : [];
+    data.notes = Array.isArray(data.notes) ? data.notes : [];
+    data.budgets = Array.isArray(data.budgets) ? data.budgets : [];
+    data.clients.forEach(c => {
+      if(!Array.isArray(c.equipments)) c.equipments = [];
+      c.lat = safeNum(c.lat);
+      c.lng = safeNum(c.lng);
+      c.address = c.address || '';
+      c.city = c.city || '';
+      c.name = c.name || 'Cliente';
+    });
+    data.services.forEach((s, idx) => {
+      if(!s.code) s.code = 'OS-' + String(1000 + idx + 1).padStart(4,'0');
+      if(!Array.isArray(s.photos)) s.photos = [];
+    });
+    data.budgets.forEach(b => { if(!Array.isArray(b.items)) b.items = []; });
+    // bump seq based on existing service codes
+    let maxSeq = data._seq;
+    data.services.forEach(s => {
+      const m = String(s.code||'').match(/(\d+)/);
+      if(m) maxSeq = Math.max(maxSeq, Number(m[1]));
+    });
+    data._seq = maxSeq;
+    return data;
+  }
+  function resetDemo(){
+    db = getDefaultData();
+    saveDB();
+    render();
+    showScreen('home');
+    showToast('Dados de demonstração restaurados.', 'success');
+  }
+
+  function genServiceCode(){
+    db._seq = Number(db._seq||1000) + 1;
+    return 'OS-' + String(db._seq).padStart(4,'0');
+  }
+  /* ---------- Navigation ---------- */
+  const screens = ['home','clients','client-detail','services','library','library-detail','route','more','notes','agenda','finance','settings'];
+  let currentScreen = 'home';
+  let currentClientId = null;
+  let currentLibraryItemId = null;
+  let navStack = [];
+
+  function showScreen(name, options={}){
+    if(!screens.includes(name)) name = 'home';
+    if(!options.fromBack && currentScreen && currentScreen !== name && !options.replace){
+      if(['client-detail','library-detail','notes','agenda','finance','settings','route'].includes(name)){
+        navStack.push({screen: currentScreen, clientId: currentClientId, libraryItemId: currentLibraryItemId});
+      } else if (['home','clients','services','library','more'].includes(name)) {
+        navStack = [];
+      }
+    }
+    currentScreen = name;
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+    document.querySelectorAll('.nav-item[data-screen]').forEach(btn => {
+      const active = btn.dataset.screen === name
+        || (name === 'client-detail' && btn.dataset.screen === 'clients')
+        || (name === 'library-detail' && btn.dataset.screen === 'library')
+        || (['notes','agenda','finance','settings','route'].includes(name) && btn.dataset.screen === 'more');
+      btn.classList.toggle('active', active);
+    });
+    document.querySelectorAll('.rail-btn[data-screen]').forEach(btn => {
+      const active = btn.dataset.screen === name
+        || (name === 'client-detail' && btn.dataset.screen === 'clients')
+        || (name === 'library-detail' && btn.dataset.screen === 'library')
+        || (['notes','agenda','finance','settings'].includes(name) && btn.dataset.screen === 'more');
+      btn.classList.toggle('active', active);
+    });
+    updateHeader();
+    renderScreen(name);
+    document.getElementById('main').scrollTop = 0;
+    refreshIcons();
+    if(name === 'route') {
+      setTimeout(()=>{ ensureMap(); map && map.invalidateSize(); }, 120);
+    }
+  }
+  function goBack(fallback='home'){
+    const prev = navStack.pop();
+    if(prev){
+      if(prev.screen === 'client-detail' && prev.clientId) { currentClientId = prev.clientId; }
+      if(prev.screen === 'library-detail' && prev.libraryItemId) { currentLibraryItemId = prev.libraryItemId; }
+      showScreen(prev.screen, {fromBack:true});
+    } else {
+      showScreen(fallback, {fromBack:true});
+    }
+  }
+
+  function updateHeader(){
+    const brand = document.getElementById('brandHome');
+    const wrap = document.getElementById('pageTitleWrap');
+    const title = document.getElementById('pageTitle');
+    const sub = document.getElementById('pageSubtitle');
+    const fab = document.getElementById('fab');
+    const rootScreens = ['home','clients','services','library','more'];
+    const isRoot = rootScreens.includes(currentScreen);
+    brand.style.display = isRoot ? 'flex' : 'none';
+    wrap.style.display = isRoot ? 'none' : 'block';
+
+    const map = {
+      'client-detail': ['Cliente', 'Detalhes e histórico completo'],
+      'library-detail': ['Manual', 'Biblioteca técnica visual'],
+      'notes': ['Anotações', 'Notas e lembretes técnicos'],
+      'agenda': ['Agenda', 'Compromissos e visitas'],
+      'finance': ['Financeiro', 'Orçamentos e pagamentos'],
+      'settings': ['Configurações', 'Preferências e dados'],
+      'route': ['Rotas & GPS', 'Mapa, distância e deslocamento']
+    };
+    if(map[currentScreen]){ title.textContent = map[currentScreen][0]; sub.textContent = map[currentScreen][1]; }
+
+    fab.className = 'fab';
+    fab.onclick = null;
+    if(currentScreen === 'clients'){ fab.classList.add('show'); fab.onclick = () => openClientModal(); }
+    else if(currentScreen === 'services'){ fab.classList.add('show'); fab.onclick = () => openServiceModal(); }
+    else if(currentScreen === 'notes'){ fab.classList.add('show'); fab.onclick = () => openNoteModal(); }
+    else if(currentScreen === 'agenda'){ fab.classList.add('show'); fab.onclick = () => openAgendaModal(); }
+    else if(currentScreen === 'finance'){ fab.classList.add('show'); fab.onclick = () => openBudgetModal(); }
+    else if(currentScreen === 'client-detail'){ fab.classList.add('show'); fab.onclick = () => openEquipmentModal(currentClientId); }
+  }
+
+  function renderScreen(name){
+    switch(name){
+      case 'home': renderHome(); break;
+      case 'clients': renderClients(); break;
+      case 'client-detail': renderClientDetail(); break;
+      case 'services': renderServices(); break;
+      case 'library': renderLibrary(); break;
+      case 'library-detail': renderLibraryDetail(); break;
+      case 'route': renderRoutePage(); break;
+      case 'notes': renderNotes(); break;
+      case 'agenda': renderAgenda(); break;
+      case 'finance': renderFinance(); break;
+      case 'settings': renderSettings(); break;
+      case 'more': /* static */ break;
+    }
+  }
+  function render(){ renderScreen(currentScreen); updateHeader(); refreshIcons(); }
+
+  /* ---------- Helpers ---------- */
+  function getClient(id){ return db.clients.find(c => c.id === id) || null; }
+  function getEquipment(clientId, equipmentId){
+    const c = getClient(clientId);
+    if(!c) return null;
+    return (c.equipments||[]).find(e => e.id === equipmentId) || null;
+  }
+  function clientName(id){ const c = getClient(id); return c ? c.name : 'Cliente removido'; }
+  function equipmentLabel(clientId, equipmentId){
+    const e = getEquipment(clientId, equipmentId);
+    if(!e) return 'Equipamento não informado';
+    return `${e.brand} ${e.model} (${e.btus} BTUs)`;
+  }
+  function equipmentShort(e){
+    if(!e) return '';
+    return `${e.brand} ${e.model} • ${e.btus} BTUs`;
+  }
+  function statusPill(status){
+    const map = {
+      'Concluído':'green', 'Pago':'green',
+      'Pendente':'amber', 'Parcial':'amber',
+      'Em andamento':'blue',
+      'Cancelado':'red'
+    };
+    const cls = map[status] || 'gray';
+    return `<span class="pill ${cls}">${escapeHtml(status)}</span>`;
+  }
+  function serviceIcon(type){
+    const t = (type||'').toLowerCase();
+    if(t.includes('instala')) return 'hard-drive-download';
+    if(t.includes('desinstala')) return 'hard-drive-upload';
+    if(t.includes('higien')) return 'sparkles';
+    if(t.includes('prevent')) return 'shield-check';
+    if(t.includes('corret')) return 'wrench';
+    if(t.includes('gás')||t.includes('gas')) return 'cylinder';
+    if(t.includes('troca')) return 'replace';
+    if(t.includes('dreno')) return 'droplets';
+    return 'tool';
+  }
+  function agendaIcon(type){
+    const t=(type||'').toLowerCase();
+    if(t.includes('instala')) return 'hard-drive-download';
+    if(t.includes('prevent')) return 'shield-check';
+    if(t.includes('retorno')) return 'undo-2';
+    if(t.includes('visita')) return 'map-pin';
+    return 'calendar-clock';
+  }
+  function iconForCategory(cat){
+    const m = {
+      'Bombas de drenagem':'droplets',
+      'Instalação de ar-condicionado':'air-vent',
+      'Ferramentas e equipamentos':'wrench',
+      'Componentes e peças':'cpu'
+    };
+    return m[cat] || 'book-open';
+  }
+  function sortByDateDesc(arr, field='date'){ return arr.slice().sort((a,b)=> String(b[field]||'').localeCompare(String(a[field]||'')) || String(b.createdAt||'').localeCompare(String(a.createdAt||''))); }
+  function sortByDateAsc(arr, field='date'){ return arr.slice().sort((a,b)=> String(a[field]||'').localeCompare(String(b[field]||'')) || String(a.time||'').localeCompare(String(b.time||''))); }
+
+  function showToast(message, type=''){
+    const wrap = document.getElementById('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type||'');
+    el.textContent = message;
+    wrap.appendChild(el);
+    setTimeout(()=>{ el.remove(); }, 3000);
+  }
+
+  function refreshIcons(){
+    if(window.lucide){ lucide.createIcons(); }
+  }
+
+  function openModal({title, subtitle='', content='', footer=''}){
+    document.getElementById('modalTitle').textContent = title;
+    const sub = document.getElementById('modalSub');
+    sub.textContent = subtitle;
+    sub.style.display = subtitle ? 'block' : 'none';
+    document.getElementById('modalBody').innerHTML = content;
+    document.getElementById('modalFooter').innerHTML = footer;
+    const overlay = document.getElementById('modalOverlay');
+    overlay.classList.add('show');
+    overlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    refreshIcons();
+  }
+  function closeModal(){
+    const overlay = document.getElementById('modalOverlay');
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  function confirmDialog({title='Confirmar', message='Deseja continuar?', confirmText='Confirmar', cancelText='Cancelar', danger=false, onConfirm}){
+    openModal({
+      title,
+      content: `<p style="font-size:14px;color:#d7e3ef;line-height:1.75">${escapeHtml(message)}</p>`,
+      footer: `
+        <button class="btn btn-ghost" id="confirmCancel">${escapeHtml(cancelText)}</button>
+        <button class="btn ${danger?'btn-danger':'btn-primary'}" id="confirmOk">${escapeHtml(confirmText)}</button>
+      `
+    });
+    document.getElementById('confirmCancel').onclick = closeModal;
+    document.getElementById('confirmOk').onclick = () => { closeModal(); onConfirm && onConfirm(); };
+  }
+
+  function emptyState(icon, title, text, actionHtml=''){
+    return `
+      <div class="empty">
+        <div class="empty-icon"><i data-lucide="${icon}"></i></div>
+        <div class="empty-title">${escapeHtml(title)}</div>
+        <div class="empty-text">${escapeHtml(text)}</div>
+        ${actionHtml ? `<div style="margin-top:6px">${actionHtml}</div>` : ''}
+      </div>`;
+  }
+  /* ---------- Home ---------- */
+  function renderHome(){
+    const today = new Date();
+    const dateStr = today.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long', year:'numeric'});
+    document.getElementById('homeDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+    const name = (db.settings && db.settings.userName) ? db.settings.userName.trim() : 'Técnico';
+    const hour = today.getHours();
+    const greet = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
+    document.getElementById('greetingText').textContent = `${greet}, ${name.split(/\s+/)[0] || 'Técnico'}`;
+    const company = db.settings?.companyName ? ` • ${db.settings.companyName}` : '';
+    document.getElementById('heroSubtitle').textContent = `Seu painel de gestão de instalações, manutenções e clientes de ar-condicionado${company}.`;
+
+    const totalClients = db.clients.length;
+    const done = db.services.filter(s => s.status === 'Concluído').length;
+    const pending = db.services.filter(s => s.status !== 'Concluído').length;
+    const upcoming = db.agenda.filter(a => a.status !== 'Concluído' && a.status !== 'Cancelado' && String(a.date||'') >= todayISO()).length;
+    const todayCount = db.agenda.filter(a => a.status !== 'Concluído' && a.status !== 'Cancelado' && String(a.date||'') === todayISO()).length;
+
+    document.getElementById('statClients').textContent = totalClients;
+    document.getElementById('statDone').textContent = done;
+    document.getElementById('statPending').textContent = pending;
+    document.getElementById('statUpcoming').textContent = upcoming;
+    document.getElementById('statClientsMeta').innerHTML = `<i data-lucide="database"></i><span>${totalClients === 1 ? 'cliente na base' : 'clientes na base'}</span>`;
+    document.getElementById('statDoneMeta').innerHTML = `<i data-lucide="trending-up"></i><span>${done === 1 ? 'serviço concluído' : 'serviços concluídos'}</span>`;
+    document.getElementById('statPendingMeta').innerHTML = `<i data-lucide="list-todo"></i><span>${pending === 1 ? 'aguardando execução' : 'aguardando execução'}</span>`;
+    document.getElementById('statUpcomingMeta').innerHTML = `<i data-lucide="route"></i><span>${upcoming === 1 ? 'compromisso futuro' : 'compromissos futuros'}</span>`;
+
+    document.getElementById('heroDayCount').textContent = todayCount;
+    document.getElementById('heroDayLabel').textContent = todayCount === 1 ? 'agendamento para hoje' : 'agendamentos para hoje';
+
+    const next = sortByDateAsc(db.agenda.filter(a => a.status !== 'Concluído' && a.status !== 'Cancelado' && String(a.date||'') >= todayISO()), 'date')[0];
+    const pill = document.getElementById('heroPillNext');
+    if(next){
+      pill.innerHTML = `<i data-lucide="clock-3"></i><span>Próximo: ${escapeHtml(relativeDayLabel(next.date))}${next.time ? ' ' + escapeHtml(next.time) : ''}</span>`;
+    } else {
+      pill.innerHTML = `<i data-lucide="calendar-check-2"></i><span>Nenhum compromisso próximo</span>`;
+    }
+    document.getElementById('heroPillPending').innerHTML = `<i data-lucide="circle-alert"></i><span>${pending} ${pending===1?'pendência':'pendências'}</span>`;
+    document.getElementById('heroPillPending').className = 'hero-pill ' + (pending ? 'warn' : 'good');
+    document.getElementById('heroPillDone').innerHTML = `<i data-lucide="badge-check"></i><span>${done} ${done===1?'concluído':'concluídos'}</span>`;
+
+    // Agenda list
+    const agendaItems = sortByDateAsc(db.agenda.filter(a => a.status !== 'Concluído' && a.status !== 'Cancelado' && String(a.date||'') >= todayISO()), 'date').slice(0,4);
+    const agendaEl = document.getElementById('homeAgendaList');
+    if(!agendaItems.length){
+      agendaEl.innerHTML = emptyState('calendar-days','Sem compromissos próximos','Agende uma instalação, visita técnica ou manutenção preventiva.', `<button class="btn btn-primary btn-sm" id="homeEmptyAgendaBtn"><i data-lucide="plus"></i>Agendar</button>`);
+      setTimeout(()=>{ const b=document.getElementById('homeEmptyAgendaBtn'); if(b) b.onclick=()=>openAgendaModal(); },0);
+    } else {
+      agendaEl.innerHTML = agendaItems.map(a => {
+        const c = getClient(a.clientId);
+        const when = `${relativeDayLabel(a.date)}${a.time ? ' • ' + escapeHtml(a.time) : ''}`;
+        return `
+          <div class="list-item clickable" onclick="openAgendaFromHome('${a.id}')">
+            <div class="li-icon purple"><i data-lucide="${agendaIcon(a.type)}"></i></div>
+            <div class="li-body">
+              <div class="li-title">${escapeHtml(a.title || a.type || 'Compromisso')}</div>
+              <div class="li-sub">${escapeHtml(when)}${c ? ' • ' + escapeHtml(c.name) : ''}</div>
+            </div>
+            <div class="li-meta">${statusPill(a.status || 'Pendente')}</div>
+          </div>`;
+      }).join('');
+    }
+
+    // Recent services
+    const recent = sortByDateDesc(db.services).slice(0,5);
+    const recentEl = document.getElementById('homeRecentList');
+    if(!recent.length){
+      recentEl.innerHTML = emptyState('wrench','Nenhum serviço registrado','Registre seu primeiro atendimento para acompanhar o histórico.', `<button class="btn btn-primary btn-sm" id="homeEmptyServiceBtn"><i data-lucide="plus"></i>Registrar serviço</button>`);
+      setTimeout(()=>{ const b=document.getElementById('homeEmptyServiceBtn'); if(b) b.onclick=()=>openServiceModal(); },0);
+    } else {
+      recentEl.innerHTML = recent.map(s => {
+        const c = getClient(s.clientId);
+        return `
+          <div class="list-item clickable" onclick="openServiceModal('${s.id}')">
+            <div class="li-icon ${s.status==='Concluído'?'green':s.status==='Em andamento'?'blue':'amber'}"><i data-lucide="${serviceIcon(s.type)}"></i></div>
+            <div class="li-body">
+              <div class="li-title">${escapeHtml(s.type)}</div>
+              <div class="li-sub">${escapeHtml(c ? c.name : 'Cliente removido')} • ${escapeHtml(fmtDate(s.date))}${s.code ? ' • ' + escapeHtml(s.code) : ''}</div>
+            </div>
+            <div class="li-meta">${statusPill(s.status)}</div>
+          </div>`;
+      }).join('');
+    }
+  }
+  function openAgendaFromHome(id){ openAgendaModal(id); }
+  /* ---------- SVG Illustrations (manual images/diagrams) ---------- */
+  function manualSVG(kind){
+    const k = (kind||'generic').toLowerCase();
+    const common = (inner) => `
+      <svg class="manual-svg" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração técnica">
+        <defs>
+          <linearGradient id="gBlue" x1="0" x2="1"><stop offset="0%" stop-color="#43c1ff"/><stop offset="100%" stop-color="#1a8ad3"/></linearGradient>
+          <linearGradient id="gPanel" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#24384d"/><stop offset="100%" stop-color="#162232"/></linearGradient>
+          <linearGradient id="gGreen" x1="0" x2="1"><stop offset="0%" stop-color="#57e2ad"/><stop offset="100%" stop-color="#20b67f"/></linearGradient>
+          <filter id="softGlow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect x="0" y="0" width="240" height="180" rx="18" fill="#101923"/>
+        <g opacity=".25" stroke="#2a3f56">
+          <path d="M0 150h240M0 120h240M0 90h240M0 60h240M0 30h240M30 0v180M60 0v180M90 0v180M120 0v180M150 0v180M180 0v180M210 0v180"/>
+        </g>
+        ${inner}
+      </svg>`;
+
+    if(k.includes('pump') || k.includes('dreno') || k.includes('mini-orange') || k.includes('mini-aqua') || k.includes('maxi-orange')){
+      return common(`
+        <rect x="28" y="38" width="120" height="34" rx="8" fill="url(#gPanel)" stroke="#7fd2ff" stroke-width="1.5"/>
+        <rect x="36" y="44" width="58" height="22" rx="4" fill="#0f1822" stroke="#35506a"/>
+        <path d="M44 55h42" stroke="#43c1ff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M44 60h28" stroke="#43c1ff" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        <rect x="112" y="45" width="28" height="20" rx="4" fill="#132030" stroke="#4b6a85"/>
+        <circle cx="126" cy="55" r="5" fill="none" stroke="#7fd2ff"/>
+        <path d="M160 60h32c8 0 12-6 12-12V34" fill="none" stroke="#57e2ad" stroke-width="3" stroke-linecap="round"/>
+        <path d="M204 34v-6" stroke="#57e2ad" stroke-width="3" stroke-linecap="round"/>
+        <path d="M28 76h120" stroke="#7fd2ff" stroke-width="2"/>
+        <rect x="58" y="86" width="64" height="44" rx="10" fill="url(#gPanel)" stroke="#7fd2ff" stroke-width="1.5"/>
+        <rect x="66" y="94" width="48" height="10" rx="3" fill="#0f1822" stroke="#35506a"/>
+        <circle cx="90" cy="116" r="8" fill="#132030" stroke="#43c1ff" stroke-width="1.5"/>
+        <path d="M90 111v10M85 116h10" stroke="#43c1ff" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M90 130v20" stroke="#8ad8ff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M84 146l6 8 6-8" fill="none" stroke="#8ad8ff" stroke-width="2"/>
+        <text x="152" y="108" fill="#9cc9e8" font-size="8" font-family="Inter, sans-serif">Evaporadora</text>
+        <text x="132" y="134" fill="#7ee2b8" font-size="8" font-family="Inter, sans-serif">Saída dreno</text>
+        <text x="44" y="168" fill="#9fb3c8" font-size="8" font-family="Inter, sans-serif">Reservatório / bomba</text>
+      `);
+    }
+
+    if(k.includes('split') || k.includes('evaporadora') || k.includes('condensadora') || k.includes('instala')){
+      return common(`
+        <rect x="24" y="34" width="110" height="40" rx="8" fill="url(#gPanel)" stroke="#7fd2ff" stroke-width="1.5"/>
+        <rect x="32" y="42" width="72" height="24" rx="4" fill="#0f1822" stroke="#35506a"/>
+        <path d="M40 54h56" stroke="#43c1ff" stroke-width="2" opacity=".7"/>
+        <path d="M110 48h16M110 58h16" stroke="#6fa6c8" stroke-width="2"/>
+        <text x="43" y="29" fill="#9cc9e8" font-size="8" font-family="Inter, sans-serif">Evaporadora</text>
+
+        <rect x="154" y="78" width="58" height="58" rx="10" fill="url(#gPanel)" stroke="#7fd2ff" stroke-width="1.5"/>
+        <circle cx="183" cy="107" r="18" fill="#101a24" stroke="#67b7e6" stroke-width="1.5"/>
+        <circle cx="183" cy="107" r="4" fill="#67b7e6"/>
+        <path d="M183 89v6M183 119v6M165 107h6M195 107h6M170 94l4 4M192 116l4 4M196 94l-4 4M174 116l-4 4" stroke="#67b7e6" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="155" y="72" fill="#9cc9e8" font-size="8" font-family="Inter, sans-serif">Condensadora</text>
+
+        <path d="M134 60c20 0 20 30 30 40" fill="none" stroke="#43c1ff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M134 66c16 0 16 28 26 38" fill="none" stroke="#57e2ad" stroke-width="3" stroke-linecap="round"/>
+        <path d="M86 74v48" fill="none" stroke="#8ad8ff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3"/>
+        <text x="150" y="52" fill="#9fb3c8" font-size="7" font-family="Inter, sans-serif">Tubulação</text>
+        <text x="58" y="132" fill="#8ad8ff" font-size="7" font-family="Inter, sans-serif">Dreno</text>
+        <rect x="150" y="146" width="70" height="10" rx="3" fill="#1b2a3a" stroke="#35506a"/>
+        <text x="156" y="169" fill="#9fb3c8" font-size="7" font-family="Inter, sans-serif">Fixação / base</text>
+      `);
+    }
+
+    if(k.includes('vacuo') || k.includes('manifold') || k.includes('gauge')){
+      return common(`
+        <circle cx="78" cy="72" r="28" fill="url(#gPanel)" stroke="#7fd2ff" stroke-width="1.5"/>
+        <circle cx="78" cy="72" r="22" fill="#101a24" stroke="#35506a"/>
+        <path d="M78 72l14-10" stroke="#57e2ad" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M60 86a24 24 0 0 1 36 0" fill="none" stroke="#43c1ff" stroke-width="2"/>
+        <text x="68" y="82" fill="#9cc9e8" font-size="7" font-family="Inter">LOW</text>
+
+        <circle cx="148" cy="72" r="28" fill="url(#gPanel)" stroke="#7fd2ff" stroke-width="1.5"/>
+        <circle cx="148" cy="72" r="22" fill="#101a24" stroke="#35506a"/>
+        <path d="M148 72l10 14" stroke="#ffbf47" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M130 86a24 24 0 0 1 36 0" fill="none" stroke="#ffbf47" stroke-width="2"/>
+        <text x="136" y="82" fill="#ffd57d" font-size="7" font-family="Inter">HIGH</text>
+
+        <rect x="98" y="98" width="30" height="34" rx="6" fill="url(#gPanel)" stroke="#7fd2ff" stroke-width="1.5"/>
+        <path d="M106 106h14M106 114h14M106 122h14" stroke="#6fa6c8" stroke-width="1.5"/>
+        <path d="M78 100v10l20 10M148 100v10l-20 10" stroke="#8ad8ff" stroke-width="3" fill="none"/>
+        <path d="M113 132v18" stroke="#57e2ad" stroke-width="3"/>
+        <rect x="58" y="150" width="110" height="14" rx="5" fill="#182536" stroke="#35506a"/>
+        <text x="74" y="160" fill="#9cc9e8" font-size="7" font-family="Inter, sans-serif">Manifold / bomba de vácuo</text>
+      `);
+    }
+
+    if(k.includes('eletric') || k.includes('placa') || k.includes('capacitor') || k.includes('sensor') || k.includes('ferramenta')){
+      return common(`
+        <rect x="52" y="36" width="136" height="92" rx="10" fill="url(#gPanel)" stroke="#7fd2ff" stroke-width="1.5"/>
+        <rect x="62" y="46" width="34" height="24" rx="4" fill="#101a24" stroke="#43c1ff"/>
+        <rect x="104" y="46" width="24" height="24" rx="4" fill="#101a24" stroke="#57e2ad"/>
+        <rect x="136" y="46" width="42" height="24" rx="4" fill="#101a24" stroke="#ffbf47"/>
+        <circle cx="76" cy="96" r="10" fill="#101a24" stroke="#7fd2ff"/>
+        <circle cx="76" cy="96" r="3" fill="#7fd2ff"/>
+        <path d="M96 88h28M96 96h40M96 104h22" stroke="#6fa6c8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M150 90l12 12M162 90l-12 12" stroke="#ffbf47" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M30 144h180" stroke="#35506a" stroke-width="2"/>
+        <rect x="84" y="136" width="72" height="20" rx="6" fill="#182536" stroke="#4b6a85"/>
+        <text x="95" y="149" fill="#9cc9e8" font-size="7" font-family="Inter, sans-serif">Componente / teste</text>
+      `);
+    }
+
+    // generic
+    return common(`
+      <rect x="44" y="34" width="152" height="92" rx="12" fill="url(#gPanel)" stroke="#7fd2ff" stroke-width="1.5"/>
+      <path d="M64 58h70M64 74h52M64 90h84M64 106h40" stroke="#7fb6da" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="160" cy="84" r="20" fill="#101a24" stroke="#43c1ff" stroke-width="1.5"/>
+      <path d="M160 74v12l8 6" stroke="#57e2ad" stroke-width="2" stroke-linecap="round"/>
+      <rect x="78" y="140" width="84" height="16" rx="6" fill="#182536" stroke="#35506a"/>
+      <text x="93" y="151" fill="#9cc9e8" font-size="7" font-family="Inter, sans-serif">Guia técnico visual</text>
+    `);
+  }
+    // Instalação
+    {
+      id:'inst-split', category:'Instalação de ar-condicionado', name:'Instalação de Split Hi-Wall', icon:'air-vent', imageKind:'split', diagramKind:'split',
+      description:'Procedimento visual de referência para instalação de ar-condicionado split. Sempre prevalecem as instruções do fabricante e normas técnicas aplicáveis.',
+      specs:[['Tipo','Split Hi-Wall'],['Ferramentas','Furadeira, flangeador, torquímetro, bomba de vácuo, manifold, nível'],['Vácuo','Realizar conforme manual/ferramenta (vacuômetro)'],['Alimentação','Conforme etiqueta do equipamento'],['Dreno','Com caimento contínuo e teste com água']],
+      install:['Avaliar local: estrutura, distância, alimentação elétrica e ponto de dreno.','Fixar placa da evaporadora nivelada e fazer furo com caimento.','Instalar suporte da condensadora em local ventilado e firme.','Passar tubulação, dreno e interligação elétrica com proteção.','Flangear conexões com qualidade e aplicar torque adequado.','Realizar teste de estanqueidade conforme procedimento técnico.','Fazer vácuo com vacuômetro e teste de subida (holding).','Abrir válvulas/liberar fluido conforme manual e testar funcionamento.','Verificar corrente, temperaturas, dreno e acabamento final.'],
+      use:['Orientar cliente sobre limpeza de filtros e uso do controle.','Registrar modelo, série, metragem e vácuo na OS.'],
+      care:['Evitar curvas acentuadas e amassamentos na tubulação.','Garantir isolamento térmico contínuo.','Proteger conexões expostas quando necessário.'],
+      problems:[['Vazamento de água','Dreno sem caimento, unidade desnivelada ou obstrução.'],['Baixo rendimento','Vazamento, vácuo insuficiente, obstrução de ar.'],['Vibração/ruído','Suporte frouxo, tubulação encostando, desalinhamento.']],
+      solutions:['Rever nível, caimento e teste de dreno.','Conferir estanqueidade, vácuo e parâmetros elétricos/térmicos.','Reapertar fixações e corrigir pontos de contato.'],
+      manualNote:'Torques, bitolas, limite de distância/altura e carga adicional variam por fabricante/modelo. Consulte o manual do equipamento.'
+    },
+    {
+      id:'inst-inverter', category:'Instalação de ar-condicionado', name:'Instalação de Split Inverter', icon:'cpu', imageKind:'split', diagramKind:'split',
+      description:'A instalação inverter segue os princípios do split convencional, com atenção extra à qualidade elétrica, aterramento, comunicação e vácuo.',
+      specs:[['Tipo','Split Inverter'],['Atenção elétrica','Alimentação estável, disjuntor/cabo conforme manual'],['Aterramento','Recomendado/obrigatório conforme fabricante'],['Vácuo','Etapa crítica (sensível à umidade/contaminação)'],['Comunicação','Interligação conforme diagrama do modelo']],
+      install:['Seguir os passos da instalação de split convencional.','Confirmar seção de cabos e proteção conforme manual.','Garantir aterramento adequado e bornes firmes.','Evitar emendas indevidas na interligação.','Realizar vácuo rigoroso e teste de estanqueidade.','Testar operação e verificar parâmetros elétricos/térmicos.'],
+      use:['Orientar cliente que variação de rotação é normal.','Recomendar rede elétrica adequada/proteção contra surtos quando pertinente.'],
+      care:['Não pular etapa de vácuo.','Não usar cabos subdimensionados.','Evitar conexões frouxas.'],
+      problems:[['Erro elétrico/comunicação','Ligação incorreta, falta de aterramento, queda de tensão.'],['Baixo desempenho','Vazamento, vácuo insuficiente, dimensionamento incorreto.']],
+      solutions:['Revisar diagrama elétrico e aterramento.','Refazer estanqueidade/vácuo se necessário.','Consultar código de erro no manual do fabricante.'],
+      manualNote:'Parâmetros elétricos e limites de instalação são específicos por modelo. Consulte o manual oficial.'
+    },
+    {
+      id:'inst-condensadora', category:'Instalação de ar-condicionado', name:'Instalação da condensadora', icon:'fan', imageKind:'split', diagramKind:'split',
+      description:'A condensadora deve ficar em local ventilado, com fixação segura e espaço para manutenção, respeitando distâncias mínimas do fabricante.',
+      specs:[['Local','Ventilado, firme, com acesso de manutenção'],['Fixação','Suporte/estrutura compatível com o peso'],['Vibração','Coxins/isoladores quando recomendado'],['Distâncias mínimas','Pendente de documentação (manual do modelo)']],
+      install:['Verificar capacidade da estrutura e usar suporte compatível.','Garantir espaço para entrada/saída de ar conforme manual.','Nivelar e fixar com buchas/parafusos adequados.','Conectar tubulação e interligação elétrica com folga de serviço.','Evitar recirculação de ar quente e obstruções.'],
+      use:['Manter área externa livre de objetos.', 'Evitar locais com corrosão severa quando possível.'],
+      care:['Reapertar fixações periodicamente.','Limpar serpentina conforme necessidade.'],
+      problems:[['Superaquecimento','Recirculação de ar, sujeira, falta de ventilação.'],['Vibração excessiva','Suporte frouxo, falta de coxim, tubulação tensionada.']],
+      solutions:['Melhorar ventilação e limpar serpentina.','Revisar fixação e desacoplar vibrações.'],
+      manualNote:'As distâncias mínimas de instalação variam por fabricante. Não adotar medida fixa sem consultar o manual.'
+    },
+    {
+      id:'inst-evaporadora', category:'Instalação de ar-condicionado', name:'Instalação da evaporadora', icon:'air-vent', imageKind:'split', diagramKind:'split',
+      description:'A evaporadora deve ser instalada nivelada, com bom fluxo de ar e dreno com caimento adequado.',
+      specs:[['Nivelamento','Essencial para evitar gotejamento'],['Fluxo de ar','Sem obstruções na entrada/saída'],['Dreno','Caimento contínuo e teste com água'],['Afastamentos','Conforme manual do modelo']],
+      install:['Fixar placa de montagem nivelada e firme.','Fazer furação com caimento para o lado do dreno.','Conectar dreno antes de fixar totalmente (quando aplicável).','Evitar esmagar tubulação/dreno na curva.','Fixar evaporadora e testar dreno com água.','Vedar passagem para evitar infiltração de ar/água.'],
+      use:['Manter filtros limpos.', 'Orientar cliente sobre sinais de entupimento.'],
+      care:['Higienizar filtros e bandeja periodicamente.','Checar nivelamento se houver gotejamento.'],
+      problems:[['Gotejamento','Desnível, dreno obstruído ou desconectado.'],['Ruído','Peças mal encaixadas, turbina suja, fixação frouxa.']],
+      solutions:['Renivelar, desobstruir e testar dreno.','Revisar encaixes e limpeza interna.'],
+      manualNote:'Consulte o manual para distâncias mínimas e procedimento específico do modelo.'
+    },
+    {
+      id:'inst-tubulacao', category:'Instalação de ar-condicionado', name:'Dimensionamento de tubulação frigorígena', icon:'ruler', imageKind:'split', diagramKind:'split',
+      description:'Diâmetros, comprimento máximo, desnível e carga adicional são definidos pelo fabricante. Tubulação fora de especificação compromete desempenho e vida útil.',
+      specs:[['Diâmetros (líq/sucção)','Pendente de documentação (depende do modelo)'],['Comprimento máximo','Pendente de documentação (manual)'],['Desnível máximo','Pendente de documentação (manual)'],['Carga adicional','Pendente de documentação (manual)']],
+      install:['Consultar etiqueta/manual para diâmetros e limites.','Usar cobre para refrigeração, limpo e desidratado.','Cortar com cortador e remover rebarbas corretamente.','Proteger contra umidade/sujeira durante passagem.','Isolar linhas conforme recomendação.','Minimizar curvas e comprimento sem forçar o tubo.'],
+      use:['Registrar metragem real instalada na OS.'],
+      care:['Evitar amassamentos e atrito com estrutura.','Fixar para reduzir vibração.'],
+      problems:[['Rendimento ruim','Tubulação fora de especificação ou excesso de curvas.'],['Retorno de óleo comprometido','Traçado inadequado em desníveis.']],
+      solutions:['Adequar projeto aos limites do fabricante.','Corrigir traçado e dimensionamento conforme manual.'],
+      manualNote:'Não usar tabela genérica sem validar o manual do modelo. Este item exige consulta ao fabricante.'
+    },
+    {
+      id:'inst-isolamento', category:'Instalação de ar-condicionado', name:'Isolamento térmico', icon:'layers', imageKind:'split', diagramKind:'split',
+      description:'O isolamento evita condensação, perda de capacidade e gotejamentos. Deve ser contínuo, bem vedado e com espessura adequada.',
+      specs:[['Material comum','Espuma elastomérica (elastômero)'],['Aplicação','Linha de sucção e pontos críticos de condensação'],['Espessura','Pendente de documentação (depende do ambiente)'],['Acabamento','Fita/proteção UV quando exposto']],
+      install:['Aplicar sobre tubos limpos e secos.','Garantir continuidade em curvas e emendas.','Vedar juntas para evitar entrada de ar úmido.','Proteger isolamento exposto ao sol/intempéries.'],
+      use:['Inspecionar pontos de emenda e válvulas de serviço.'],
+      care:['Substituir trechos ressecados ou danificados.','Evitar compressão excessiva.'],
+      problems:[['Suor na tubulação','Isolamento ausente, fino ou com falhas.'],['Gotejamento no forro','Falha de vedação no isolamento.']],
+      solutions:['Refazer isolamento com vedação completa.','Corrigir pontos críticos em curvas e conexões.'],
+      manualNote:'Espessura e tipo devem seguir boas práticas e especificação do fabricante/projeto.'
+    },
+    {
+      id:'inst-dreno', category:'Instalação de ar-condicionado', name:'Instalação de dreno', icon:'droplets', imageKind:'pump', diagramKind:'split',
+      description:'O dreno conduz o condensado para descarte adequado. Falhas de caimento e vedação são causas comuns de retorno de água.',
+      specs:[['Tipo','Gravidade (preferencial) ou assistido por bomba'],['Teste','Escoamento com água após instalação'],['Isolamento','Quando houver risco de condensação externa'],['Traçado','Sem sifões/barrigas']],
+      install:['Definir rota com caimento contínuo até o descarte.','Evitar pontos baixos que formem sifão.','Conectar firmemente na saída da evaporadora.','Fixar a mangueira para não movimentar.','Testar despejando água na bandeja.'],
+      use:['Orientar cliente a avisar ao primeiro sinal de gotejamento.'],
+      care:['Incluir limpeza de dreno na manutenção preventiva.'],
+      problems:[['Vazamento','Sem caimento, obstrução, conexão frouxa.'],['Retorno de água','Sifonamento por traçado incorreto.']],
+      solutions:['Corrigir caimento e conexões.','Desobstruir e retestar com água.'],
+      manualNote:'Siga o diâmetro e orientações do manual do equipamento.'
+    },
+    {
+      id:'inst-vacuo', category:'Instalação de ar-condicionado', name:'Vácuo no sistema', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
+      description:'O vácuo remove ar e umidade do sistema antes da liberação do fluido refrigerante. É etapa crítica para desempenho e vida útil do compressor.',
+      specs:[['Ferramentas','Bomba de vácuo, manifold, mangueiras, vacuômetro digital'],['Medição','Em mícrons, preferencialmente com vacuômetro no sistema'],['Teste de estanqueidade','Antes do vácuo, conforme procedimento técnico'],['Meta de vácuo','Pendente de documentação (seguir fabricante/procedimento)']],
+      install:['Confirmar estanqueidade antes de evacuar.','Conectar vacuômetro o mais próximo possível do sistema.','Retirar núcleos de válvula quando o procedimento permitir.','Evacuar até o nível recomendado pelo fabricante.','Realizar teste de subida (holding test).','Se houver subida anormal, investigar vazamento/umidade e repetir.','Isolar e abrir válvulas/liberar fluido conforme manual.'],
+      use:['Registrar vácuo atingido e resultado do teste de subida na OS.'],
+      care:['Trocar óleo da bomba de vácuo conforme uso.','Usar mangueiras/conexões em bom estado.'],
+      problems:[['Vácuo não desce','Vazamento, umidade, óleo contaminado, mangueiras ruins.'],['Vácuo sobe no teste','Vazamento ou umidade residual.']],
+      solutions:['Verificar conexões e estanqueidade.','Trocar óleo da bomba e revisar mangueiras.','Aumentar tempo de evacuação quando houver umidade (avaliação técnica).'],
+      manualNote:'O valor alvo de mícron e tempo de hold devem seguir o manual/ferramenta e boas práticas do setor.'
+    },
+    // Ferramentas
+    {
+      id:'tool-bomba-vacuo', category:'Ferramentas e equipamentos', name:'Bomba de vácuo', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
+      description:'Equipamento usado para remover ar e umidade do sistema frigorífico antes da carga/liberação de fluido refrigerante.',
+      specs:[['Função','Evacuação do sistema'],['Parâmetros','Vazão (CFM/m³/h), estágios, vácuo final'],['Acessórios','Óleo, mangueiras, vacuômetro'],['Valores típicos','Pendente de documentação (varia por modelo)']],
+      install:['Verificar nível e condição do óleo antes do uso.','Conectar mangueiras curtas e em bom estado.','Usar vacuômetro para medir o vácuo real.'],
+      use:['Ligar a bomba antes de abrir para o sistema (conforme procedimento).','Evacuar até o nível recomendado e fazer teste de subida.','Isolar o sistema antes de desligar a bomba.'],
+      care:['Trocar óleo regularmente.','Armazenar com tampas fechadas.','Evitar sugar líquidos/refrigerante para a bomba.'],
+      problems:[['Não atinge vácuo profundo','Óleo contaminado, vazamento, mangueiras ruins.'],['Retorno de óleo','Desligamento sem isolar.']],
+      solutions:['Substituir óleo e revisar conexões.','Isolar antes de desligar.'],
+      manualNote:'Consulte o manual do modelo para vazão, óleo recomendado e manutenção.'
+    },
+    {
+      id:'tool-manifold', category:'Ferramentas e equipamentos', name:'Manifold', icon:'gauge-circle', imageKind:'vacuo', diagramKind:'vacuo',
+      description:'Conjunto de manômetros e válvulas para medir pressões, pressurizar, evacuar e auxiliar na carga/recuperação de refrigerante.',
+      specs:[['Função','Medição e controle de acesso ao sistema'],['Tipos','Analógico ou digital'],['Compatibilidade','Depende do gás e conexões'],['Classe/precisão','Pendente de documentação (varia por modelo)']],
+      install:['Confirmar compatibilidade com o fluido refrigerante.','Inspecionar mangueiras, gaxetas e engates.'],
+      use:['Manter válvulas fechadas ao conectar.','Purgar mangueiras quando o procedimento exigir.','Não misturar gases sem descontaminação adequada.'],
+      care:['Guardar com tampas nas conexões.','Calibrar/substituir se houver leituras inconsistentes.'],
+      problems:[['Leitura errada','Manômetro descalibrado ou vazamento.'],['Vazamento na conexão','Gaxeta danificada ou engate frouxo.']],
+      solutions:['Trocar gaxetas e revisar conexões.','Substituir/calibrar manômetros.'],
+      manualNote:'Verifique compatibilidade de pressão (especialmente para R410A) e conexões no manual do fabricante.'
+    },
+    {
+      id:'tool-vacuometro', category:'Ferramentas e equipamentos', name:'Vacuômetro digital', icon:'activity', imageKind:'vacuo', diagramKind:'vacuo',
+      description:'Instrumento que mede vácuo profundo em mícrons, permitindo validar evacuação e teste de subida (holding test).',
+      specs:[['Função','Medição de vácuo profundo'],['Unidade','Mícrons'],['Faixa/precisão','Pendente de documentação (varia por modelo)'],['Sensor','Sensível a óleo/umidade']],
+      install:['Conectar diretamente na linha de serviço quando possível.','Evitar mangueiras longas/ruins que afetem a leitura.'],
+      use:['Acompanhar queda de mícrons durante evacuação.','Isolar o sistema e observar estabilidade.'],
+      care:['Manter sensor limpo e protegido.','Não expor a pressão acima do limite do instrumento.'],
+      problems:[['Leitura travada/instável','Sensor contaminado por óleo/umidade.'],['Não liga','Bateria fraca ou dano interno.']],
+      solutions:['Limpar sensor conforme manual.','Substituir bateria e verificar conexões.'],
+      manualNote:'Siga o procedimento de limpeza e faixa de operação do fabricante do vacuômetro.'
+    },
+    {
+      id:'tool-recolhedora', category:'Ferramentas e equipamentos', name:'Recolhedora de gás', icon:'cylinder', imageKind:'vacuo', diagramKind:'vacuo',
+      description:'Máquina para recuperar fluido refrigerante do sistema para cilindro adequado, permitindo manutenção segura.',
+      specs:[['Função','Recuperação/remoção de refrigerante'],['Compatibilidade','Depende do modelo e do gás'],['Cilindro','Apropriado, identificado e dentro do limite'],['Taxa de recuperação','Pendente de documentação (varia por modelo)']],
+      install:['Verificar compatibilidade com o gás e estado das mangueiras.','Conectar manifold, recolhedora e cilindro conforme manual.'],
+      use:['Purgar ar das mangueiras conforme procedimento.','Recuperar para cilindro adequado, respeitando limite de enchimento.','Registrar quantidade recuperada quando aplicável.'],
+      care:['Limpar filtro de entrada e manter manutenção em dia.','Não misturar gases no mesmo cilindro.'],
+      problems:[['Recuperação lenta','Filtro sujo, alta temperatura, restrição.'],['Desliga por alta pressão','Cilindro quente/cheio ou bloqueio.']],
+      solutions:['Limpar filtro, revisar conexões e condições do cilindro.','Usar cilindro adequado e observar limite de peso.'],
+      manualNote:'Siga as normas de segurança e o manual do equipamento para o gás utilizado.'
+    },
+    {
+      id:'tool-flangeador', category:'Ferramentas e equipamentos', name:'Flangeador', icon:'disc', imageKind:'eletric', diagramKind:'eletric',
+      description:'Ferramenta para conformar a extremidade do tubo de cobre (flare), garantindo assentamento correto na conexão.',
+      specs:[['Função','Conformação de flare'],['Medidas comuns','1/4", 3/8", 1/2", 5/8", 3/4" (varia)'],['Tipo','Excêntrico ou convencional'],['Requisito','Flare uniforme, sem trincas']],
+      install:['Cortar o tubo com cortador apropriado.','Escarear e remover rebarbas sem deixar resíduos.'],
+      use:['Posicionar o tubo na altura correta na matriz.','Conformar o flare de forma uniforme.','Não aplicar óleo na superfície do flare (boas práticas).'],
+      care:['Manter ferramenta limpa e sem folgas.','Guardar em estojo.'],
+      problems:[['Flare trincado','Altura errada ou ferramenta desgastada.'],['Vazamento na conexão','Flare irregular, sujo ou mal apertado.']],
+      solutions:['Refazer o flare corretamente.','Limpar assentamento e aplicar torque adequado.'],
+      manualNote:'Consulte o manual da ferramenta para ajuste de altura e medidas suportadas.'
+    },
+    {
+      id:'tool-cortador', category:'Ferramentas e equipamentos', name:'Cortador de tubos', icon:'scissors', imageKind:'eletric', diagramKind:'eletric',
+      description:'Ferramenta para cortar tubos de cobre de forma limpa e perpendicular, facilitando um bom flangeamento.',
+      specs:[['Função','Corte de tubo de cobre'],['Capacidade','Depende do modelo'],['Resultado esperado','Corte limpo e perpendicular'],['Lâmina','Substituível (conforme modelo)']],
+      install:['Ajustar a lâmina ao tubo sem apertar excessivamente.'],
+      use:['Girar o cortador e apertar gradualmente a cada volta.','Escarear/remover rebarbas após o corte.'],
+      care:['Substituir lâmina quando desgastada.','Manter roletes limpos.'],
+      problems:[['Tubo ovalizado','Aperto excessivo durante o corte.'],['Corte irregular','Lâmina gasta ou avanço desigual.']],
+      solutions:['Apertar aos poucos e trocar lâmina quando necessário.','Refazer corte se o tubo deformar.'],
+      manualNote:'Verifique a faixa de diâmetros suportada no manual do modelo.'
+    },
+    {
+      id:'tool-alicate-amperimetro', category:'Ferramentas e equipamentos', name:'Alicate amperímetro', icon:'zap', imageKind:'eletric', diagramKind:'eletric',
+      description:'Instrumento para medição de corrente, tensão e outras grandezas elétricas. Essencial para diagnóstico seguro em climatização.',
+      specs:[['Função','Medição elétrica (A, V, Ω etc.)'],['Tipo','True RMS recomendado para inverter'],['Segurança','Categoria CAT conforme aplicação'],['Faixas','Pendente de documentação (varia por modelo)']],
+      install:['Inspecionar pontas de prova e estado do instrumento.'],
+      use:['Selecionar escala correta antes de medir.','Medir corrente em um condutor por vez.','Usar EPI e práticas de segurança elétrica.'],
+      care:['Trocar bateria e manter cabos em bom estado.','Não medir além da faixa especificada.'],
+      problems:[['Leitura incorreta','Escala errada ou instrumento inadequado para carga inverter.'],['Sem leitura','Bateria/fusível interno.']],
+      solutions:['Ajustar escala/modo correto.','Revisar fusível/bateria conforme manual.'],
+      manualNote:'Consulte o manual para categoria de segurança (CAT), faixas e proteção.'
+    },
+    {
+      id:'tool-detector-vazamento', category:'Ferramentas e equipamentos', name:'Detector de vazamento', icon:'radar', imageKind:'eletric', diagramKind:'eletric',
+      description:'Equipamento para localizar vazamentos de fluido refrigerante em conexões, válvulas e tubulações.',
+      specs:[['Função','Detecção de vazamento de refrigerante'],['Tipos','Eletrônico, ultrassom, fluorescente'],['Sensibilidade','Pendente de documentação (varia por modelo)'],['Compatibilidade','Verificar gases suportados']],
+      install:['Calibrar/aquecer o sensor conforme instrução do fabricante.'],
+      use:['Varrer lentamente as áreas de conexão e pontos suspeitos.','Confirmar com segundo método quando necessário.'],
+      care:['Substituir sensor quando indicado.','Armazenar protegido de contaminantes.'],
+      problems:[['Falso positivo','Contaminação, detergentes ou ambiente saturado.'],['Não detecta','Sensor vencido, sensibilidade baixa, varredura rápida.']],
+      solutions:['Limpar área, recalibrar e refazer varredura lenta.','Confirmar com teste de estanqueidade por pressão controlada.'],
+      manualNote:'Sempre seguir o manual do detector e procedimentos seguros de teste de estanqueidade.'
+    },
