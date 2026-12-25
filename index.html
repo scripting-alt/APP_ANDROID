@@ -1474,7 +1474,7 @@ const initials = (name='') => {
       case 'services': renderServices(); break;
       case 'library': renderLibrary(); break;
       case 'library-detail': renderLibraryDetail(); break;
-      case 'route': renderRoutePage(); break;
+      case 'route': renderRoutePage(); setTimeout(()=>{ try{ if(typeof ensureMap==='function') ensureMap(); if(typeof map!=='undefined' && map && map.resize) map.resize(); }catch(e){} }, 120); break;
       case 'notes': renderNotes(); break;
       case 'agenda': renderAgenda(); break;
       case 'finance': renderFinance(); break;
@@ -3335,7 +3335,7 @@ const initials = (name='') => {
       const originInput = document.getElementById('routeOrigin');
       const originText = originInput ? originInput.value.trim() : '';
       const dest = getSelectedRouteDestination();
-      if(!dest){ showToast('Selecione um destino ou digite um endereço manual', 'error'); return; }
+      if(!dest){ showToast('Selecione um destino ou digite um endereço.', 'error'); return; }
       setRouteStatus('Calculando rota...');
       const btn = document.getElementById('btnCalcRoute'); if(btn) btn.disabled = true;
 
