@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
     :root{
       --bg:#0a1017;
@@ -261,6 +261,7 @@
     .btn-secondary:hover{background:#223144}
     .btn-ghost{background:transparent;color:var(--text-muted);border-color:var(--line)}
     .btn-ghost:hover{background:var(--bg-elev-2);color:var(--text)}
+    .btn.active{background:rgba(57,184,255,.16);color:#8fd6ff;border-color:rgba(57,184,255,.35)}
     .btn-danger{background:var(--danger-soft);color:#ff9f9f;border-color:rgba(255,111,111,.2)}
     .btn-danger:hover{background:rgba(255,111,111,.18)}
     .btn-sm{padding:8px 12px;min-height:36px;font-size:12px;border-radius:10px}
@@ -666,11 +667,20 @@
                   <h3 id="routeMapTitle">Mapa de atendimento</h3>
                   <p id="routeMapSubtitle">Selecione um destino ou use sua localização para calcular a rota.</p>
                 </div>
-                <div class="row">
+                <div class="row" style="gap:8px;flex-wrap:wrap">
                   <span class="pill blue" id="routeStatusPill">GPS pronto</span>
                 </div>
               </div>
               <div id="routeMap"></div>
+              <div class="panel-pad" style="padding:10px 12px;border-top:1px solid var(--line-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+                <div class="row" style="gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-secondary btn-sm" id="btnMapStreets" data-map-style="streets"><i data-lucide="map"></i>Ruas</button>
+                  <button class="btn btn-secondary btn-sm" id="btnMapSatellite" data-map-style="satellite"><i data-lucide="image"></i>Satélite</button>
+                  <button class="btn btn-secondary btn-sm" id="btnMap3D"><i data-lucide="box"></i>3D</button>
+                  <button class="btn btn-secondary btn-sm" id="btnMapRadar"><i data-lucide="shield-alert"></i>Radares</button>
+                </div>
+                <div class="hint" style="margin:0">Mapa com nomes de ruas/curvas. Radares via OpenStreetMap (onde disponível).</div>
+              </div>
             </div>
 
             <div class="map-side">
@@ -1076,7 +1086,7 @@
   <script>
   /* ==========================================================
      ClimaPro - Gestão Profissional para Técnicos de Ar-Condicionado
-     SPA + LocalStorage + Leaflet/OSRM/Nominatim
+     SPA + LocalStorage + MapLibre/OSRM/Nominatim
      ========================================================== */
   const STORAGE_KEY = 'climapro_v2';
   const LEGACY_KEY = 'climapro_v1';
@@ -1367,7 +1377,7 @@ const initials = (name='') => {
       const active = btn.dataset.screen === name
         || (name === 'client-detail' && btn.dataset.screen === 'clients')
         || (name === 'library-detail' && btn.dataset.screen === 'library')
-        || (['notes','agenda','finance','settings'].includes(name) && btn.dataset.screen === 'more');
+        || (['notes','agenda','finance','settings','route'].includes(name) && btn.dataset.screen === 'more');
       btn.classList.toggle('active', active);
     });
     updateHeader();
@@ -1375,7 +1385,7 @@ const initials = (name='') => {
     document.getElementById('main').scrollTop = 0;
     refreshIcons();
     if(name === 'route') {
-      setTimeout(()=>{ ensureMap(); map && map.invalidateSize(); }, 120);
+      setTimeout(()=>{ ensureMap(); map && map.resize(); }, 120);
     }
   }
   function goBack(fallback='home'){
@@ -1630,16 +1640,20 @@ const initials = (name='') => {
     }catch(e){ /* never block rendering */ }
   }
 
-  function openModal({title, subtitle='', content='', footer=''}){
+  function openModal({title, subtitle='', content='', footer='', wide=false}){
     document.getElementById('modalTitle').textContent = title;
     const sub = document.getElementById('modalSub');
     sub.textContent = subtitle;
     sub.style.display = subtitle ? 'block' : 'none';
+    const sub2 = document.getElementById('modalSubtitle');
+    if(sub2){ sub2.textContent = subtitle; sub2.style.display = subtitle ? 'block' : 'none'; }
     document.getElementById('modalBody').innerHTML = content;
     document.getElementById('modalFooter').innerHTML = footer;
     const overlay = document.getElementById('modalOverlay');
     overlay.classList.add('show');
     overlay.setAttribute('aria-hidden','false');
+    const modal = overlay.querySelector('.modal');
+    if(modal) modal.style.maxWidth = wide ? '980px' : '';
     document.body.style.overflow = 'hidden';
     refreshIcons();
   }
@@ -2930,47 +2944,179 @@ const initials = (name='') => {
     if(ov){ ov.classList.remove('show','open'); }
   }
 
-  /* ---------- GPS / Routes ---------- */
+  /* ---------- GPS / Routes (MapLibre - estilo Google Maps) ---------- */
   let map = null;
   let mapMarkers = [];
-  let mapRouteLine = null;
   let routeOrigin = null;
   let routeDestination = null;
   let lastRouteData = null;
+  let map3D = false;
+  let mapStyleMode = 'streets'; // streets | satellite
+  let radarLayerOn = false;
+  let radarMarkers = [];
+
+  const MAP_STYLES = {
+    streets: 'https://tiles.openfreemap.org/styles/liberty',
+    satellite: {
+      version: 8,
+      sources: {
+        esri: { type:'raster', tiles:[
+          'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+        ], tileSize:256, attribution:'Tiles &copy; Esri' },
+        labels: { type:'raster', tiles:[
+          'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'
+        ], tileSize:256, attribution:'Labels &copy; Esri' }
+      },
+      layers: [
+        { id:'esri', type:'raster', source:'esri' },
+        { id:'labels', type:'raster', source:'labels' }
+      ]
+    }
+  };
 
   function ensureMap(){
     const el = document.getElementById('routeMap');
     if(!el) return;
-    if(map){ setTimeout(()=>{ try{ map.invalidateSize(); }catch(e){} }, 80); return; }
-    if(typeof L === 'undefined'){ setRouteStatus('Mapa indisponível (Leaflet não carregou).', false); return; }
-    map = L.map(el, { zoomControl: true }).setView([-14.2350, -51.9253], 4);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(map);
-    setTimeout(()=>{ try{ map.invalidateSize(); }catch(e){} }, 120);
+    if(map){ setTimeout(()=>{ try{ map.resize(); }catch(e){} }, 80); return; }
+    if(typeof maplibregl === 'undefined'){ setRouteStatus('Mapa indisponível (MapLibre não carregou).', false); return; }
+    map = new maplibregl.Map({
+      container: el,
+      style: MAP_STYLES.streets,
+      center: [-51.9253, -14.2350],
+      zoom: 4,
+      pitch: 0,
+      bearing: 0,
+      attributionControl: true
+    });
+    map.addControl(new maplibregl.NavigationControl({visualizePitch:true, showCompass:true, showZoom:true}), 'top-right');
+    const geo = new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true}, trackUserLocation:false, showUserLocation:true, showAccuracyCircle:true});
+    map.addControl(geo, 'top-right');
+    map.addControl(new maplibregl.ScaleControl({maxWidth:120, unit:'metric'}), 'bottom-left');
+    map.on('load', () => {
+      ensureRouteLayers();
+      if(map3D) apply3D(true);
+      if(radarLayerOn) loadRadarCameras();
+      try{ map.resize(); }catch(e){}
+    });
+    map.on('style.load', () => {
+      ensureRouteLayers();
+      if(lastRouteData && lastRouteData.coords) setRouteLine(lastRouteData.coords);
+      if(map3D) apply3D(true);
+      if(radarLayerOn) loadRadarCameras();
+    });
+  }
+
+  function ensureRouteLayers(){
+    if(!map) return;
+    if(!map.getSource('route-line')){
+      map.addSource('route-line', { type:'geojson', data:{ type:'Feature', geometry:{ type:'LineString', coordinates: [] } } });
+      map.addLayer({ id:'route-line-casing', type:'line', source:'route-line', paint:{ 'line-color':'#0b3d5c', 'line-width':8, 'line-opacity':0.55 } });
+      map.addLayer({ id:'route-line', type:'line', source:'route-line', paint:{ 'line-color':'#39b8ff', 'line-width':5, 'line-opacity':0.95 } });
+    } else {
+      // ensure on top
+      try{ if(map.getLayer('route-line-casing')) map.moveLayer('route-line-casing'); if(map.getLayer('route-line')) map.moveLayer('route-line'); }catch(e){}
+    }
+  }
+  function setRouteLine(coords){
+    if(!map) return;
+    ensureRouteLayers();
+    const geo = { type:'Feature', geometry:{ type:'LineString', coordinates: coords || [] } };
+    const src = map.getSource('route-line');
+    if(src) src.setData(geo);
   }
   function clearMapOverlays(){
     if(!map) return;
-    mapMarkers.forEach(m => { try{ map.removeLayer(m); }catch(e){} });
+    mapMarkers.forEach(m => { try{ m.remove(); }catch(e){} });
     mapMarkers = [];
-    if(mapRouteLine){ try{ map.removeLayer(mapRouteLine); }catch(e){} mapRouteLine = null; }
+    setRouteLine([]);
   }
   function addMarker(lat,lng,label,color='#39b8ff'){
-    if(!map || typeof L === 'undefined') return null;
-    const icon = L.divIcon({ className:'', html:`<div style="width:18px;height:18px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45)"></div>`, iconSize:[18,18], iconAnchor:[9,9] });
-    const m = L.marker([lat,lng], {icon}).addTo(map).bindPopup(escapeHtml(label||'Ponto'));
+    if(!map || typeof maplibregl === 'undefined') return null;
+    const el = document.createElement('div');
+    el.style.cssText = `width:20px;height:20px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:pointer`;
+    const m = new maplibregl.Marker({element:el, anchor:'center'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:12}).setText(label||'Ponto')).addTo(map);
     mapMarkers.push(m);
     return m;
   }
   function fitMapToPoints(points){
-    if(!map || !points.length || typeof L === 'undefined') return;
+    if(!map || !points.length) return;
     const valid = points.filter(p => p && Number.isFinite(p.lat) && Number.isFinite(p.lng));
     if(!valid.length) return;
-    if(valid.length === 1){ map.setView([valid[0].lat, valid[0].lng], 15); return; }
-    const bounds = L.latLngBounds(valid.map(p => [p.lat,p.lng]));
-    map.fitBounds(bounds.pad(0.18));
+    if(valid.length === 1){ map.easeTo({ center:[valid[0].lng, valid[0].lat], zoom:15 }); return; }
+    const b = new maplibregl.LngLatBounds();
+    valid.forEach(p => b.extend([p.lng, p.lat]));
+    map.fitBounds(b, { padding: 60, maxZoom: 17, pitch: map3D ? 55 : 0 });
   }
+
+  function apply3D(on){
+    if(!map) return;
+    map3D = !!on;
+    try{
+      map.easeTo({ pitch: map3D ? 60 : 0, bearing: map3D ? -20 : 0, duration: 700 });
+      if(mapStyleMode === 'streets'){
+        // OpenFreeMap liberty includes building layers; ensure extrusion visible by increasing pitch is enough.
+        // If style has a 'building' layer as fill, try to upgrade to fill-extrusion (best-effort).
+        const style = map.getStyle();
+        if(style && style.layers){
+          const b = style.layers.find(l => l.id && l.id.toLowerCase().includes('building') && l.type === 'fill-extrusion');
+          if(b) map.setLayoutProperty(b.id, 'visibility', 'visible');
+        }
+      }
+    }catch(e){}
+    const btn = document.getElementById('btnMap3D'); if(btn){ btn.classList.toggle('active', map3D); btn.innerHTML = '<i data-lucide="box"></i><span>' + (map3D ? '3D ligado' : '3D') + '</span>'; refreshIcons(btn); }
+  }
+  function toggleMap3D(){ apply3D(!map3D); showToast(map3D ? 'Modo 3D ativado.' : 'Modo 3D desativado.'); }
+
+  function setMapStyle(mode){
+    if(!map) return;
+    mapStyleMode = mode;
+    const style = MAP_STYLES[mode] || MAP_STYLES.streets;
+    map.setStyle(style);
+    document.querySelectorAll('[data-map-style]').forEach(b => b.classList.toggle('active', b.getAttribute('data-map-style')===mode));
+    showToast(mode === 'satellite' ? 'Mapa satélite ativado.' : 'Mapa de ruas ativado.');
+  }
+
+  async function loadRadarCameras(){
+    if(!map || typeof fetch === 'undefined') return;
+    clearRadarMarkers();
+    // Use current map bounds (limited) to query OSM speed cameras
+    try{
+      const b = map.getBounds();
+      const s = b.getSouth(), w = b.getWest(), n = b.getNorth(), e = b.getEast();
+      // limit area to avoid huge queries
+      if(Math.abs(n-s) > 1.5 || Math.abs(e-w) > 1.5){
+        showToast('Aproxime o mapa para carregar radares nesta área.', 'error');
+        return;
+      }
+      const q = `[out:json][timeout:20];(node["highway"="speed_camera"](${s},${w},${n},${e});node["man_made"="surveillance"]["surveillance:type"="camera"](${s},${w},${n},${e}););out body 60;`;
+      const res = await fetch('https://overpass-api.de/api/interpreter', { method:'POST', body: q, headers:{'Content-Type':'text/plain'} });
+      if(!res.ok) throw new Error('Falha ao consultar radares.');
+      const data = await res.json();
+      const els = (data.elements||[]).slice(0,60);
+      if(!els.length){ showToast('Nenhum radar/câmera encontrado nesta área (dados OSM).'); }
+      els.forEach(el => {
+        const lat = el.lat, lng = el.lon;
+        if(!Number.isFinite(lat)||!Number.isFinite(lng)) return;
+        const d = document.createElement('div');
+        d.title = 'Radar/Câmera';
+        d.style.cssText = 'width:22px;height:22px;border-radius:50%;background:#ffbf47;border:2px solid #5a3b00;box-shadow:0 2px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#3a2600;';
+        d.textContent = '!';
+        const m = new maplibregl.Marker({element:d, anchor:'center'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:10}).setText((el.tags && (el.tags.maxspeed ? `Radar ${el.tags.maxspeed} km/h` : 'Radar/câmera (OSM)')) || 'Radar')).addTo(map);
+        radarMarkers.push(m);
+      });
+    }catch(err){
+      console.warn(err);
+      showToast('Não foi possível carregar radares agora.', 'error');
+    }
+  }
+  function clearRadarMarkers(){ radarMarkers.forEach(m=>{try{m.remove();}catch(e){}}); radarMarkers=[]; }
+  function toggleRadar(){
+    radarLayerOn = !radarLayerOn;
+    const btn = document.getElementById('btnMapRadar'); if(btn){ btn.classList.toggle('active', radarLayerOn); }
+    if(radarLayerOn){ showToast('Carregando radares/câmeras (OSM)...'); loadRadarCameras(); }
+    else { clearRadarMarkers(); showToast('Camada de radares desativada.'); }
+  }
+
   function fmtKmMeters(meters){ if(!Number.isFinite(meters)) return '-'; return (meters/1000).toFixed(1).replace('.',',') + ' km'; }
   function fmtDurationSec(seconds){
     if(!Number.isFinite(seconds)) return '-';
@@ -3097,14 +3243,16 @@ const initials = (name='') => {
       const data = await res.json();
       if(!data.routes || !data.routes.length) throw new Error('Não foi possível calcular a rota.');
       const route = data.routes[0];
-      const coords = route.geometry.coordinates.map(([lng,lat]) => [lat,lng]);
+      const coords = route.geometry.coordinates; // [lng,lat]
       clearMapOverlays();
       addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label||'Origem'), '#57e2ad');
       addMarker(destination.lat, destination.lng, 'Destino: ' + (destination.label||'Destino'), '#39b8ff');
-      mapRouteLine = L.polyline(coords, { color:'#39b8ff', weight:5, opacity:0.9 }).addTo(map);
-      map.fitBounds(mapRouteLine.getBounds().pad(0.18));
+      setRouteLine(coords);
+      const b = new maplibregl.LngLatBounds();
+      coords.forEach(c => b.extend(c));
+      map.fitBounds(b, { padding: 60, maxZoom: 17, pitch: map3D ? 55 : 0 });
 
-      lastRouteData = { origin, destination, distance: route.distance, duration: route.duration };
+      lastRouteData = { origin, destination, distance: route.distance, duration: route.duration, coords };
       const distEl = document.getElementById('routeDistance');
       const durEl = document.getElementById('routeDuration');
       if(distEl) distEl.textContent = fmtKmMeters(route.distance);
@@ -3167,7 +3315,7 @@ const initials = (name='') => {
       const o = document.getElementById('routeOrigin');
       if(base && o && !o.value) o.value = base;
     }
-    setTimeout(()=>{ if(map) try{ map.invalidateSize(); }catch(e){} }, 120);
+    setTimeout(()=>{ if(map) try{ map.resize(); }catch(e){} }, 120);
   }
 
   async function useCurrentLocationAsOrigin(){
@@ -3855,6 +4003,10 @@ const initials = (name='') => {
     on('btnOpenGoogleMaps','click', ()=>openInMaps('google'));
     on('btnOpenWaze','click', ()=>openInMaps('waze'));
     on('btnClearRoute','click', clearRoute);
+    on('btnMapStreets','click', ()=> setMapStyle('streets'));
+    on('btnMapSatellite','click', ()=> setMapStyle('satellite'));
+    on('btnMap3D','click', ()=> toggleMap3D());
+    on('btnMapRadar','click', ()=> toggleRadar());
     on('btnRouteToday','click', planDayRoute);
     on('routeDestinationSelect','change', ()=>{ const m=document.getElementById('routeDestinationManual'); if(m) m.value=''; });
     on('routeDestinationManual','input', ()=>{ const s=document.getElementById('routeDestinationSelect'); if(s) s.value=''; });
@@ -4027,4 +4179,6 @@ const initials = (name='') => {
   document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
+</html>
+body>
 </html>
