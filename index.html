@@ -381,283 +381,16 @@
     .diagram-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
     .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#c3d2e1;padding:6px 8px;background:#111a24;border:1px solid #223247;border-radius:999px}
     .legend-dot{width:10px;height:10px;border-radius:3px}
-  </style>
-    .quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-    @media (max-width:980px){.quick-actions{grid-template-columns:repeat(2,1fr)}}
-    .quick-btn{
-      background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;text-align:left;
-      transition:all var(--transition);min-width:0;
-    }
-    .quick-btn:hover{background:var(--bg-elev-2);border-color:#31465d;transform:translateY(-1px)}
-    .quick-btn:active{transform:scale(.99)}
-    .quick-btn .qb-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 46px}
-    .quick-btn .qb-icon svg{width:22px;height:22px}
-    .quick-btn .qb-title{font-size:14px;font-weight:700;margin-bottom:3px}
-    .quick-btn .qb-sub{font-size:11px;color:var(--text-muted);line-height:1.35}
-
-    .panel{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
-    .panel-pad{padding:16px}
-    .list{display:flex;flex-direction:column}
-    .list-item{padding:14px 16px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line-soft);transition:background var(--transition);min-width:0}
-    .list-item:last-child{border-bottom:none}
-    .list-item.clickable{cursor:pointer}
-    .list-item.clickable:hover{background:#18222e}
-    .li-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 44px;background:var(--primary-soft);color:var(--primary)}
-    .li-icon svg{width:20px;height:20px}
-    .li-icon.green{background:var(--success-soft);color:var(--success)}
-    .li-icon.amber{background:var(--warning-soft);color:var(--warning)}
-    .li-icon.red{background:var(--danger-soft);color:var(--danger)}
-    .li-icon.gray{background:#202a36;color:#9fb1c5}
-    .li-icon.purple{background:var(--purple-soft);color:var(--purple)}
-    .li-icon.cyan{background:rgba(34,211,238,.12);color:#67e8f9}
-    .li-body{flex:1;min-width:0}
-    .li-title{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .li-sub{font-size:12px;color:var(--text-muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .li-meta{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto}
-    .chevron{color:#6f8298;display:flex;align-items:center}
-    .chevron svg{width:18px;height:18px}
-
-    .pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;white-space:nowrap;border:1px solid transparent}
-    .pill.blue{background:var(--primary-soft);color:#83d2ff;border-color:rgba(57,184,255,.16)}
-    .pill.green{background:var(--success-soft);color:#7ce8be;border-color:rgba(53,211,154,.16)}
-    .pill.amber{background:var(--warning-soft);color:#ffd57d;border-color:rgba(255,191,71,.16)}
-    .pill.red{background:var(--danger-soft);color:#ff9f9f;border-color:rgba(255,111,111,.16)}
-    .pill.gray{background:#1f2935;color:#acbccd;border-color:#2a3747}
-    .pill.purple{background:var(--purple-soft);color:#c7b4ff;border-color:rgba(167,139,250,.16)}
-    .pill.cyan{background:rgba(34,211,238,.10);color:#8be9f7;border-color:rgba(34,211,238,.16)}
-
-    .toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
-    .search-wrap{position:relative;flex:1;min-width:200px}
-    .search-wrap .search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#73859a;display:flex;pointer-events:none}
-    .search-wrap .search-icon svg{width:18px;height:18px}
-    .search-wrap input{padding-left:40px;background:var(--bg-elev);min-height:46px}
-    .filter-select{width:auto;min-width:150px;background:var(--bg-elev);min-height:46px;padding:10px 12px}
-    @media (max-width:700px){.filter-select{flex:1;width:100%}}
-
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;border:1px solid transparent;transition:all var(--transition);white-space:nowrap;min-height:46px}
-    .btn svg{width:18px;height:18px}
-    .btn:active{transform:scale(.98)}
-    .btn-primary{background:linear-gradient(135deg,#43c1ff,#1b95de);color:#062235;box-shadow:0 8px 20px rgba(57,184,255,.22)}
-    .btn-primary:hover{filter:brightness(1.06)}
-    .btn-secondary{background:var(--bg-elev-2);color:var(--text);border-color:var(--line)}
-    .btn-secondary:hover{background:#223144}
-    .btn-ghost{background:transparent;color:var(--text-muted);border-color:var(--line)}
-    .btn-ghost:hover{background:var(--bg-elev-2);color:var(--text)}
-    .btn-danger{background:var(--danger-soft);color:#ff9f9f;border-color:rgba(255,111,111,.2)}
-    .btn-danger:hover{background:rgba(255,111,111,.18)}
-    .btn-sm{padding:8px 12px;min-height:36px;font-size:12px;border-radius:10px}
-    .btn-block{width:100%}
-
-    .empty{padding:36px 20px;text-align:center;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:10px}
-    .empty-icon{width:66px;height:66px;border-radius:22px;background:#18222f;color:#7f95aa;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
-    .empty-icon svg{width:30px;height:30px}
-    .empty-title{font-size:15px;font-weight:800;color:#dce8f4}
-    .empty-text{font-size:13px;max-width:340px;line-height:1.6}
-
-    .modal-overlay{position:fixed;inset:0;background:rgba(4,8,13,.62);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center;z-index:120;padding:0}
-    .modal-overlay.show{display:flex}
-    .modal{width:min(920px,100%);max-height:94vh;background:#121a24;border:1px solid var(--line);border-radius:24px 24px 0 0;box-shadow:var(--shadow);display:flex;flex-direction:column;animation:sheetUp .24s ease;overflow:hidden}
-    @media (min-width:860px){.modal-overlay{align-items:center;padding:20px}.modal{border-radius:22px;max-height:90vh}}
-    @keyframes sheetUp{from{transform:translateY(28px);opacity:.65}to{transform:translateY(0);opacity:1}}
-    .modal-header{padding:16px 18px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#121a24;z-index:2}
-    .modal-title{font-size:18px;font-weight:800}
-    .modal-sub{font-size:12px;color:var(--text-muted);margin-top:3px}
-    .modal-body{padding:18px;overflow-y:auto}
-    .modal-footer{padding:14px 18px;border-top:1px solid var(--line-soft);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;background:#121a24}
-    .modal-footer .btn{min-width:120px}
-    @media (max-width:560px){.modal-footer .btn{flex:1}}
-
-    .field{margin-bottom:14px}
-    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-    @media (max-width:640px){.field-row,.field-row-3{grid-template-columns:1fr}}
-    .hint{font-size:11px;color:var(--text-dim);margin-top:5px;line-height:1.5}
-
-    .detail-hero{background:linear-gradient(180deg,#182435 0%, #131c27 100%);border:1px solid #223247;border-radius:22px;padding:20px;margin-bottom:16px}
-    .detail-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    .detail-avatar{width:60px;height:60px;border-radius:20px;background:linear-gradient(135deg,#44c2ff,#1b7fc2);color:#062133;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex:0 0 60px}
-    .detail-name{font-size:24px;font-weight:900;line-height:1.2;margin-bottom:6px;letter-spacing:-.3px}
-    .detail-line{font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
-    .detail-line svg{width:15px;height:15px;color:#89a2bb;flex:0 0 15px}
-    .detail-actions{display:flex;gap:8px;flex-wrap:wrap}
-    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-    .chip{padding:8px 11px;border-radius:999px;background:#1a2431;border:1px solid #28384a;color:#cfe0ef;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
-    .chip svg{width:13px;height:13px;color:var(--primary)}
-
-    .tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
-    .tabs::-webkit-scrollbar{display:none}
-    .tab-btn{padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;color:var(--text-muted);background:transparent;border:1px solid transparent;white-space:nowrap}
-    .tab-btn.active{color:var(--primary);background:var(--primary-soft);border-color:rgba(57,184,255,.12)}
-    .tab-pane{display:none}
-    .tab-pane.active{display:block}
-
-    .service-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px;margin-bottom:12px}
-    .service-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
-    .service-type{font-size:15px;font-weight:800;margin-bottom:4px}
-    .service-meta{font-size:12px;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:6px 12px}
-    .service-meta span{display:inline-flex;align-items:center;gap:6px}
-    .service-meta svg{width:14px;height:14px}
-    .service-desc{font-size:13px;color:#cfdae7;line-height:1.65;margin-top:10px;white-space:pre-wrap}
-    .service-footer{margin-top:12px;padding-top:12px;border-top:1px dashed #27364a;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .price{font-weight:900;color:#9be7c8;font-size:16px}
-    .muted{color:var(--text-muted)}
-
-    .mini-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-    @media (max-width:800px){.mini-stat-grid{grid-template-columns:1fr}}
-    .mini-stat{padding:14px;border-radius:14px;background:#121a24;border:1px solid #213144}
-    .mini-stat .k{font-size:11px;color:var(--text-muted);margin-bottom:5px}
-    .mini-stat .v{font-size:20px;font-weight:900}
-
-    .notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    @media (max-width:1100px){.notes-grid{grid-template-columns:repeat(2,1fr)}}
-    @media (max-width:680px){.notes-grid{grid-template-columns:1fr}}
-    .note-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px;display:flex;flex-direction:column;min-width:0}
-    .note-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
-    .note-cat{font-size:10px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.45px}
-    .note-title{font-size:15px;font-weight:800;margin-top:5px;line-height:1.35;word-break:break-word}
-    .note-body{font-size:13px;color:#c7d5e3;line-height:1.7;white-space:pre-wrap;flex:1;word-break:break-word}
-    .note-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
-    .note-date{font-size:11px;color:var(--text-dim)}
-    .note-actions{display:flex;gap:4px}
-    .mini-btn{width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#90a4b9}
-    .mini-btn:hover{background:#1d2835;color:var(--text)}
-    .mini-btn.starred{color:#ffcc5f}
-    .mini-btn.danger:hover{color:#ff9f9f;background:rgba(255,111,111,.1)}
-    .mini-btn svg{width:16px;height:16px}
-
-    .lib-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-    @media (max-width:980px){.lib-cats{grid-template-columns:1fr}}
-    .lib-cat{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px;transition:all var(--transition)}
-    .lib-cat:hover{border-color:#345172}
-    .lib-cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-    .lib-cat-icon{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--primary-soft);color:var(--primary);flex:0 0 48px}
-    .lib-cat-icon svg{width:22px;height:22px}
-    .lib-cat-title{font-size:16px;font-weight:800}
-    .lib-cat-count{font-size:12px;color:var(--text-muted);margin-top:2px}
-    .lib-items{display:flex;flex-direction:column;gap:8px}
-    .lib-item-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px;border-radius:11px;color:#cfdae7;font-size:13px;background:#111923;border:1px solid #1b2736}
-    .lib-item-link:hover{background:#172232;border-color:#294058;color:var(--text)}
-    .lib-item-link span{display:flex;align-items:center;gap:8px;min-width:0}
-    .lib-item-link span svg{width:15px;height:15px;color:#81a9c7;flex:0 0 15px}
-
-    .manual-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,.9fr);gap:16px;align-items:start}
-    @media (max-width:1100px){.manual-layout{grid-template-columns:1fr}}
-    .manual-hero{background:linear-gradient(180deg,#172536 0%, #131c27 100%);border:1px solid #223247;border-radius:22px;padding:20px;margin-bottom:16px}
-    .manual-hero-top{display:flex;gap:18px;align-items:flex-start}
-    @media (max-width:700px){.manual-hero-top{flex-direction:column}}
-    .manual-visual{width:170px;min-height:170px;border-radius:20px;background:linear-gradient(180deg,#1f3144,#162333);border:1px solid #2a3f56;display:flex;align-items:center;justify-content:center;color:#7fd2ff;flex:0 0 170px;position:relative;overflow:hidden;padding:10px}
-    .manual-visual .manual-svg{width:100%;height:100%;position:relative;z-index:2}
-    .manual-visual::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%, rgba(57,184,255,.22), transparent 60%)}
-    .manual-cat{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.45px;margin-bottom:10px}
-    .manual-title{font-size:28px;font-weight:900;line-height:1.15;margin-bottom:8px;letter-spacing:-.4px}
-    .manual-desc{font-size:14px;color:#cfdae7;line-height:1.75}
-    .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    @media (max-width:900px){.info-grid{grid-template-columns:1fr}}
-    .info-block{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:16px}
-    .info-block h3{font-size:14px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-    .info-block h3 svg{width:17px;height:17px;color:var(--primary)}
-    .info-block p,.info-block li{font-size:13px;color:#cfdae7;line-height:1.72}
-    .info-block ul,.info-block ol{padding-left:18px;margin:0}
-    .info-block li+li{margin-top:7px}
-    .spec-list{display:flex;flex-direction:column;gap:0}
-    .spec-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed #27364a;font-size:13px}
-    .spec-row:last-child{border-bottom:none}
-    .spec-k{color:var(--text-muted)}
-    .spec-v{color:var(--text);font-weight:600;text-align:right}
-    .pending-box{padding:12px 14px;border-radius:12px;background:rgba(255,191,71,.08);border:1px solid rgba(255,191,71,.18);color:#f6d68f;font-size:13px;line-height:1.65}
-    .step-list{display:flex;flex-direction:column;gap:10px}
-    .step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #263549}
-    .step:last-child{border-bottom:none;padding-bottom:0}
-    .step-n{width:28px;height:28px;border-radius:9px;background:rgba(57,184,255,.12);color:#84d3ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 28px}
-    .step-text{font-size:13px;color:#d2deea;line-height:1.7;padding-top:2px}
-    .diagram-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden}
-    .diagram-head{padding:14px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .diagram-head h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;margin:0}
-    .diagram-head h3 svg{width:17px;height:17px;color:var(--primary)}
-    .diagram-body{padding:14px}
-    .diagram-svg{width:100%;height:auto;display:block;border-radius:14px;background:#0f1720;border:1px solid #223146}
-    .diagram-caption{font-size:11px;color:var(--text-dim);margin-top:10px;line-height:1.6}
-    .diagram-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-    .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#c3d2e1;padding:6px 8px;background:#111a24;border:1px solid #223247;border-radius:999px}
-    .legend-dot{width:10px;height:10px;border-radius:3px}
-    .agenda-group{margin-bottom:16px}
-    .agenda-date{font-size:12px;font-weight:800;color:#9db2c8;margin-bottom:10px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.45px}
-    .agenda-date::after{content:"";height:1px;background:#223144;flex:1}
-    .agenda-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start}
-    .agenda-time{min-width:56px;text-align:center;padding-top:2px}
-    .agenda-time .time{font-size:15px;font-weight:900;color:var(--primary)}
-    .agenda-time .dur{font-size:10px;color:var(--text-dim);margin-top:3px}
-    .agenda-body{flex:1;min-width:0}
-    .agenda-title{font-size:14px;font-weight:800;margin-bottom:4px}
-    .agenda-sub{font-size:12px;color:var(--text-muted);line-height:1.6}
-    .agenda-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-
-    .finance-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-    @media (max-width:900px){.finance-summary{grid-template-columns:1fr}}
-    .money-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;padding:18px}
-    .money-label{font-size:12px;color:var(--text-muted);margin-bottom:8px;font-weight:600}
-    .money-value{font-size:30px;font-weight:900;letter-spacing:-.6px}
-    .money-value.green{color:#7ae7b8}.money-value.amber{color:#ffd57d}.money-value.blue{color:#84d3ff}
-    .money-meta{font-size:11px;color:var(--text-dim);margin-top:8px}
-    .table-wrap{overflow-x:auto}
-    table{width:100%;border-collapse:separate;border-spacing:0;min-width:760px}
-    th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line-soft);font-size:13px;vertical-align:middle}
-    th{font-size:11px;color:#9cadc0;font-weight:800;text-transform:uppercase;letter-spacing:.45px;background:#131b25;position:sticky;top:0}
-    tr:hover td{background:#17202b}
-    td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-
-    .map-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,.9fr);gap:16px;align-items:stretch}
-    @media (max-width:1100px){.map-layout{grid-template-columns:1fr}}
-    .map-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:20px;overflow:hidden;min-width:0}
-    .map-toolbar{padding:14px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .map-toolbar h3{font-size:15px;font-weight:800;margin-bottom:4px}
-    .map-toolbar p{font-size:12px;color:var(--text-muted)}
-    #routeMap{height:520px;width:100%;background:#0f1720}
-    @media (max-width:700px){#routeMap{height:380px}}
-    .map-side{display:flex;flex-direction:column;gap:12px;min-width:0}
-    .route-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .route-stat{padding:14px;background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:16px}
-    .route-stat .k{font-size:11px;color:var(--text-muted);margin-bottom:5px}
-    .route-stat .v{font-size:22px;font-weight:900;letter-spacing:-.4px}
-    .route-stat .s{font-size:11px;color:var(--text-dim);margin-top:5px}
-    .route-list{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:280px}
-    .route-list-head{padding:14px 16px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .route-list-head h3{font-size:14px;font-weight:800}
-    .route-items{overflow:auto;max-height:420px}
-    .route-item{padding:13px 16px;border-bottom:1px solid var(--line-soft);display:flex;gap:12px;align-items:flex-start}
-    .route-item:last-child{border-bottom:none}
-    .route-badge{width:28px;height:28px;border-radius:9px;background:rgba(57,184,255,.12);color:#84d3ff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex:0 0 28px}
-    .route-item .t{font-size:13px;font-weight:700;margin-bottom:3px}
-    .route-item .s{font-size:12px;color:var(--text-muted);line-height:1.55}
-    .route-item .m{font-size:11px;color:#9bd4ff;margin-top:6px}
-    .route-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .route-actions .btn{flex:1}
-
-    .menu-list{display:flex;flex-direction:column;gap:10px}
-    .menu-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all var(--transition);text-align:left;width:100%}
-    .menu-card:hover{background:#18222e;border-color:#32475f}
-    .menu-card .mc-icon{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:0 0 48px}
-    .menu-card .mc-icon svg{width:22px;height:22px}
-    .menu-card .mc-body{flex:1;min-width:0}
-    .menu-card .mc-title{font-size:15px;font-weight:800;margin-bottom:3px}
-    .menu-card .mc-sub{font-size:12px;color:var(--text-muted);line-height:1.45}
-
-    .setting-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-soft)}
-    .setting-row:last-child{border-bottom:none}
-    .setting-title{font-size:14px;font-weight:700;margin-bottom:4px}
-    .setting-desc{font-size:12px;color:var(--text-muted);line-height:1.6}
     .toast-wrap{position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px + var(--safe-bottom));transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:220;pointer-events:none;width:min(560px, calc(100vw - 32px));align-items:center}
     .toast{background:#1f2b39;color:#eef5fb;padding:12px 16px;border-radius:12px;border:1px solid #34475b;box-shadow:0 10px 28px rgba(0,0,0,.35);font-size:13px;font-weight:600;pointer-events:auto;animation:toastIn .2s ease, toastOut .2s ease 2.8s forwards;max-width:100%}
     .toast.success{border-color:rgba(53,211,154,.3);background:#152a22}
     .toast.error{border-color:rgba(255,111,111,.3);background:#2a181a}
     @keyframes toastIn{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
     @keyframes toastOut{to{transform:translateY(10px);opacity:0}}
-
     .fab{position:fixed;right:18px;bottom:calc(var(--nav-h) + 18px + var(--safe-bottom));width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#43c1ff,#1b95de);color:#062235;display:none;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(57,184,255,.35);z-index:45;border:none}
     .fab svg{width:24px;height:24px}
     .fab:active{transform:scale(.96)}
     @media (max-width:1100px){.fab.show{display:inline-flex}}
-
     .hidden{display:none !important}
     .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
     .space-between{justify-content:space-between}
@@ -678,27 +411,14 @@
     .subtle{font-size:12px;color:var(--text-muted)}
     .danger-text{color:#ff9f9f}
     .nowrap{white-space:nowrap}
-
     .leaflet-container{font-family:inherit;background:#0f1720}
     .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#182333;color:#f1f5f9}
     .leaflet-control-zoom a{background:#182333 !important;color:#f1f5f9 !important;border-color:#2a3c52 !important}
     .leaflet-bar a:hover{background:#223144 !important}
-    .route-marker{
-      width:30px;height:30px;border-radius:10px 10px 10px 4px;background:linear-gradient(135deg,#43c1ff,#1a8ad3);color:#062235;
-      display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;border:2px solid #dff4ff;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(-45deg);
-    }
+    .route-marker{width:30px;height:30px;border-radius:10px 10px 10px 4px;background:linear-gradient(135deg,#43c1ff,#1a8ad3);color:#062235;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;border:2px solid #dff4ff;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(-45deg);}
     .route-marker span{transform:rotate(45deg)}
     .route-marker.start{background:linear-gradient(135deg,#57e2ad,#20b67f)}
-
-    @media (max-width:520px){
-      .main{padding:14px 14px calc(var(--nav-h) + 22px + var(--safe-bottom))}
-      .topbar{padding:0 14px}
-      .hero{padding:18px}
-      .hero h1{font-size:26px}
-      .stat-value{font-size:26px}
-      .detail-name{font-size:22px}
-      .manual-title{font-size:24px}
-    }
+    @media (max-width:520px){.main{padding:14px 14px calc(var(--nav-h) + 22px + var(--safe-bottom))}.topbar{padding:0 14px}.hero{padding:18px}.hero h1{font-size:26px}.stat-value{font-size:26px}.detail-name{font-size:22px}.manual-title{font-size:24px}}
   </style>
 </head>
 <body>
@@ -859,7 +579,8 @@
               <div class="list" id="homeRecentList"></div>
             </div>
           </div>
-        </section>
+        </section>
+
         <!-- CLIENTS -->
         <section class="screen" id="screen-clients">
           <div class="section-head">
@@ -1025,7 +746,8 @@
               </div>
             </div>
           </div>
-        </section>
+        </section>
+
         <!-- MORE -->
         <section class="screen" id="screen-more">
           <div class="section-head">
@@ -1349,7 +1071,8 @@
     </div>
   </div>
 
-  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+
   <script>
   /* ==========================================================
      ClimaPro - Gestão Profissional para Técnicos de Ar-Condicionado
@@ -1532,7 +1255,8 @@
       settings: { userName: 'Técnico', companyName: '', businessPhone: '', baseCity: 'São Paulo - SP', baseAddress: '' },
       clients, services, agenda, notes, budgets
     };
-  }
+  }
+
   /* ---------- Storage / State ---------- */
   let db = loadDB();
 
@@ -1602,7 +1326,8 @@
   function genServiceCode(){
     db._seq = Number(db._seq||1000) + 1;
     return 'OS-' + String(db._seq).padStart(4,'0');
-  }
+  }
+
   /* ---------- Navigation ---------- */
   const screens = ['home','clients','client-detail','services','library','library-detail','route','more','notes','agenda','finance','settings'];
   let currentScreen = 'home';
@@ -1816,7 +1541,8 @@
         <div class="empty-text">${escapeHtml(text)}</div>
         ${actionHtml ? `<div style="margin-top:6px">${actionHtml}</div>` : ''}
       </div>`;
-  }
+  }
+
   /* ---------- Home ---------- */
   function renderHome(){
     const today = new Date();
@@ -1901,7 +1627,8 @@
       }).join('');
     }
   }
-  function openAgendaFromHome(id){ openAgendaModal(id); }
+  function openAgendaFromHome(id){ openAgendaModal(id); }
+
   /* ---------- SVG Illustrations (manual images/diagrams) ---------- */
   function manualSVG(kind){
     const k = (kind||'generic').toLowerCase();
@@ -2015,7 +1742,8 @@
       <rect x="78" y="140" width="84" height="16" rx="6" fill="#182536" stroke="#35506a"/>
       <text x="93" y="151" fill="#9cc9e8" font-size="7" font-family="Inter, sans-serif">Guia técnico visual</text>
     `);
-  }
+  }
+
     // Instalação
     {
       id:'inst-split', category:'Instalação de ar-condicionado', name:'Instalação de Split Hi-Wall', icon:'air-vent', imageKind:'split', diagramKind:'split',
@@ -2055,492 +1783,3 @@
       description:'A evaporadora deve ser instalada nivelada, com bom fluxo de ar e dreno com caimento adequado.',
       specs:[['Nivelamento','Essencial para evitar gotejamento'],['Fluxo de ar','Sem obstruções na entrada/saída'],['Dreno','Caimento contínuo e teste com água'],['Afastamentos','Conforme manual do modelo']],
       install:['Fixar placa de montagem nivelada e firme.','Fazer furação com caimento para o lado do dreno.','Conectar dreno antes de fixar totalmente (quando aplicável).','Evitar esmagar tubulação/dreno na curva.','Fixar evaporadora e testar dreno com água.','Vedar passagem para evitar infiltração de ar/água.'],
-      use:['Manter filtros limpos.', 'Orientar cliente sobre sinais de entupimento.'],
-      care:['Higienizar filtros e bandeja periodicamente.','Checar nivelamento se houver gotejamento.'],
-      problems:[['Gotejamento','Desnível, dreno obstruído ou desconectado.'],['Ruído','Peças mal encaixadas, turbina suja, fixação frouxa.']],
-      solutions:['Renivelar, desobstruir e testar dreno.','Revisar encaixes e limpeza interna.'],
-      manualNote:'Consulte o manual para distâncias mínimas e procedimento específico do modelo.'
-    },
-    {
-      id:'inst-tubulacao', category:'Instalação de ar-condicionado', name:'Dimensionamento de tubulação frigorígena', icon:'ruler', imageKind:'split', diagramKind:'split',
-      description:'Diâmetros, comprimento máximo, desnível e carga adicional são definidos pelo fabricante. Tubulação fora de especificação compromete desempenho e vida útil.',
-      specs:[['Diâmetros (líq/sucção)','Pendente de documentação (depende do modelo)'],['Comprimento máximo','Pendente de documentação (manual)'],['Desnível máximo','Pendente de documentação (manual)'],['Carga adicional','Pendente de documentação (manual)']],
-      install:['Consultar etiqueta/manual para diâmetros e limites.','Usar cobre para refrigeração, limpo e desidratado.','Cortar com cortador e remover rebarbas corretamente.','Proteger contra umidade/sujeira durante passagem.','Isolar linhas conforme recomendação.','Minimizar curvas e comprimento sem forçar o tubo.'],
-      use:['Registrar metragem real instalada na OS.'],
-      care:['Evitar amassamentos e atrito com estrutura.','Fixar para reduzir vibração.'],
-      problems:[['Rendimento ruim','Tubulação fora de especificação ou excesso de curvas.'],['Retorno de óleo comprometido','Traçado inadequado em desníveis.']],
-      solutions:['Adequar projeto aos limites do fabricante.','Corrigir traçado e dimensionamento conforme manual.'],
-      manualNote:'Não usar tabela genérica sem validar o manual do modelo. Este item exige consulta ao fabricante.'
-    },
-    {
-      id:'inst-isolamento', category:'Instalação de ar-condicionado', name:'Isolamento térmico', icon:'layers', imageKind:'split', diagramKind:'split',
-      description:'O isolamento evita condensação, perda de capacidade e gotejamentos. Deve ser contínuo, bem vedado e com espessura adequada.',
-      specs:[['Material comum','Espuma elastomérica (elastômero)'],['Aplicação','Linha de sucção e pontos críticos de condensação'],['Espessura','Pendente de documentação (depende do ambiente)'],['Acabamento','Fita/proteção UV quando exposto']],
-      install:['Aplicar sobre tubos limpos e secos.','Garantir continuidade em curvas e emendas.','Vedar juntas para evitar entrada de ar úmido.','Proteger isolamento exposto ao sol/intempéries.'],
-      use:['Inspecionar pontos de emenda e válvulas de serviço.'],
-      care:['Substituir trechos ressecados ou danificados.','Evitar compressão excessiva.'],
-      problems:[['Suor na tubulação','Isolamento ausente, fino ou com falhas.'],['Gotejamento no forro','Falha de vedação no isolamento.']],
-      solutions:['Refazer isolamento com vedação completa.','Corrigir pontos críticos em curvas e conexões.'],
-      manualNote:'Espessura e tipo devem seguir boas práticas e especificação do fabricante/projeto.'
-    },
-    {
-      id:'inst-dreno', category:'Instalação de ar-condicionado', name:'Instalação de dreno', icon:'droplets', imageKind:'pump', diagramKind:'split',
-      description:'O dreno conduz o condensado para descarte adequado. Falhas de caimento e vedação são causas comuns de retorno de água.',
-      specs:[['Tipo','Gravidade (preferencial) ou assistido por bomba'],['Teste','Escoamento com água após instalação'],['Isolamento','Quando houver risco de condensação externa'],['Traçado','Sem sifões/barrigas']],
-      install:['Definir rota com caimento contínuo até o descarte.','Evitar pontos baixos que formem sifão.','Conectar firmemente na saída da evaporadora.','Fixar a mangueira para não movimentar.','Testar despejando água na bandeja.'],
-      use:['Orientar cliente a avisar ao primeiro sinal de gotejamento.'],
-      care:['Incluir limpeza de dreno na manutenção preventiva.'],
-      problems:[['Vazamento','Sem caimento, obstrução, conexão frouxa.'],['Retorno de água','Sifonamento por traçado incorreto.']],
-      solutions:['Corrigir caimento e conexões.','Desobstruir e retestar com água.'],
-      manualNote:'Siga o diâmetro e orientações do manual do equipamento.'
-    },
-    {
-      id:'inst-vacuo', category:'Instalação de ar-condicionado', name:'Vácuo no sistema', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
-      description:'O vácuo remove ar e umidade do sistema antes da liberação do fluido refrigerante. É etapa crítica para desempenho e vida útil do compressor.',
-      specs:[['Ferramentas','Bomba de vácuo, manifold, mangueiras, vacuômetro digital'],['Medição','Em mícrons, preferencialmente com vacuômetro no sistema'],['Teste de estanqueidade','Antes do vácuo, conforme procedimento técnico'],['Meta de vácuo','Pendente de documentação (seguir fabricante/procedimento)']],
-      install:['Confirmar estanqueidade antes de evacuar.','Conectar vacuômetro o mais próximo possível do sistema.','Retirar núcleos de válvula quando o procedimento permitir.','Evacuar até o nível recomendado pelo fabricante.','Realizar teste de subida (holding test).','Se houver subida anormal, investigar vazamento/umidade e repetir.','Isolar e abrir válvulas/liberar fluido conforme manual.'],
-      use:['Registrar vácuo atingido e resultado do teste de subida na OS.'],
-      care:['Trocar óleo da bomba de vácuo conforme uso.','Usar mangueiras/conexões em bom estado.'],
-      problems:[['Vácuo não desce','Vazamento, umidade, óleo contaminado, mangueiras ruins.'],['Vácuo sobe no teste','Vazamento ou umidade residual.']],
-      solutions:['Verificar conexões e estanqueidade.','Trocar óleo da bomba e revisar mangueiras.','Aumentar tempo de evacuação quando houver umidade (avaliação técnica).'],
-      manualNote:'O valor alvo de mícron e tempo de hold devem seguir o manual/ferramenta e boas práticas do setor.'
-    },
-    // Ferramentas
-    {
-      id:'tool-bomba-vacuo', category:'Ferramentas e equipamentos', name:'Bomba de vácuo', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
-      description:'Equipamento usado para remover ar e umidade do sistema frigorífico antes da carga/liberação de fluido refrigerante.',
-      specs:[['Função','Evacuação do sistema'],['Parâmetros','Vazão (CFM/m³/h), estágios, vácuo final'],['Acessórios','Óleo, mangueiras, vacuômetro'],['Valores típicos','Pendente de documentação (varia por modelo)']],
-      install:['Verificar nível e condição do óleo antes do uso.','Conectar mangueiras curtas e em bom estado.','Usar vacuômetro para medir o vácuo real.'],
-      use:['Ligar a bomba antes de abrir para o sistema (conforme procedimento).','Evacuar até o nível recomendado e fazer teste de subida.','Isolar o sistema antes de desligar a bomba.'],
-      care:['Trocar óleo regularmente.','Armazenar com tampas fechadas.','Evitar sugar líquidos/refrigerante para a bomba.'],
-      problems:[['Não atinge vácuo profundo','Óleo contaminado, vazamento, mangueiras ruins.'],['Retorno de óleo','Desligamento sem isolar.']],
-      solutions:['Substituir óleo e revisar conexões.','Isolar antes de desligar.'],
-      manualNote:'Consulte o manual do modelo para vazão, óleo recomendado e manutenção.'
-    },
-    {
-      id:'tool-manifold', category:'Ferramentas e equipamentos', name:'Manifold', icon:'gauge-circle', imageKind:'vacuo', diagramKind:'vacuo',
-      description:'Conjunto de manômetros e válvulas para medir pressões, pressurizar, evacuar e auxiliar na carga/recuperação de refrigerante.',
-      specs:[['Função','Medição e controle de acesso ao sistema'],['Tipos','Analógico ou digital'],['Compatibilidade','Depende do gás e conexões'],['Classe/precisão','Pendente de documentação (varia por modelo)']],
-      install:['Confirmar compatibilidade com o fluido refrigerante.','Inspecionar mangueiras, gaxetas e engates.'],
-      use:['Manter válvulas fechadas ao conectar.','Purgar mangueiras quando o procedimento exigir.','Não misturar gases sem descontaminação adequada.'],
-      care:['Guardar com tampas nas conexões.','Calibrar/substituir se houver leituras inconsistentes.'],
-      problems:[['Leitura errada','Manômetro descalibrado ou vazamento.'],['Vazamento na conexão','Gaxeta danificada ou engate frouxo.']],
-      solutions:['Trocar gaxetas e revisar conexões.','Substituir/calibrar manômetros.'],
-      manualNote:'Verifique compatibilidade de pressão (especialmente para R410A) e conexões no manual do fabricante.'
-    },
-    {
-      id:'tool-vacuometro', category:'Ferramentas e equipamentos', name:'Vacuômetro digital', icon:'activity', imageKind:'vacuo', diagramKind:'vacuo',
-      description:'Instrumento que mede vácuo profundo em mícrons, permitindo validar evacuação e teste de subida (holding test).',
-      specs:[['Função','Medição de vácuo profundo'],['Unidade','Mícrons'],['Faixa/precisão','Pendente de documentação (varia por modelo)'],['Sensor','Sensível a óleo/umidade']],
-      install:['Conectar diretamente na linha de serviço quando possível.','Evitar mangueiras longas/ruins que afetem a leitura.'],
-      use:['Acompanhar queda de mícrons durante evacuação.','Isolar o sistema e observar estabilidade.'],
-      care:['Manter sensor limpo e protegido.','Não expor a pressão acima do limite do instrumento.'],
-      problems:[['Leitura travada/instável','Sensor contaminado por óleo/umidade.'],['Não liga','Bateria fraca ou dano interno.']],
-      solutions:['Limpar sensor conforme manual.','Substituir bateria e verificar conexões.'],
-      manualNote:'Siga o procedimento de limpeza e faixa de operação do fabricante do vacuômetro.'
-    },
-    {
-      id:'tool-recolhedora', category:'Ferramentas e equipamentos', name:'Recolhedora de gás', icon:'cylinder', imageKind:'vacuo', diagramKind:'vacuo',
-      description:'Máquina para recuperar fluido refrigerante do sistema para cilindro adequado, permitindo manutenção segura.',
-      specs:[['Função','Recuperação/remoção de refrigerante'],['Compatibilidade','Depende do modelo e do gás'],['Cilindro','Apropriado, identificado e dentro do limite'],['Taxa de recuperação','Pendente de documentação (varia por modelo)']],
-      install:['Verificar compatibilidade com o gás e estado das mangueiras.','Conectar manifold, recolhedora e cilindro conforme manual.'],
-      use:['Purgar ar das mangueiras conforme procedimento.','Recuperar para cilindro adequado, respeitando limite de enchimento.','Registrar quantidade recuperada quando aplicável.'],
-      care:['Limpar filtro de entrada e manter manutenção em dia.','Não misturar gases no mesmo cilindro.'],
-      problems:[['Recuperação lenta','Filtro sujo, alta temperatura, restrição.'],['Desliga por alta pressão','Cilindro quente/cheio ou bloqueio.']],
-      solutions:['Limpar filtro, revisar conexões e condições do cilindro.','Usar cilindro adequado e observar limite de peso.'],
-      manualNote:'Siga as normas de segurança e o manual do equipamento para o gás utilizado.'
-    },
-    {
-      id:'tool-flangeador', category:'Ferramentas e equipamentos', name:'Flangeador', icon:'disc', imageKind:'eletric', diagramKind:'eletric',
-      description:'Ferramenta para conformar a extremidade do tubo de cobre (flare), garantindo assentamento correto na conexão.',
-      specs:[['Função','Conformação de flare'],['Medidas comuns','1/4", 3/8", 1/2", 5/8", 3/4" (varia)'],['Tipo','Excêntrico ou convencional'],['Requisito','Flare uniforme, sem trincas']],
-      install:['Cortar o tubo com cortador apropriado.','Escarear e remover rebarbas sem deixar resíduos.'],
-      use:['Posicionar o tubo na altura correta na matriz.','Conformar o flare de forma uniforme.','Não aplicar óleo na superfície do flare (boas práticas).'],
-      care:['Manter ferramenta limpa e sem folgas.','Guardar em estojo.'],
-      problems:[['Flare trincado','Altura errada ou ferramenta desgastada.'],['Vazamento na conexão','Flare irregular, sujo ou mal apertado.']],
-      solutions:['Refazer o flare corretamente.','Limpar assentamento e aplicar torque adequado.'],
-      manualNote:'Consulte o manual da ferramenta para ajuste de altura e medidas suportadas.'
-    },
-    {
-      id:'tool-cortador', category:'Ferramentas e equipamentos', name:'Cortador de tubos', icon:'scissors', imageKind:'eletric', diagramKind:'eletric',
-      description:'Ferramenta para cortar tubos de cobre de forma limpa e perpendicular, facilitando um bom flangeamento.',
-      specs:[['Função','Corte de tubo de cobre'],['Capacidade','Depende do modelo'],['Resultado esperado','Corte limpo e perpendicular'],['Lâmina','Substituível (conforme modelo)']],
-      install:['Ajustar a lâmina ao tubo sem apertar excessivamente.'],
-      use:['Girar o cortador e apertar gradualmente a cada volta.','Escarear/remover rebarbas após o corte.'],
-      care:['Substituir lâmina quando desgastada.','Manter roletes limpos.'],
-      problems:[['Tubo ovalizado','Aperto excessivo durante o corte.'],['Corte irregular','Lâmina gasta ou avanço desigual.']],
-      solutions:['Apertar aos poucos e trocar lâmina quando necessário.','Refazer corte se o tubo deformar.'],
-      manualNote:'Verifique a faixa de diâmetros suportada no manual do modelo.'
-    },
-    {
-      id:'tool-alicate-amperimetro', category:'Ferramentas e equipamentos', name:'Alicate amperímetro', icon:'zap', imageKind:'eletric', diagramKind:'eletric',
-      description:'Instrumento para medição de corrente, tensão e outras grandezas elétricas. Essencial para diagnóstico seguro em climatização.',
-      specs:[['Função','Medição elétrica (A, V, Ω etc.)'],['Tipo','True RMS recomendado para inverter'],['Segurança','Categoria CAT conforme aplicação'],['Faixas','Pendente de documentação (varia por modelo)']],
-      install:['Inspecionar pontas de prova e estado do instrumento.'],
-      use:['Selecionar escala correta antes de medir.','Medir corrente em um condutor por vez.','Usar EPI e práticas de segurança elétrica.'],
-      care:['Trocar bateria e manter cabos em bom estado.','Não medir além da faixa especificada.'],
-      problems:[['Leitura incorreta','Escala errada ou instrumento inadequado para carga inverter.'],['Sem leitura','Bateria/fusível interno.']],
-      solutions:['Ajustar escala/modo correto.','Revisar fusível/bateria conforme manual.'],
-      manualNote:'Consulte o manual para categoria de segurança (CAT), faixas e proteção.'
-    },
-    {
-      id:'tool-detector-vazamento', category:'Ferramentas e equipamentos', name:'Detector de vazamento', icon:'radar', imageKind:'eletric', diagramKind:'eletric',
-      description:'Equipamento para localizar vazamentos de fluido refrigerante em conexões, válvulas e tubulações.',
-      specs:[['Função','Detecção de vazamento de refrigerante'],['Tipos','Eletrônico, ultrassom, fluorescente'],['Sensibilidade','Pendente de documentação (varia por modelo)'],['Compatibilidade','Verificar gases suportados']],
-      install:['Calibrar/aquecer o sensor conforme instrução do fabricante.'],
-      use:['Varrer lentamente as áreas de conexão e pontos suspeitos.','Confirmar com segundo método quando necessário.'],
-      care:['Substituir sensor quando indicado.','Armazenar protegido de contaminantes.'],
-      problems:[['Falso positivo','Contaminação, detergentes ou ambiente saturado.'],['Não detecta','Sensor vencido, sensibilidade baixa, varredura rápida.']],
-      solutions:['Limpar área, recalibrar e refazer varredura lenta.','Confirmar com teste de estanqueidade por pressão controlada.'],
-      manualNote:'Sempre seguir o manual do detector e procedimentos seguros de teste de estanqueidade.'
-    },
-
-    // Componentes e pe?as
-    {
-      id:'comp-capacitores', category:'Componentes e pe?as', name:'Capacitores', icon:'battery-charging', imageKind:'eletric', diagramKind:'eletric',
-      description:'Capacitores armazenam e liberam energia para auxiliar partida e/ou opera??o de motores (compressor e ventiladores). Devem ser substitu?dos por equivalente de mesma capacit?ncia e tens?o adequada.',
-      specs:[['Fun??o','Partida/opera??o de motores'],['Tipos comuns','Partida e permanente (run)'],['Capacit?ncia (?F)','Conforme equipamento/pe?a original'],['Tens?o (V)','Conforme equipamento/pe?a original'],['Teste','Com capac?metro']],
-      install:['Desligar energia e descarregar o capacitor com seguran?a.','Registrar a fia??o/terminais antes de remover (foto ajuda).','Instalar capacitor com mesma capacit?ncia e tens?o igual/superior conforme especifica??o.','Fixar adequadamente para evitar vibra??o.'],
-      use:['Usar apenas capacitor adequado ao motor/circuito.','Conferir aperto dos terminais.'],
-      care:['Inspecionar estufamento, vazamento ou aquecimento.','Manter conex?es limpas e firmes.'],
-      problems:[['Motor n?o parte','Capacitor aberto/perda de capacit?ncia.'],['Aquecimento/ru?do','Capacitor fora de especifica??o ou motor com problema.']],
-      solutions:['Medir capacit?ncia com capac?metro.','Substituir por pe?a equivalente e verificar causa (ventila??o/motor).'],
-      manualNote:'Capacit?ncia e tens?o exatas devem ser obtidas da pe?a original ou manual do equipamento.'
-    },
-    {
-      id:'comp-sensores', category:'Componentes e pe?as', name:'Sensores (temperatura/NTC)', icon:'thermometer', imageKind:'eletric', diagramKind:'eletric',
-      description:'Sensores monitoram temperatura (ambiente, serpentina, descarga etc.) e enviam sinal ? placa eletr?nica. Falhas podem causar erros e mau funcionamento.',
-      specs:[['Fun??o','Leitura de temperatura/condi??o'],['Tipos comuns','NTC (10k/20k/50k etc.) ? depende do modelo'],['Curva resist?ncia x temperatura','Pendente de documenta??o (espec?fica por fabricante)'],['Localiza??o','Ambiente, serpentina, descarga etc.']],
-      install:['Desenergizar o equipamento.','Instalar no mesmo ponto/encaixe original.','Garantir bom contato t?rmico quando aplic?vel.','Conectar plug/terminal corretamente na placa.'],
-      use:['Evitar dobrar excessivamente o bulbo/cabo.','Manter sensor fixo no alojamento correto.'],
-      care:['Inspecionar oxida??o em conectores.','Verificar isolamento do cabo.'],
-      problems:[['Erro de sensor','Sensor aberto/curto, mau contato, leitura fora da faixa.'],['Ciclo irregular','Sensor mal posicionado ou fora de especifica??o.']],
-      solutions:['Medir resist?ncia e comparar com tabela do fabricante.','Revisar conector/posicionamento e substituir se necess?rio.'],
-      manualNote:'A curva de resist?ncia (k? x ?C) varia por fabricante/modelo. Consulte o manual de servi?o.'
-    },
-    {
-      id:'comp-placas', category:'Componentes e pe?as', name:'Placas eletr?nicas', icon:'cpu', imageKind:'eletric', diagramKind:'eletric',
-      description:'A placa eletr?nica comanda o funcionamento do equipamento (sensores, motores, compressor, comunica??o). Diagn?stico deve ser feito com refer?ncia no manual.',
-      specs:[['Fun??o','Controle e comando do sistema'],['Tipos','Placa evaporadora, condensadora, inversora'],['Tens?o de alimenta??o','Conforme modelo'],['Compatibilidade','Espec?fica por modelo/vers?o']],
-      install:['Desenergizar e aguardar descarga de capacitores (especialmente inverter).','Confirmar c?digo/vers?o exata da placa compat?vel.','Transferir conex?es uma a uma (fotos/etiquetas ajudam).','Verificar isola??o e fixa??o para evitar curto/vibra??o.'],
-      use:['Corrigir a causa da falha antes de trocar (curto, surto, umidade).','Proteger contra surtos quando indicado.'],
-      care:['Manter placa seca e limpa.','Verificar conectores frouxos e sinais de queimado.'],
-      problems:[['N?o liga','Fus?vel, alimenta??o, fonte da placa.'],['Comandos err?ticos','Mau contato, umidade, dano em componentes.']],
-      solutions:['Conferir alimenta??o/entradas e sa?das conforme esquema.','Inspecionar trilhas e conectores; substituir por pe?a compat?vel.'],
-      manualNote:'Nunca substituir por placa "parecida" sem confirmar compatibilidade. Consulte manual/part number.'
-    },
-    {
-      id:'comp-compressores', category:'Componentes e pe?as', name:'Compressores', icon:'cog', imageKind:'eletric', diagramKind:'split',
-      description:'O compressor bombeia o fluido refrigerante no ciclo. Substitui??o exige procedimentos corretos de limpeza, v?cuo e carga, al?m de corre??o da causa raiz.',
-      specs:[['Fun??o','Compress?o do fluido refrigerante'],['Tipos','Rotativo, scroll, alternativo, inverter (varia)'],['Fluido/?leo','Conforme fabricante/modelo'],['Dados el?tricos','Pendente de documenta??o (modelo espec?fico)']],
-      install:['Confirmar diagn?stico (n?o condenar sem testes).','Recuperar fluido e retirar compressor com seguran?a.','Corrigir causa da falha (contamina??o, el?trica, retorno de l?quido).','Seguir procedimento de brasagem (com prote??o de nitrog?nio quando aplic?vel).','Trocar filtro secador e avaliar limpeza do sistema.','Evacuar corretamente e carregar fluido conforme especifica??o.'],
-      use:['Operar dentro das condi??es especificadas.','Monitorar corrente e press?es na partida.'],
-      care:['Manter sistema limpo, seco e estanque.','Garantir ventila??o adequada da condensadora.'],
-      problems:[['N?o parte','El?trica, capacitor, placa, prote??o t?rmica, travamento.'],['Baixa efici?ncia','Desgaste interno, carga incorreta, restri??o.']],
-      solutions:['Realizar testes el?tricos e de press?o antes da troca.','Ap?s troca, garantir v?cuo profundo e carga correta.'],
-      manualNote:'Modelo, ?leo e fluidos s?o espec?ficos. Consulte a etiqueta e o manual do fabricante.'
-    },
-    {
-      id:'comp-valvulas', category:'Componentes e pe?as', name:'V?lvulas de servi?o', icon:'circle-dot', imageKind:'split', diagramKind:'split',
-      description:'V?lvulas de servi?o (Schrader/servi?o na condensadora) permitem acesso ao sistema para medi??o, v?cuo e carga. Devem ser estanques e protegidas.',
-      specs:[['Fun??o','Acesso ao circuito frigor?geno'],['Tipos comuns','Schrader, v?lvulas de servi?o 2/3 vias'],['Tamanhos','Conforme linha/equipamento'],['Veda??o','Tampas e n?cleos em bom estado']],
-      install:['Manter tampas de prote??o sempre instaladas.','Usar ferramenta adequada para n?cleo Schrader.','Conferir estanqueidade ap?s interven??o.'],
-      use:['Conectar mangueiras com cuidado para n?o danificar o n?cleo.','Fechar corretamente ap?s procedimentos.'],
-      care:['Substituir n?cleos/gaxetas danificados.','Evitar sujeira na porta de servi?o.'],
-      problems:[['Vazamento na v?lvula','N?cleo defeituoso, tampa sem veda??o, assento danificado.'],['Dificuldade de acesso','Obstru??o ou v?lvula travada.']],
-      solutions:['Trocar n?cleo Schrader e testar com detector/espuma.','Usar tampa com veda??o adequada.'],
-      manualNote:'Tipos e posi??es variam por modelo. Consulte o manual do equipamento.'
-    },
-    {
-      id:'comp-tubulacoes', category:'Componentes e pe?as', name:'Tubula??es de cobre', icon:'minus', imageKind:'split', diagramKind:'split',
-      description:'Tubos de cobre conduzem o fluido refrigerante entre evaporadora e condensadora. Devem ser pr?prios para refrigera??o e instalados sem contamina??o.',
-      specs:[['Material','Cobre para refrigera??o'],['Di?metros','Definidos pelo fabricante do equipamento'],['Estado','Limpo, desidratado, sem amassados'],['Isolamento','Necess?rio conforme linha/aplica??o']],
-      install:['Selecionar bitolas conforme manual do equipamento.','Cortar, escarear e proteger contra sujeira/umidade.','Evitar amassamentos e vibra??o por contato com estruturas.','Isolar corretamente.'],
-      use:['Respeitar limites de comprimento e desn?vel do fabricante.'],
-      care:['Inspecionar pontos de atrito e corros?o.','Manter fixa??o adequada.'],
-      problems:[['Vazamento','Furo por atrito, flare mal feito, corros?o.'],['Restri??o','Amassamento ou dobra excessiva.']],
-      solutions:['Corrigir trecho danificado e refazer conex?es.','Rever suporte e prote??o mec?nica.'],
-      manualNote:'Di?metros e limites devem seguir o manual do modelo espec?fico.'
-    },
-    {
-      id:'comp-conexoes', category:'Componentes e pe?as', name:'Conex?es e flare', icon:'link', imageKind:'eletric', diagramKind:'eletric',
-      description:'Conex?es unem trechos de tubula??o e equipamentos. A qualidade do flange (flare) e o torque correto s?o fundamentais para evitar vazamentos.',
-      specs:[['Tipos comuns','Flare, solda, porca, uni?o'],['Medidas','Compat?veis com a tubula??o'],['Torque','Pendente de documenta??o (conforme fabricante/bitola)'],['Veda??o','Assentamento limpo e sem danos']],
-      install:['Usar porcas e flanges em bom estado.','Fazer flare uniforme e sem trincas.','Apertar com torque recomendado pelo fabricante.','Testar estanqueidade ap?s montagem.'],
-      use:['Evitar reapertos excessivos que deformem o flare.'],
-      care:['Proteger roscas e superf?cies de assentamento.','Substituir pe?as danificadas.'],
-      problems:[['Vazamento no flare','Flare trincado, sujo, torque inadequado.'],['Porca espanada','Ferramenta incorreta ou desalinhamento.']],
-      solutions:['Refazer flare e usar chave adequada (preferencialmente torqu?metro).','Substituir porca/conex?o danificada.'],
-      manualNote:'Valores de torque variam por bitola e fabricante. Consulte o manual.'
-    },
-    {
-      id:'comp-isolamentos', category:'Componentes e pe?as', name:'Isolamentos t?rmicos', icon:'layers', imageKind:'split', diagramKind:'split',
-      description:'Isolamentos t?rmicos para linhas frigor?ficas e drenos reduzem troca de calor e evitam condensa??o. Escolha conforme di?metro e aplica??o.',
-      specs:[['Material comum','Elast?mero expandido'],['Formato','Tubo esponjoso, fita, manta'],['Di?metros','Compat?veis com a tubula??o'],['Espessura','Pendente de documenta??o (depende do projeto/ambiente)']],
-      install:['Aplicar sobre tubula??o limpa e seca.','Vedar juntas e emendas completamente.','Proteger contra UV quando instalado externamente.'],
-      use:['Cobrir toda a extens?o necess?ria, incluindo conex?es cr?ticas.'],
-      care:['Substituir trechos ressecados ou abertos.','Verificar ap?s manuten??es.'],
-      problems:[['Condensa??o externa','Emendas abertas, espessura insuficiente.'],['Degrada??o','Exposi??o ao sol sem prote??o.']],
-      solutions:['Revedar com fita adequada e complementar isolamento.','Aplicar prote??o UV/pintura compat?vel quando indicado.'],
-      manualNote:'Escolha espessura e tipo conforme recomenda??o do fabricante e condi??es do local.'
-    }
-  ];
-
-  /* ---------- Library UI ---------- */
-  function getLibraryCategories(){
-    const cats = [];
-    LIBRARY.forEach(item => { if(!cats.includes(item.category)) cats.push(item.category); });
-    return cats;
-  }
-
-  function renderLibrary(){
-    const q = (document.getElementById('librarySearch').value || '').toLowerCase().trim();
-    const container = document.getElementById('libraryContent');
-    const cats = getLibraryCategories();
-
-    if(q){
-      const results = LIBRARY.filter(it => {
-        const blob = `${it.name} ${it.category} ${it.description} ${it.install.join(' ')} ${it.problems.map(p=>p.join(' ')).join(' ')}`.toLowerCase();
-        return blob.includes(q);
-      });
-      if(!results.length){
-        container.innerHTML = `<div class="panel">${emptyState('search','Nenhum item encontrado','Tente buscar por "bomba", "v?cuo", "split", "capacitor" etc.')}</div>`;
-        refreshIcons();
-        return;
-      }
-      container.innerHTML = `
-        <div class="panel">
-          <div class="list">
-            ${results.map(it => `
-              <div class="list-item clickable" onclick="openLibraryItem('${it.id}')">
-                <div class="li-icon"><i data-lucide="${it.icon || 'book-open'}"></i></div>
-                <div class="li-body">
-                  <div class="li-title">${escapeHtml(it.name)}</div>
-                  <div class="li-sub">${escapeHtml(it.category)}</div>
-                </div>
-                <div class="li-meta"><span class="chevron"><i data-lucide="chevron-right"></i></span></div>
-              </div>`).join('')}
-          </div>
-        </div>`;
-      refreshIcons();
-      return;
-    }
-
-    container.innerHTML = `
-      <div class="lib-cats">
-        ${cats.map(cat => {
-          const items = LIBRARY.filter(i => i.category === cat);
-          return `
-            <div class="lib-cat">
-              <div class="lib-cat-head">
-                <div class="lib-cat-icon"><i data-lucide="${iconForCategory(cat)}"></i></div>
-                <div>
-                  <div class="lib-cat-title">${escapeHtml(cat)}</div>
-                  <div class="lib-cat-count">${items.length} itens com guia visual</div>
-                </div>
-              </div>
-              <div class="lib-items">
-                ${items.map(it => `
-                  <button class="lib-item-link" onclick="openLibraryItem('${it.id}')">
-                    <span><i data-lucide="${it.icon || 'file-text'}"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(it.name)}</span></span>
-                    <i data-lucide="chevron-right" style="width:16px;height:16px;color:#71839a;flex:0 0 16px"></i>
-                  </button>
-                `).join('')}
-              </div>
-            </div>`;
-        }).join('')}
-      </div>`;
-    refreshIcons();
-  }
-
-  function openLibraryItem(id){
-    currentLibraryItemId = id;
-    showScreen('library-detail');
-  }
-
-  function diagramFor(kind){
-    // reuse manualSVG for consistent visuals; wrap in larger frame
-    return manualSVG(kind).replace('viewBox="0 0 240 180"', 'viewBox="0 0 240 180"');
-  }
-
-  function renderLibraryDetail(){
-    const it = LIBRARY.find(x => x.id === currentLibraryItemId);
-    const el = document.getElementById('libraryDetailContent');
-    if(!it){
-      el.innerHTML = `<div class="panel">${emptyState('book-x','Item n?o encontrado','O item selecionado n?o est? dispon?vel.')}</div>`;
-      refreshIcons();
-      return;
-    }
-    const related = LIBRARY.filter(x => x.category === it.category && x.id !== it.id).slice(0,6);
-    el.innerHTML = `
-      <div class="manual-layout">
-        <div>
-          <div class="manual-hero">
-            <div class="manual-hero-top">
-              <div class="manual-visual">${manualSVG(it.imageKind || it.diagramKind || 'generic')}</div>
-              <div style="flex:1;min-width:0">
-                <div class="manual-cat"><i data-lucide="${iconForCategory(it.category)}" style="width:14px;height:14px"></i>${escapeHtml(it.category)}</div>
-                <div class="manual-title">${escapeHtml(it.name)}</div>
-                <p class="manual-desc">${escapeHtml(it.description)}</p>
-                <div class="chips" style="margin-top:14px">
-                  <span class="chip"><i data-lucide="image"></i>Guia visual</span>
-                  <span class="chip"><i data-lucide="shield-check"></i>Seguir manual do fabricante</span>
-                  <span class="chip"><i data-lucide="list-checks"></i>Checklist de campo</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="info-grid">
-            <div class="info-block">
-              <h3><i data-lucide="list-checks"></i>Especifica??es / dados</h3>
-              <div class="spec-list">
-                ${it.specs.map(([k,v]) => `
-                  <div class="spec-row">
-                    <div class="spec-k">${escapeHtml(k)}</div>
-                    <div class="spec-v">${escapeHtml(v)}</div>
-                  </div>`).join('')}
-              </div>
-            </div>
-
-            <div class="info-block">
-              <h3><i data-lucide="hard-hat"></i>Passo a passo (instala??o/aplica??o)</h3>
-              <div class="step-list">
-                ${it.install.map((s, i) => `
-                  <div class="step">
-                    <div class="step-n">${i+1}</div>
-                    <div class="step-text">${escapeHtml(s)}</div>
-                  </div>`).join('')}
-              </div>
-            </div>
-
-            <div class="info-block">
-              <h3><i data-lucide="circle-play"></i>Modo de utiliza??o</h3>
-              <ul>${it.use.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
-            </div>
-
-            <div class="info-block">
-              <h3><i data-lucide="shield-alert"></i>Cuidados importantes</h3>
-              <ul>${it.care.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
-            </div>
-
-            <div class="info-block">
-              <h3><i data-lucide="triangle-alert"></i>Problemas comuns</h3>
-              <div class="spec-list">
-                ${it.problems.map(([p,c]) => `
-                  <div style="padding:10px 0;border-bottom:1px dashed #263244">
-                    <div style="font-weight:700;color:#f1f5f9;font-size:13px;margin-bottom:4px">${escapeHtml(p)}</div>
-                    <div style="font-size:12px;color:#c2cfdb;line-height:1.65">${escapeHtml(c)}</div>
-                  </div>`).join('')}
-              </div>
-            </div>
-
-            <div class="info-block">
-              <h3><i data-lucide="wrench"></i>Solu??es recomendadas</h3>
-              <ul>${it.solutions.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
-            </div>
-          </div>
-
-          <div class="section" style="margin-top:14px">
-            <div class="info-block">
-              <h3><i data-lucide="file-text"></i>Manual / documenta??o</h3>
-              <div class="pending-box">
-                <strong>Refer?ncia t?cnica (verificar modelo):</strong><br>
-                ${escapeHtml(it.manualNote || 'Consulte o manual oficial do fabricante para o modelo exato.')}
-              </div>
-              <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
-                <button class="btn btn-secondary btn-sm" onclick="copyManualSummary('${it.id}')"><i data-lucide="copy"></i>Copiar resumo</button>
-                <button class="btn btn-ghost btn-sm" onclick="createNoteFromLibrary('${it.id}')"><i data-lucide="notebook-pen"></i>Criar anota??o</button>
-                <button class="btn btn-ghost btn-sm" onclick="window.print()"><i data-lucide="printer"></i>Imprimir / PDF</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <div class="diagram-card">
-            <div class="diagram-head">
-              <h3><i data-lucide="image"></i>Diagrama visual</h3>
-              <span class="pill blue">Ilustrativo</span>
-            </div>
-            <div class="diagram-body">
-              ${manualSVG(it.diagramKind || it.imageKind || 'generic')}
-              <div class="diagram-caption">Ilustra??o de refer?ncia para apoio em campo. Confirme medidas, liga??es e procedimentos no manual do fabricante do modelo espec?fico.</div>
-              <div class="diagram-legend">
-                <span class="legend-item"><span class="legend-dot" style="background:#43c1ff"></span>Componente/linha</span>
-                <span class="legend-item"><span class="legend-dot" style="background:#57e2ad"></span>Fluxo/sa?da</span>
-                <span class="legend-item"><span class="legend-dot" style="background:#ffbf47"></span>Aten??o/medi??o</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="diagram-card">
-            <div class="diagram-head">
-              <h3><i data-lucide="clipboard-check"></i>Checklist r?pido</h3>
-            </div>
-            <div class="diagram-body">
-              <div class="step-list">
-                ${it.install.slice(0,5).map((s,i)=>`
-                  <div class="step" style="padding:8px 0">
-                    <div class="step-n" style="background:rgba(53,211,154,.12);color:#7ce8be">${i+1}</div>
-                    <div class="step-text" style="font-size:12px">${escapeHtml(s)}</div>
-                  </div>`).join('')}
-              </div>
-            </div>
-          </div>
-
-          ${related.length ? `
-          <div class="panel">
-            <div class="panel-pad" style="padding-bottom:10px">
-              <div style="font-size:14px;font-weight:800;margin-bottom:4px">Itens relacionados</div>
-              <div class="subtle">Mais conte?dos desta categoria</div>
-            </div>
-            <div class="list">
-              ${related.map(r => `
-                <div class="list-item clickable" onclick="openLibraryItem('${r.id}')">
-                  <div class="li-icon gray"><i data-lucide="${r.icon || 'book-open'}"></i></div>
-                  <div class="li-body">
-                    <div class="li-title">${escapeHtml(r.name)}</div>
-                    <div class="li-sub">${escapeHtml(r.category)}</div>
-                  </div>
-                  <div class="li-meta"><span class="chevron"><i data-lucide="chevron-right"></i></span></div>
-                </div>`).join('')}
-            </div>
-          </div>` : ''}
-        </div>
-      </div>
-    `;
-    refreshIcons();
-  }
-
-  function copyManualSummary(id){
-    const it = LIBRARY.find(x=>x.id===id);
-    if(!it) return;
-    const text = [
-      `${it.name} (${it.category})`,
-      '',
-      it.description,
-      '',
-      'Passos principais:',
-      ...it.install.slice(0,6).map((x,i)=>`${i+1}. ${x}`),
-      '',
-      'Cuidados:',
-      ...it.care.map(x=>'- '+x),
-      '',
-      'Problemas comuns:',
-      ...it.problems.map(p=>`- ${p[0]}: ${p[1]}`)
-    ].join('\n');
-    navigator.clipboard?.writeText(text).then(()=>showToast('Resumo copiado.', 'success')).catch(()=>{
-      const ta = document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Resumo copiado.', 'success');
-    });
-  }
-
-  function createNoteFromLibrary(id){
-    const it = LIBRARY.find(x=>x.id===id);
-    if(!it) return;
-    openNoteModal(null, null, {
-      title: `Refer?ncia: ${it.name}`,
-      category: 'Instala??o',
-      body: `${it.description}\n\nPassos principais:\n- ${it.install.slice(0,5).join('\n- ')}\n\nPontos de aten??o:\n- ${it.care.join('\n- ')}\n\nObserva??o: ${it.manualNote || 'Consultar manual do fabricante.'}`
-    });
-  }
