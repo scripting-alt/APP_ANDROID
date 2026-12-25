@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <!-- lucide CDN removido: ícones inline para funcionar offline -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <style>
@@ -79,10 +78,9 @@
       width:38px;height:38px;border-radius:12px;flex:0 0 38px;background:linear-gradient(135deg,#44c2ff 0%,#1688d8 100%);
       display:flex;align-items:center;justify-content:center;color:#062133;box-shadow:0 8px 20px rgba(57,184,255,.28);
     }
-    .brand-mark svg,.brand-mark i{width:20px;height:20px;display:block}
+    .brand-mark svg{width:20px;height:20px}
     .lucide-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle;flex:0 0 auto}
     .lucide-icon svg{width:20px;height:20px;display:block}
-    /* size overrides for contexts */
     .stat-icon .lucide-icon svg,.stat-icon svg{width:24px;height:24px}
     .qb-icon .lucide-icon svg,.qb-icon svg{width:22px;height:22px}
     .li-icon .lucide-icon svg,.li-icon svg{width:20px;height:20px}
@@ -111,7 +109,7 @@
     }
     .icon-btn:hover{background:var(--bg-elev-2);color:var(--text)}
     .icon-btn:active{transform:scale(.96)}
-    .icon-btn svg,.icon-btn i{width:20px;height:20px;display:flex;align-items:center;justify-content:center}
+    .icon-btn svg{width:20px;height:20px}
     .icon-btn.primary{background:var(--primary-soft);color:var(--primary);border-color:rgba(57,184,255,.18)}
     .badge-dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 2px #101923}
 
@@ -123,7 +121,7 @@
       width:58px;min-height:58px;border-radius:16px;color:#8295a9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:700;
       border:1px solid transparent;transition:all var(--transition);
     }
-    .rail-btn svg,.rail-btn i{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+    .rail-btn svg{width:22px;height:22px}
     .rail-btn:hover{background:#17212d;color:var(--text)}
     .rail-btn.active{background:rgba(57,184,255,.10);color:var(--primary);border-color:rgba(57,184,255,.14)}
     @media (min-width:1100px){ .side-rail{display:flex;} .bottom-nav{display:none !important;} .main{padding-bottom:28px !important;} .fab{bottom:24px !important;} }
@@ -249,7 +247,7 @@
     .toolbar{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
     .search-wrap{position:relative;flex:1;min-width:200px}
     .search-wrap .search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#73859a;display:flex;pointer-events:none}
-    .search-wrap .search-icon svg,.search-wrap .search-icon i{width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+    .search-wrap .search-icon svg{width:18px;height:18px}
     .search-wrap input{padding-left:40px;background:var(--bg-elev);min-height:46px}
     .filter-select{width:auto;min-width:150px;background:var(--bg-elev);min-height:46px;padding:10px 12px}
     @media (max-width:700px){.filter-select{flex:1;width:100%}}
@@ -400,60 +398,6 @@
     .diagram-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
     .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#c3d2e1;padding:6px 8px;background:#111a24;border:1px solid #223247;border-radius:999px}
     .legend-dot{width:10px;height:10px;border-radius:3px}
-    .toast-wrap{position:fixed;left:50%;bottom:calc(var(--nav-h) + 20px + var(--safe-bottom));transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:220;pointer-events:none;width:min(560px, calc(100vw - 32px));align-items:center}
-    .toast{background:#1f2b39;color:#eef5fb;padding:12px 16px;border-radius:12px;border:1px solid #34475b;box-shadow:0 10px 28px rgba(0,0,0,.35);font-size:13px;font-weight:600;pointer-events:auto;animation:toastIn .2s ease, toastOut .2s ease 2.8s forwards;max-width:100%}
-    .toast.success{border-color:rgba(53,211,154,.3);background:#152a22}
-    .toast.error{border-color:rgba(255,111,111,.3);background:#2a181a}
-    @keyframes toastIn{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
-    @keyframes toastOut{to{transform:translateY(10px);opacity:0}}
-    .fab{position:fixed;right:18px;bottom:calc(var(--nav-h) + 18px + var(--safe-bottom));width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#43c1ff,#1b95de);color:#062235;display:none;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(57,184,255,.35);z-index:45;border:none}
-    .fab svg{width:24px;height:24px}
-    .fab:active{transform:scale(.96)}
-    @media (max-width:1100px){.fab.show{display:inline-flex}}
-    .hidden{display:none !important}
-    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-    .space-between{justify-content:space-between}
-    .text-muted{color:var(--text-muted)}
-    .divider{height:1px;background:var(--line-soft);margin:14px 0}
-    .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;font-weight:700;padding:6px 0;margin-bottom:10px}
-    .back-link:hover{color:var(--text)}
-    .back-link svg{width:18px;height:18px}
-    .kpi-row{display:flex;gap:10px;flex-wrap:wrap}
-    .kpi{padding:10px 12px;background:#121a24;border:1px solid #223247;border-radius:12px;min-width:120px}
-    .kpi .k{font-size:11px;color:var(--text-muted);margin-bottom:4px}
-    .kpi .v{font-size:18px;font-weight:900}
-    .photo-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-    .photo-thumb{width:62px;height:62px;border-radius:10px;object-fit:cover;border:1px solid #2a3a4d;background:#0f151d}
-    .file-input{padding:10px;border:1px dashed #355273;background:#101821;border-radius:12px}
-    .tag-list{display:flex;gap:8px;flex-wrap:wrap}
-    .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:#182333;border:1px solid #293a4f;color:#cbdaea;border-radius:999px;font-size:11px;font-weight:600}
-    .subtle{font-size:12px;color:var(--text-muted)}
-    .danger-text{color:#ff9f9f}
-    .nowrap{white-space:nowrap}
-    .leaflet-container{font-family:inherit;background:#0f1720}
-    .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#182333;color:#f1f5f9}
-    .leaflet-control-zoom a{background:#182333 !important;color:#f1f5f9 !important;border-color:#2a3c52 !important}
-    .leaflet-bar a:hover{background:#223144 !important}
-    .route-marker{width:30px;height:30px;border-radius:10px 10px 10px 4px;background:linear-gradient(135deg,#43c1ff,#1a8ad3);color:#062235;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;border:2px solid #dff4ff;box-shadow:0 6px 14px rgba(0,0,0,.35);transform:rotate(-45deg);}
-    .route-marker span{transform:rotate(45deg)}
-    .route-marker.start{background:linear-gradient(135deg,#57e2ad,#20b67f)}
-        @media (max-width:520px){.main{padding:14px 14px calc(var(--nav-h) + 22px + var(--safe-bottom))}.topbar{padding:0 14px}.hero{padding:18px}.hero h1{font-size:26px}.stat-value{font-size:26px}.detail-name{font-size:22px}.manual-title{font-size:24px}}
-    /* mobile portrait focus */
-    @media (max-width:700px){
-      .app{min-height:100dvh}
-      .main{max-width:680px;margin:0 auto}
-      .quick-actions{grid-template-columns:1fr}
-      .stats-grid{grid-template-columns:1fr}
-      .hero{padding:18px;border-radius:22px}
-      .hero h1{font-size:28px}
-      .topbar-left .page-sub{display:none}
-      .detail-hero-top{flex-direction:column}
-      .detail-actions{width:100%}
-      .detail-actions .btn{flex:1}
-    }
-    @media (orientation:portrait){
-      body{overflow-x:hidden}
-    }
   </style>
 </head>
 <body>
@@ -1103,9 +1047,9 @@
         <button class="icon-btn" id="closeSearch" aria-label="Fechar"><i data-lucide="x"></i></button>
       </div>
       <div class="modal-body">
-        <div class="search-bar" style="margin-bottom:14px">
-          <i data-lucide="search"></i>
-          <input class="input" id="globalSearchInput" placeholder="Buscar cliente, OS, equipamento, manual, anotação..." />
+        <div class="search-wrap" style="margin-bottom:14px">
+          <span class="search-icon"><i data-lucide="search"></i></span>
+          <input type="text" id="globalSearchInput" placeholder="Buscar cliente, OS, equipamento, manual, anotação...">
         </div>
         <div id="globalSearchResults" class="search-results"></div>
       </div>
@@ -1113,7 +1057,7 @@
   </div>
   <!-- Modal -->
   <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
-    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <div style="min-width:0">
           <div class="modal-title" id="modalTitle">Modal</div>
@@ -1552,6 +1496,7 @@
     wrap.appendChild(el);
     setTimeout(()=>{ el.remove(); }, 3000);
   }
+
   const ICON_PATHS = {
     wind:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
     search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
@@ -1609,6 +1554,7 @@
     "refresh-cw":'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
     "external-link":'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     star:'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+    "star-off":'<path d="m2 2 20 20"/><path d="M8.34 8.34 2 9.27l5 4.87L5.82 21 12 17.77 18.18 21l-.59-3.43"/><path d="M18.42 12.76 22 9.27l-6.91-1L12 2l-1.44 2.91"/>',
     image:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
     camera:'<path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/>',
     snowflake:'<path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/>',
@@ -1638,7 +1584,25 @@
     package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>',
     "hard-drive":'<line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/>',
     gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
-    "air-vent":'<path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 1 1 0-4h1.5"/><path d="m9 11 .83-1A2 2 0 0 1 11.32 9H14"/><path d="M3 20h20"/><path d="M6 8a2 2 0 0 1 4 0v9"/><rect x="6" y="4" width="16" height="4" rx="1"/>'
+    "air-vent":'<path d="M18 17.5a2.5 2.5 0 1 1-4 2.03V12"/><path d="M6 12H4a2 2 0 1 1 0-4h1.5"/><path d="m9 11 .83-1A2 2 0 0 1 11.32 9H14"/><path d="M3 20h20"/><path d="M6 8a2 2 0 0 1 4 0v9"/><rect x="6" y="4" width="16" height="4" rx="1"/>',
+    copy:'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    save:'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
+    "loader-circle":'<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
+    eye:'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+    "eye-off":'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+    "chevron-left":'<path d="m15 18-6-6 6-6"/>',
+    "chevron-down":'<path d="m6 9 6 6 6-6"/>',
+    "chevron-up":'<path d="m18 15-6-6-6 6"/>',
+    "arrow-right":'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    "grip-vertical":'<circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/>',
+    "circle-plus":'<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+    "circle-check":'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    "circle-x":'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+    ellipsis:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+    "layout-dashboard":'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+    "receipt-text":'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/>',
+    building:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+    "file-plus":'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/>'
   };
   function refreshIcons(root=document){
     try{
@@ -1649,7 +1613,6 @@
           el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
           el.classList.add('lucide-icon');
         } else {
-          // leave as-is but mark so we don't loop forever; use a tiny fallback
           el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="3"/></svg>';
         }
         el.removeAttribute('data-lucide');
@@ -1900,83 +1863,9 @@
     `);
   }
 
-
-  /* ---------- Library Data (visual manuals) ---------- */
-  const LIBRARY = [
-    { id:'bomba-aspen', category:'Bombas de drenagem', name:'Bombas Aspen (visão geral)', icon:'droplets', imageKind:'pump', diagramKind:'pump',
-      description:'Bombas de drenagem removem a água de condensado quando o dreno por gravidade não é possível. A Aspen possui linhas compactas e de maior capacidade; a escolha depende da vazão e da altura manométrica exigidas pela instalação.',
-      specs:[['Aplicação','Remoção de condensado de evaporadoras'],['Tipo','Mini e maxi (varia por modelo)'],['Acionamento','Boia/sensor de nível (conforme modelo)'],['Alimentação','Conforme etiqueta/manual do modelo'],['Vazão / recalque','Pendente de documentação (varia por modelo)']],
-      install:['Desligue a alimentação elétrica antes de qualquer intervenção.','Posicione o reservatório nivelado e acessível para manutenção.','Conecte a entrada do dreno da evaporadora ao reservatório.','Conecte a descarga no trajeto recomendado, evitando sifões e dobras.','Faça a ligação elétrica conforme o esquema do modelo (alimentação e alarme, se houver).','Teste com água limpa para confirmar acionamento, vazão e estanqueidade.'],
-      use:['Use apenas para condensado de água limpa.','Mantenha a mangueira de descarga livre e bem fixada.','Verifique periodicamente o acionamento da boia/sensor.'],
-      care:['Limpe reservatório, boia e entradas conforme o ambiente.','Não opere a bomba a seco.','Mantenha acesso para inspeção.'],
-      problems:[['Bomba não liga','Sem alimentação, boia travada ou sensor sujo.'],['Vazamento','Mangueira solta/rachada ou reservatório desnivelado.'],['Ruído excessivo','Vibração, fixação ruim ou sujeira no mecanismo.'],['Não bombeia','Obstrução, ar na linha ou altura acima da capacidade.']],
-      solutions:['Conferir tensão e conexões pelo manual do modelo.','Limpar reservatório, boia e filtros.','Desobstruir e reorganizar a descarga.','Confirmar se o modelo atende a vazão/altura da instalação.'],
-      manualNote:'Especificações de vazão, altura manométrica, nível de ruído e esquema elétrico variam por modelo. Consulte o manual oficial da Aspen para o modelo exato.' },
-    { id:'mini-orange', category:'Bombas de drenagem', name:'Aspen Mini Orange', icon:'droplets', imageKind:'pump', diagramKind:'pump',
-      description:'Minibomba Aspen compacta, muito aplicada em splits e fan coils de pequeno porte. O desempenho e as conexões variam conforme a versão (ex.: Silence/Elite).',
-      specs:[['Fabricante','Aspen Pumps'],['Linha','Mini Orange'],['Aplicação típica','Splits / unidades compactas (conforme modelo)'],['Alimentação','Pendente de documentação (varia por versão)'],['Vazão máxima','Pendente de documentação (varia por versão)'],['Recalque máximo','Pendente de documentação (varia por versão)']],
-      install:['Instale o corpo da bomba protegido e o reservatório nivelado.','Conecte entrada de condensado e descarga com mangueiras bem fixadas.','Faça a ligação elétrica seguindo o diagrama da versão instalada.','Execute teste com água para validar acionamento e estanqueidade.'],
-      use:['Mantenha a descarga sem dobras.','Evite esmagamento ou aquecimento da mangueira.'],
-      care:['Higienize reservatório e sensor periodicamente.','Inspecione mangueiras quanto a ressecamento.'],
-      problems:[['Desarme por alarme','Descarga obstruída ou falha de bombeamento.'],['Gotejamento na evaporadora','Bomba não acionou ou entrada mal conectada.']],
-      solutions:['Desobstruir descarga e limpar sensor/boia.','Rever ligações elétricas e nivelamento.','Confirmar capacidade do modelo para a aplicação.'],
-      manualNote:'Não inventar especificações: consulte a ficha técnica/manual da versão Mini Orange instalada.' },
-    { id:'mini-aqua', category:'Bombas de drenagem', name:'Aspen Mini Aqua', icon:'droplets', imageKind:'pump', diagramKind:'pump',
-      description:'Minibomba de perfil compacto para locais com espaço limitado. A posição de montagem e os limites de desempenho dependem da versão.',
-      specs:[['Fabricante','Aspen Pumps'],['Linha','Mini Aqua'],['Aplicação típica','Evaporadoras com espaço reduzido'],['Alimentação','Pendente de documentação (varia por versão)'],['Vazão máxima','Pendente de documentação (varia por versão)'],['Ruído','Pendente de documentação (varia por versão)']],
-      install:['Posicione conforme orientação do fabricante (respeitar posição de montagem).','Conecte dreno de entrada e linha de descarga com fixação segura.','Ligue alimentação e alarme conforme o esquema do modelo.','Teste com água e verifique ausência de vazamentos.'],
-      use:['Usar quando o dreno por gravidade não for viável.','Garantir acesso para limpeza.'],
-      care:['Higienizar reservatório e checar boia/sensor.','Verificar lodo/alga na linha.'],
-      problems:[['Água retornando','Sifão/obstrução na descarga.'],['Intermitência','Sensor sujo ou conexão frouxa.']],
-      solutions:['Refazer rota da descarga evitando retenções.','Limpar sensor e reapertar conexões.','Validar especificações no manual da versão instalada.'],
-      manualNote:'Pendente de documentação do modelo específico. Use o manual oficial da Aspen correspondente.' },
-    { id:'maxi-orange', category:'Bombas de drenagem', name:'Aspen Maxi Orange', icon:'droplets', imageKind:'pump', diagramKind:'pump',
-      description:'Bomba para aplicações com maior demanda de vazão ou altura manométrica, como cassetes, dutados ou linhas longas.',
-      specs:[['Fabricante','Aspen Pumps'],['Linha','Maxi Orange'],['Aplicação típica','Cassetes, dutados e maior recalque'],['Alimentação','Pendente de documentação (varia por versão)'],['Vazão máxima','Pendente de documentação (varia por versão)'],['Recalque máximo','Pendente de documentação (varia por versão)']],
-      install:['Instale em base firme e nivelada, próxima ao ponto de coleta.','Dimensione a descarga conforme distância e altura de recalque.','Execute ligação elétrica e intertravamento de alarme quando previsto.','Teste com volume de água suficiente para acionar a boia.'],
-      use:['Ideal quando minibombas não atendem a altura/vazão.','Respeitar o limite de recalque do modelo.'],
-      care:['Fazer manutenção preventiva periódica.','Inspecionar válvula de retenção (se houver).'],
-      problems:[['Não alcança o ponto de descarte','Altura acima da capacidade do modelo.'],['Aciona alarme da evaporadora','Nível alto por obstrução ou falha de fiação.']],
-      solutions:['Confirmar recalque real e selecionar modelo compatível.','Revisar alarme e desobstruir descarga.','Consultar diagrama elétrico do manual.'],
-      manualNote:'Consulte o datasheet/manual oficial do modelo Maxi Orange para obter vazão, recalque e esquema elétrico corretos.' },
-    { id:'drenagem-sistemas', category:'Bombas de drenagem', name:'Sistemas de drenagem e boas práticas', icon:'pipe', imageKind:'pump', diagramKind:'split',
-      description:'A drenagem correta evita gotejamento, mau cheiro e danos. Priorize gravidade; quando não for possível, use bomba dimensionada corretamente.',
-      specs:[['Tipo','Gravidade ou bomba'],['Materiais comuns','Mangueira/PVC/isolamento (conforme projeto)'],['Caimento','Contínuo, sem contraqueda (seguir manual/projeto)'],['Pontos críticos','Sifões, barrigas, falta de acesso para limpeza']],
-      install:['Prefira dreno por gravidade sempre que houver desnível suficiente.','Garanta caimento contínuo até o descarte, sem "barrigas".','Evite emendas desnecessárias e fixe as conexões.','Isole o dreno quando houver risco de condensação externa.','Quando usar bomba, preveja acesso para limpeza e teste.'],
-      use:['Teste o dreno com água após instalação/manutenção.','Oriente o cliente sobre sinais de entupimento.'],
-      care:['Higienize bandeja e linha periodicamente.','Use produtos compatíveis.'],
-      problems:[['Gotejamento','Dreno entupido, sem caimento ou desconectado.'],['Retorno de água','Ponto baixo formando sifão.'],['Mau cheiro','Biofilme/sujeira na bandeja ou linha.']],
-      solutions:['Desobstruir e limpar bandeja.','Refazer traçado com caimento contínuo.','Aplicar higienização e definir preventiva.'],
-      manualNote:'Parâmetros de diâmetro e caimento devem seguir o manual do fabricante do equipamento e boas práticas de instalação.' },
-    { id:'drenagem-ligacao', category:'Bombas de drenagem', name:'Instalação e ligação elétrica de bomba de dreno', icon:'plug-zap', imageKind:'eletric', diagramKind:'eletric',
-      description:'A ligação elétrica deve seguir o diagrama do modelo da bomba e do equipamento. Muitas bombas possuem contato de alarme para segurança.',
-      specs:[['Alimentação','Conforme modelo (confirmar etiqueta/manual)'],['Contatos','Alimentação e alarme/segurança (quando houver)'],['Proteção','Desligar disjuntor antes de intervir'],['Ferramentas','Multímetro/alicate, ferramentas isoladas']],
-      install:['Desenergize o circuito e confirme ausência de tensão.','Identifique terminais de alimentação e alarme no manual.','Conecte a alimentação na tensão correta.','Interligue o contato de alarme ao circuito indicado pelo fabricante do A/C (se aplicável).','Organize cabos com proteção mecânica.','Teste enchendo o reservatório até acionar bomba e alarme.'],
-      use:['Nunca ligar em tensão diferente da especificada.','Manter conexões firmes e isoladas.'],
-      care:['Revisar conexões em preventivas.','Verificar aquecimento/carbonização.'],
-      problems:[['Não energiza','Fusível/disjuntor, ligação incorreta, cabo rompido.'],['Desarme indevido','Contato de alarme invertido ou mal configurado.']],
-      solutions:['Medir tensão/continuidade com instrumento adequado.','Corrigir bornes conforme diagrama.','Refazer emendas defeituosas.'],
-      manualNote:'Sempre seguir o esquema elétrico oficial do modelo da bomba e do fabricante do ar-condicionado.' },
-    { id:'drenagem-manutencao', category:'Bombas de drenagem', name:'Limpeza e manutenção de sistemas de drenagem', icon:'brush-cleaning', imageKind:'pump', diagramKind:'pump',
-      description:'Rotina de limpeza previne entupimentos e transbordamentos. A frequência depende do uso e do ambiente.',
-      specs:[['Periodicidade','Definir conforme uso/ambiente'],['Itens a limpar','Filtro, bandeja, mangueira, reservatório, boia'],['Produtos','Compatíveis com plásticos e serpentina'],['EPI','Luvas/óculos conforme produto e ambiente']],
-      install:['Desligue o equipamento e proteja a área.','Remova sujeira solta da bandeja/reservatório.','Lave com produto adequado e enxágue.','Desobstrua mangueiras (sopro/aspiração/fluxo de água).','Remonte e teste o escoamento com água.'],
-      use:['Registre a data da limpeza no histórico.','Recomende intervalo de preventiva.'],
-      care:['Não perfure bandeja/mangueiras.','Evitar produtos agressivos não recomendados.'],
-      problems:[['Entupimento recorrente','Biofilme, falta de caimento, falta de preventiva.'],['Boia travando','Resíduos no reservatório.']],
-      solutions:['Aumentar frequência de limpeza e revisar traçado.','Instalar/limpar acessórios conforme necessidade.'],
-      manualNote:'Siga as orientações do fabricante do equipamento e dos produtos de limpeza utilizados.' },
-    { id:'drenagem-problemas', category:'Bombas de drenagem', name:'Solução de problemas em drenagem', icon:'circle-alert', imageKind:'pump', diagramKind:'pump',
-      description:'Guia visual para diagnóstico rápido de falhas comuns em drenagem por gravidade ou com bomba.',
-      specs:[['Sintomas','Gotejamento, alarme, transbordo, ruído, mau cheiro'],['Ferramentas','Lanterna, soprador/aspirador, multímetro, recipiente'],['Teste básico','Verter água e observar fluxo completo'],['Registro','Documentar causa raiz na OS']],
-      install:['Identifique se o sistema é por gravidade ou com bomba.','Verifique caimento, obstruções e conexões.','Teste com água limpa e observe o fluxo completo.'],
-      use:['Sempre testar após a correção.'],
-      care:['Registrar a causa raiz no histórico do cliente.'],
-      problems:[['Goteja na evaporadora','Bandeja trincada, dreno entupido, unidade desnivelada.'],['Bomba cicla sem parar','Entrada constante de água, boia com defeito, retorno na descarga.'],['Desliga por segurança','Alarme atuando por nível alto.']],
-      solutions:['Nivelar evaporadora, limpar bandeja/dreno e testar.','Checar retenção/rota da descarga e estado da boia.','Corrigir causa do nível alto antes de religar.'],
-      manualNote:'Em caso de dúvida sobre o diagrama de alarme, consultar manual do modelo específico.' },
-
-    { id:'inst-split', category:'Instalação de ar-condicionado', name:'Instalação de Split Hi-Wall', icon:'air-vent', imageKind:'split', diagramKind:'split',
+    // Instalação
+    {
+      id:'inst-split', category:'Instalação de ar-condicionado', name:'Instalação de Split Hi-Wall', icon:'air-vent', imageKind:'split', diagramKind:'split',
       description:'Procedimento visual de referência para instalação de ar-condicionado split. Sempre prevalecem as instruções do fabricante e normas técnicas aplicáveis.',
       specs:[['Tipo','Split Hi-Wall'],['Ferramentas','Furadeira, flangeador, torquímetro, bomba de vácuo, manifold, nível'],['Vácuo','Realizar conforme manual/ferramenta (vacuômetro)'],['Alimentação','Conforme etiqueta do equipamento'],['Dreno','Com caimento contínuo e teste com água']],
       install:['Avaliar local: estrutura, distância, alimentação elétrica e ponto de dreno.','Fixar placa da evaporadora nivelada e fazer furo com caimento.','Instalar suporte da condensadora em local ventilado e firme.','Passar tubulação, dreno e interligação elétrica com proteção.','Flangear conexões com qualidade e aplicar torque adequado.','Realizar teste de estanqueidade conforme procedimento técnico.','Fazer vácuo com vacuômetro e teste de subida (holding).','Abrir válvulas/liberar fluido conforme manual e testar funcionamento.','Verificar corrente, temperaturas, dreno e acabamento final.'],
@@ -1984,8 +1873,10 @@
       care:['Evitar curvas acentuadas e amassamentos na tubulação.','Garantir isolamento térmico contínuo.','Proteger conexões expostas quando necessário.'],
       problems:[['Vazamento de água','Dreno sem caimento, unidade desnivelada ou obstrução.'],['Baixo rendimento','Vazamento, vácuo insuficiente, obstrução de ar.'],['Vibração/ruído','Suporte frouxo, tubulação encostando, desalinhamento.']],
       solutions:['Rever nível, caimento e teste de dreno.','Conferir estanqueidade, vácuo e parâmetros elétricos/térmicos.','Reapertar fixações e corrigir pontos de contato.'],
-      manualNote:'Torques, bitolas, limite de distância/altura e carga adicional variam por fabricante/modelo. Consulte o manual do equipamento.' },
-    { id:'inst-inverter', category:'Instalação de ar-condicionado', name:'Instalação de Split Inverter', icon:'cpu', imageKind:'split', diagramKind:'split',
+      manualNote:'Torques, bitolas, limite de distância/altura e carga adicional variam por fabricante/modelo. Consulte o manual do equipamento.'
+    },
+    {
+      id:'inst-inverter', category:'Instalação de ar-condicionado', name:'Instalação de Split Inverter', icon:'cpu', imageKind:'split', diagramKind:'split',
       description:'A instalação inverter segue os princípios do split convencional, com atenção extra à qualidade elétrica, aterramento, comunicação e vácuo.',
       specs:[['Tipo','Split Inverter'],['Atenção elétrica','Alimentação estável, disjuntor/cabo conforme manual'],['Aterramento','Recomendado/obrigatório conforme fabricante'],['Vácuo','Etapa crítica (sensível à umidade/contaminação)'],['Comunicação','Interligação conforme diagrama do modelo']],
       install:['Seguir os passos da instalação de split convencional.','Confirmar seção de cabos e proteção conforme manual.','Garantir aterramento adequado e bornes firmes.','Evitar emendas indevidas na interligação.','Realizar vácuo rigoroso e teste de estanqueidade.','Testar operação e verificar parâmetros elétricos/térmicos.'],
@@ -1993,26 +1884,32 @@
       care:['Não pular etapa de vácuo.','Não usar cabos subdimensionados.','Evitar conexões frouxas.'],
       problems:[['Erro elétrico/comunicação','Ligação incorreta, falta de aterramento, queda de tensão.'],['Baixo desempenho','Vazamento, vácuo insuficiente, dimensionamento incorreto.']],
       solutions:['Revisar diagrama elétrico e aterramento.','Refazer estanqueidade/vácuo se necessário.','Consultar código de erro no manual do fabricante.'],
-      manualNote:'Parâmetros elétricos e limites de instalação são específicos por modelo. Consulte o manual oficial.' },
-    { id:'inst-condensadora', category:'Instalação de ar-condicionado', name:'Instalação da condensadora', icon:'fan', imageKind:'split', diagramKind:'split',
+      manualNote:'Parâmetros elétricos e limites de instalação são específicos por modelo. Consulte o manual oficial.'
+    },
+    {
+      id:'inst-condensadora', category:'Instalação de ar-condicionado', name:'Instalação da condensadora', icon:'fan', imageKind:'split', diagramKind:'split',
       description:'A condensadora deve ficar em local ventilado, com fixação segura e espaço para manutenção, respeitando distâncias mínimas do fabricante.',
       specs:[['Local','Ventilado, firme, com acesso de manutenção'],['Fixação','Suporte/estrutura compatível com o peso'],['Vibração','Coxins/isoladores quando recomendado'],['Distâncias mínimas','Pendente de documentação (manual do modelo)']],
       install:['Verificar capacidade da estrutura e usar suporte compatível.','Garantir espaço para entrada/saída de ar conforme manual.','Nivelar e fixar com buchas/parafusos adequados.','Conectar tubulação e interligação elétrica com folga de serviço.','Evitar recirculação de ar quente e obstruções.'],
-      use:['Manter área externa livre de objetos.','Evitar locais com corrosão severa quando possível.'],
+      use:['Manter área externa livre de objetos.', 'Evitar locais com corrosão severa quando possível.'],
       care:['Reapertar fixações periodicamente.','Limpar serpentina conforme necessidade.'],
       problems:[['Superaquecimento','Recirculação de ar, sujeira, falta de ventilação.'],['Vibração excessiva','Suporte frouxo, falta de coxim, tubulação tensionada.']],
       solutions:['Melhorar ventilação e limpar serpentina.','Revisar fixação e desacoplar vibrações.'],
-      manualNote:'As distâncias mínimas de instalação variam por fabricante. Não adotar medida fixa sem consultar o manual.' },
-    { id:'inst-evaporadora', category:'Instalação de ar-condicionado', name:'Instalação da evaporadora', icon:'air-vent', imageKind:'split', diagramKind:'split',
+      manualNote:'As distâncias mínimas de instalação variam por fabricante. Não adotar medida fixa sem consultar o manual.'
+    },
+    {
+      id:'inst-evaporadora', category:'Instalação de ar-condicionado', name:'Instalação da evaporadora', icon:'air-vent', imageKind:'split', diagramKind:'split',
       description:'A evaporadora deve ser instalada nivelada, com bom fluxo de ar e dreno com caimento adequado.',
       specs:[['Nivelamento','Essencial para evitar gotejamento'],['Fluxo de ar','Sem obstruções na entrada/saída'],['Dreno','Caimento contínuo e teste com água'],['Afastamentos','Conforme manual do modelo']],
       install:['Fixar placa de montagem nivelada e firme.','Fazer furação com caimento para o lado do dreno.','Conectar dreno antes de fixar totalmente (quando aplicável).','Evitar esmagar tubulação/dreno na curva.','Fixar evaporadora e testar dreno com água.','Vedar passagem para evitar infiltração de ar/água.'],
-      use:['Manter filtros limpos.','Orientar cliente sobre sinais de entupimento.'],
+      use:['Manter filtros limpos.', 'Orientar cliente sobre sinais de entupimento.'],
       care:['Higienizar filtros e bandeja periodicamente.','Checar nivelamento se houver gotejamento.'],
       problems:[['Gotejamento','Desnível, dreno obstruído ou desconectado.'],['Ruído','Peças mal encaixadas, turbina suja, fixação frouxa.']],
       solutions:['Renivelar, desobstruir e testar dreno.','Revisar encaixes e limpeza interna.'],
-      manualNote:'Consulte o manual para distâncias mínimas e procedimento específico do modelo.' },
-    { id:'inst-tubulacao', category:'Instalação de ar-condicionado', name:'Dimensionamento de tubulação frigorígena', icon:'ruler', imageKind:'split', diagramKind:'split',
+      manualNote:'Consulte o manual para distâncias mínimas e procedimento específico do modelo.'
+    },
+    {
+      id:'inst-tubulacao', category:'Instalação de ar-condicionado', name:'Dimensionamento de tubulação frigorígena', icon:'ruler', imageKind:'split', diagramKind:'split',
       description:'Diâmetros, comprimento máximo, desnível e carga adicional são definidos pelo fabricante. Tubulação fora de especificação compromete desempenho e vida útil.',
       specs:[['Diâmetros (líq/sucção)','Pendente de documentação (depende do modelo)'],['Comprimento máximo','Pendente de documentação (manual)'],['Desnível máximo','Pendente de documentação (manual)'],['Carga adicional','Pendente de documentação (manual)']],
       install:['Consultar etiqueta/manual para diâmetros e limites.','Usar cobre para refrigeração, limpo e desidratado.','Cortar com cortador e remover rebarbas corretamente.','Proteger contra umidade/sujeira durante passagem.','Isolar linhas conforme recomendação.','Minimizar curvas e comprimento sem forçar o tubo.'],
@@ -2020,8 +1917,10 @@
       care:['Evitar amassamentos e atrito com estrutura.','Fixar para reduzir vibração.'],
       problems:[['Rendimento ruim','Tubulação fora de especificação ou excesso de curvas.'],['Retorno de óleo comprometido','Traçado inadequado em desníveis.']],
       solutions:['Adequar projeto aos limites do fabricante.','Corrigir traçado e dimensionamento conforme manual.'],
-      manualNote:'Não usar tabela genérica sem validar o manual do modelo. Este item exige consulta ao fabricante.' },
-    { id:'inst-isolamento', category:'Instalação de ar-condicionado', name:'Isolamento térmico', icon:'layers', imageKind:'split', diagramKind:'split',
+      manualNote:'Não usar tabela genérica sem validar o manual do modelo. Este item exige consulta ao fabricante.'
+    },
+    {
+      id:'inst-isolamento', category:'Instalação de ar-condicionado', name:'Isolamento térmico', icon:'layers', imageKind:'split', diagramKind:'split',
       description:'O isolamento evita condensação, perda de capacidade e gotejamentos. Deve ser contínuo, bem vedado e com espessura adequada.',
       specs:[['Material comum','Espuma elastomérica (elastômero)'],['Aplicação','Linha de sucção e pontos críticos de condensação'],['Espessura','Pendente de documentação (depende do ambiente)'],['Acabamento','Fita/proteção UV quando exposto']],
       install:['Aplicar sobre tubos limpos e secos.','Garantir continuidade em curvas e emendas.','Vedar juntas para evitar entrada de ar úmido.','Proteger isolamento exposto ao sol/intempéries.'],
@@ -2029,8 +1928,10 @@
       care:['Substituir trechos ressecados ou danificados.','Evitar compressão excessiva.'],
       problems:[['Suor na tubulação','Isolamento ausente, fino ou com falhas.'],['Gotejamento no forro','Falha de vedação no isolamento.']],
       solutions:['Refazer isolamento com vedação completa.','Corrigir pontos críticos em curvas e conexões.'],
-      manualNote:'Espessura e tipo devem seguir boas práticas e especificação do fabricante/projeto.' },
-    { id:'inst-dreno', category:'Instalação de ar-condicionado', name:'Instalação de dreno', icon:'droplets', imageKind:'pump', diagramKind:'split',
+      manualNote:'Espessura e tipo devem seguir boas práticas e especificação do fabricante/projeto.'
+    },
+    {
+      id:'inst-dreno', category:'Instalação de ar-condicionado', name:'Instalação de dreno', icon:'droplets', imageKind:'pump', diagramKind:'split',
       description:'O dreno conduz o condensado para descarte adequado. Falhas de caimento e vedação são causas comuns de retorno de água.',
       specs:[['Tipo','Gravidade (preferencial) ou assistido por bomba'],['Teste','Escoamento com água após instalação'],['Isolamento','Quando houver risco de condensação externa'],['Traçado','Sem sifões/barrigas']],
       install:['Definir rota com caimento contínuo até o descarte.','Evitar pontos baixos que formem sifão.','Conectar firmemente na saída da evaporadora.','Fixar a mangueira para não movimentar.','Testar despejando água na bandeja.'],
@@ -2038,8 +1939,10 @@
       care:['Incluir limpeza de dreno na manutenção preventiva.'],
       problems:[['Vazamento','Sem caimento, obstrução, conexão frouxa.'],['Retorno de água','Sifonamento por traçado incorreto.']],
       solutions:['Corrigir caimento e conexões.','Desobstruir e retestar com água.'],
-      manualNote:'Siga o diâmetro e orientações do manual do equipamento.' },
-    { id:'inst-vacuo', category:'Instalação de ar-condicionado', name:'Vácuo no sistema', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
+      manualNote:'Siga o diâmetro e orientações do manual do equipamento.'
+    },
+    {
+      id:'inst-vacuo', category:'Instalação de ar-condicionado', name:'Vácuo no sistema', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
       description:'O vácuo remove ar e umidade do sistema antes da liberação do fluido refrigerante. É etapa crítica para desempenho e vida útil do compressor.',
       specs:[['Ferramentas','Bomba de vácuo, manifold, mangueiras, vacuômetro digital'],['Medição','Em mícrons, preferencialmente com vacuômetro no sistema'],['Teste de estanqueidade','Antes do vácuo, conforme procedimento técnico'],['Meta de vácuo','Pendente de documentação (seguir fabricante/procedimento)']],
       install:['Confirmar estanqueidade antes de evacuar.','Conectar vacuômetro o mais próximo possível do sistema.','Retirar núcleos de válvula quando o procedimento permitir.','Evacuar até o nível recomendado pelo fabricante.','Realizar teste de subida (holding test).','Se houver subida anormal, investigar vazamento/umidade e repetir.','Isolar e abrir válvulas/liberar fluido conforme manual.'],
@@ -2047,9 +1950,12 @@
       care:['Trocar óleo da bomba de vácuo conforme uso.','Usar mangueiras/conexões em bom estado.'],
       problems:[['Vácuo não desce','Vazamento, umidade, óleo contaminado, mangueiras ruins.'],['Vácuo sobe no teste','Vazamento ou umidade residual.']],
       solutions:['Verificar conexões e estanqueidade.','Trocar óleo da bomba e revisar mangueiras.','Aumentar tempo de evacuação quando houver umidade (avaliação técnica).'],
-      manualNote:'O valor alvo de mícron e tempo de hold devem seguir o manual/ferramenta e boas práticas do setor.' },
+      manualNote:'O valor alvo de mícron e tempo de hold devem seguir o manual/ferramenta e boas práticas do setor.'
+    },
 
-    { id:'tool-bomba-vacuo', category:'Ferramentas e equipamentos', name:'Bomba de vácuo', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
+    // Ferramentas
+    {
+      id:'tool-bomba-vacuo', category:'Ferramentas e equipamentos', name:'Bomba de vácuo', icon:'gauge', imageKind:'vacuo', diagramKind:'vacuo',
       description:'Equipamento usado para remover ar e umidade do sistema frigorífico antes da carga/liberação de fluido refrigerante.',
       specs:[['Função','Evacuação do sistema'],['Parâmetros','Vazão (CFM/m³/h), estágios, vácuo final'],['Acessórios','Óleo, mangueiras, vacuômetro'],['Valores típicos','Pendente de documentação (varia por modelo)']],
       install:['Verificar nível e condição do óleo antes do uso.','Conectar mangueiras curtas e em bom estado.','Usar vacuômetro para medir o vácuo real.'],
@@ -2057,8 +1963,10 @@
       care:['Trocar óleo regularmente.','Armazenar com tampas fechadas.','Evitar sugar líquidos/refrigerante para a bomba.'],
       problems:[['Não atinge vácuo profundo','Óleo contaminado, vazamento, mangueiras ruins.'],['Retorno de óleo','Desligamento sem isolar.']],
       solutions:['Substituir óleo e revisar conexões.','Isolar antes de desligar.'],
-      manualNote:'Consulte o manual do modelo para vazão, óleo recomendado e manutenção.' },
-    { id:'tool-manifold', category:'Ferramentas e equipamentos', name:'Manifold', icon:'gauge-circle', imageKind:'vacuo', diagramKind:'vacuo',
+      manualNote:'Consulte o manual do modelo para vazão, óleo recomendado e manutenção.'
+    },
+    {
+      id:'tool-manifold', category:'Ferramentas e equipamentos', name:'Manifold', icon:'gauge-circle', imageKind:'vacuo', diagramKind:'vacuo',
       description:'Conjunto de manômetros e válvulas para medir pressões, pressurizar, evacuar e auxiliar na carga/recuperação de refrigerante.',
       specs:[['Função','Medição e controle de acesso ao sistema'],['Tipos','Analógico ou digital'],['Compatibilidade','Depende do gás e conexões'],['Classe/precisão','Pendente de documentação (varia por modelo)']],
       install:['Confirmar compatibilidade com o fluido refrigerante.','Inspecionar mangueiras, gaxetas e engates.'],
@@ -2066,8 +1974,10 @@
       care:['Guardar com tampas nas conexões.','Calibrar/substituir se houver leituras inconsistentes.'],
       problems:[['Leitura errada','Manômetro descalibrado ou vazamento.'],['Vazamento na conexão','Gaxeta danificada ou engate frouxo.']],
       solutions:['Trocar gaxetas e revisar conexões.','Substituir/calibrar manômetros.'],
-      manualNote:'Verifique compatibilidade de pressão (especialmente para R410A) e conexões no manual do fabricante.' },
-    { id:'tool-vacuometro', category:'Ferramentas e equipamentos', name:'Vacuômetro digital', icon:'activity', imageKind:'vacuo', diagramKind:'vacuo',
+      manualNote:'Verifique compatibilidade de pressão (especialmente para R410A) e conexões no manual do fabricante.'
+    },
+    {
+      id:'tool-vacuometro', category:'Ferramentas e equipamentos', name:'Vacuômetro digital', icon:'activity', imageKind:'vacuo', diagramKind:'vacuo',
       description:'Instrumento que mede vácuo profundo em mícrons, permitindo validar evacuação e teste de subida (holding test).',
       specs:[['Função','Medição de vácuo profundo'],['Unidade','Mícrons'],['Faixa/precisão','Pendente de documentação (varia por modelo)'],['Sensor','Sensível a óleo/umidade']],
       install:['Conectar diretamente na linha de serviço quando possível.','Evitar mangueiras longas/ruins que afetem a leitura.'],
@@ -2075,8 +1985,10 @@
       care:['Manter sensor limpo e protegido.','Não expor a pressão acima do limite do instrumento.'],
       problems:[['Leitura travada/instável','Sensor contaminado por óleo/umidade.'],['Não liga','Bateria fraca ou dano interno.']],
       solutions:['Limpar sensor conforme manual.','Substituir bateria e verificar conexões.'],
-      manualNote:'Siga o procedimento de limpeza e faixa de operação do fabricante do vacuômetro.' },
-    { id:'tool-recolhedora', category:'Ferramentas e equipamentos', name:'Recolhedora de gás', icon:'cylinder', imageKind:'vacuo', diagramKind:'vacuo',
+      manualNote:'Siga o procedimento de limpeza e faixa de operação do fabricante do vacuômetro.'
+    },
+    {
+      id:'tool-recolhedora', category:'Ferramentas e equipamentos', name:'Recolhedora de gás', icon:'cylinder', imageKind:'vacuo', diagramKind:'vacuo',
       description:'Máquina para recuperar fluido refrigerante do sistema para cilindro adequado, permitindo manutenção segura.',
       specs:[['Função','Recuperação/remoção de refrigerante'],['Compatibilidade','Depende do modelo e do gás'],['Cilindro','Apropriado, identificado e dentro do limite'],['Taxa de recuperação','Pendente de documentação (varia por modelo)']],
       install:['Verificar compatibilidade com o gás e estado das mangueiras.','Conectar manifold, recolhedora e cilindro conforme manual.'],
@@ -2084,8 +1996,10 @@
       care:['Limpar filtro de entrada e manter manutenção em dia.','Não misturar gases no mesmo cilindro.'],
       problems:[['Recuperação lenta','Filtro sujo, alta temperatura, restrição.'],['Desliga por alta pressão','Cilindro quente/cheio ou bloqueio.']],
       solutions:['Limpar filtro, revisar conexões e condições do cilindro.','Usar cilindro adequado e observar limite de peso.'],
-      manualNote:'Siga as normas de segurança e o manual do equipamento para o gás utilizado.' },
-    { id:'tool-flangeador', category:'Ferramentas e equipamentos', name:'Flangeador', icon:'disc', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Siga as normas de segurança e o manual do equipamento para o gás utilizado.'
+    },
+    {
+      id:'tool-flangeador', category:'Ferramentas e equipamentos', name:'Flangeador', icon:'disc', imageKind:'eletric', diagramKind:'eletric',
       description:'Ferramenta para conformar a extremidade do tubo de cobre (flare), garantindo assentamento correto na conexão.',
       specs:[['Função','Conformação de flare'],['Medidas comuns','1/4", 3/8", 1/2", 5/8", 3/4" (varia)'],['Tipo','Excêntrico ou convencional'],['Requisito','Flare uniforme, sem trincas']],
       install:['Cortar o tubo com cortador apropriado.','Escarear e remover rebarbas sem deixar resíduos.'],
@@ -2093,8 +2007,10 @@
       care:['Manter ferramenta limpa e sem folgas.','Guardar em estojo.'],
       problems:[['Flare trincado','Altura errada ou ferramenta desgastada.'],['Vazamento na conexão','Flare irregular, sujo ou mal apertado.']],
       solutions:['Refazer o flare corretamente.','Limpar assentamento e aplicar torque adequado.'],
-      manualNote:'Consulte o manual da ferramenta para ajuste de altura e medidas suportadas.' },
-    { id:'tool-cortador', category:'Ferramentas e equipamentos', name:'Cortador de tubos', icon:'scissors', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Consulte o manual da ferramenta para ajuste de altura e medidas suportadas.'
+    },
+    {
+      id:'tool-cortador', category:'Ferramentas e equipamentos', name:'Cortador de tubos', icon:'scissors', imageKind:'eletric', diagramKind:'eletric',
       description:'Ferramenta para cortar tubos de cobre de forma limpa e perpendicular, facilitando um bom flangeamento.',
       specs:[['Função','Corte de tubo de cobre'],['Capacidade','Depende do modelo'],['Resultado esperado','Corte limpo e perpendicular'],['Lâmina','Substituível (conforme modelo)']],
       install:['Ajustar a lâmina ao tubo sem apertar excessivamente.'],
@@ -2102,8 +2018,10 @@
       care:['Substituir lâmina quando desgastada.','Manter roletes limpos.'],
       problems:[['Tubo ovalizado','Aperto excessivo durante o corte.'],['Corte irregular','Lâmina gasta ou avanço desigual.']],
       solutions:['Apertar aos poucos e trocar lâmina quando necessário.','Refazer corte se o tubo deformar.'],
-      manualNote:'Verifique a faixa de diâmetros suportada no manual do modelo.' },
-    { id:'tool-alicate-amperimetro', category:'Ferramentas e equipamentos', name:'Alicate amperímetro', icon:'zap', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Verifique a faixa de diâmetros suportada no manual do modelo.'
+    },
+    {
+      id:'tool-alicate-amperimetro', category:'Ferramentas e equipamentos', name:'Alicate amperímetro', icon:'zap', imageKind:'eletric', diagramKind:'eletric',
       description:'Instrumento para medição de corrente, tensão e outras grandezas elétricas. Essencial para diagnóstico seguro em climatização.',
       specs:[['Função','Medição elétrica (A, V, Ω etc.)'],['Tipo','True RMS recomendado para inverter'],['Segurança','Categoria CAT conforme aplicação'],['Faixas','Pendente de documentação (varia por modelo)']],
       install:['Inspecionar pontas de prova e estado do instrumento.'],
@@ -2111,8 +2029,10 @@
       care:['Trocar bateria e manter cabos em bom estado.','Não medir além da faixa especificada.'],
       problems:[['Leitura incorreta','Escala errada ou instrumento inadequado para carga inverter.'],['Sem leitura','Bateria/fusível interno.']],
       solutions:['Ajustar escala/modo correto.','Revisar fusível/bateria conforme manual.'],
-      manualNote:'Consulte o manual para categoria de segurança (CAT), faixas e proteção.' },
-    { id:'tool-detector-vazamento', category:'Ferramentas e equipamentos', name:'Detector de vazamento', icon:'radar', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Consulte o manual para categoria de segurança (CAT), faixas e proteção.'
+    },
+    {
+      id:'tool-detector-vazamento', category:'Ferramentas e equipamentos', name:'Detector de vazamento', icon:'radar', imageKind:'eletric', diagramKind:'eletric',
       description:'Equipamento para localizar vazamentos de fluido refrigerante em conexões, válvulas e tubulações.',
       specs:[['Função','Detecção de vazamento de refrigerante'],['Tipos','Eletrônico, ultrassom, fluorescente'],['Sensibilidade','Pendente de documentação (varia por modelo)'],['Compatibilidade','Verificar gases suportados']],
       install:['Calibrar/aquecer o sensor conforme instrução do fabricante.'],
@@ -2120,80 +2040,99 @@
       care:['Substituir sensor quando indicado.','Armazenar protegido de contaminantes.'],
       problems:[['Falso positivo','Contaminação, detergentes ou ambiente saturado.'],['Não detecta','Sensor vencido, sensibilidade baixa, varredura rápida.']],
       solutions:['Limpar área, recalibrar e refazer varredura lenta.','Confirmar com teste de estanqueidade por pressão controlada.'],
-      manualNote:'Sempre seguir o manual do detector e procedimentos seguros de teste de estanqueidade.' },
+      manualNote:'Sempre seguir o manual do detector e procedimentos seguros de teste de estanqueidade.'
+    },
 
-    { id:'comp-capacitores', category:'Componentes e peças', name:'Capacitores', icon:'battery-charging', imageKind:'eletric', diagramKind:'eletric',
+
+    // Componentes e peças
+    {
+      id:'comp-capacitores', category:'Componentes e peças', name:'Capacitores', icon:'battery-charging', imageKind:'eletric', diagramKind:'eletric',
       description:'Capacitores armazenam e liberam energia para auxiliar partida e/ou operação de motores (compressor e ventiladores). Devem ser substituídos por equivalente de mesma capacitância e tensão adequada.',
-      specs:[['Função','Partida/operação de motores'],['Tipos comuns','Partida e permanente (run)'],['Capacitância (µF)','Conforme equipamento/peça original'],['Tensão (V)','Conforme equipamento/peça original'],['Teste','Com capacímetro']],
-      install:['Desligar energia e descarregar o capacitor com segurança.','Registrar a fiação/terminais antes de remover (foto ajuda).','Instalar capacitor com mesma capacitância e tensão igual/superior conforme especificação.','Fixar adequadamente para evitar vibração.'],
+      specs:[['Função','Partida/operação de motores'],['Tipos comuns','Partida e permanente (run)'],['Capacit?ncia (?F)','Conforme equipamento/peça original'],['Tensão (V)','Conforme equipamento/peça original'],['Teste','Com capacímetro']],
+      install:['Desligar energia e descarregar o capacitor com segurança.','Registrar a fia??o/terminais antes de remover (foto ajuda).','Instalar capacitor com mesma capacitância e tensão igual/superior conforme especificação.','Fixar adequadamente para evitar vibração.'],
       use:['Usar apenas capacitor adequado ao motor/circuito.','Conferir aperto dos terminais.'],
       care:['Inspecionar estufamento, vazamento ou aquecimento.','Manter conexões limpas e firmes.'],
-      problems:[['Motor não parte','Capacitor aberto/perda de capacitância.'],['Aquecimento/ruído','Capacitor fora de especificação ou motor com problema.']],
-      solutions:['Medir capacitância com capacímetro.','Substituir por peça equivalente e verificar causa (ventilação/motor).'],
-      manualNote:'Capacitância e tensão exatas devem ser obtidas da peça original ou manual do equipamento.' },
-    { id:'comp-sensores', category:'Componentes e peças', name:'Sensores (temperatura/NTC)', icon:'thermometer', imageKind:'eletric', diagramKind:'eletric',
-      description:'Sensores monitoram temperatura (ambiente, serpentina, descarga etc.) e enviam sinal à placa eletrônica. Falhas podem causar erros e mau funcionamento.',
-      specs:[['Função','Leitura de temperatura/condição'],['Tipos comuns','NTC (10k/20k/50k etc.) — depende do modelo'],['Curva resistência x temperatura','Pendente de documentação (específica por fabricante)'],['Localização','Ambiente, serpentina, descarga etc.']],
-      install:['Desenergizar o equipamento.','Instalar no mesmo ponto/encaixe original.','Garantir bom contato térmico quando aplicável.','Conectar plug/terminal corretamente na placa.'],
+      problems:[['Motor não parte','Capacitor aberto/perda de capacitância.'],['Aquecimento/ru?do','Capacitor fora de especificação ou motor com problema.']],
+      solutions:['Medir capacitância com capac?metro.','Substituir por peça equivalente e verificar causa (ventila??o/motor).'],
+      manualNote:'Capacit?ncia e tensão exatas devem ser obtidas da peça original ou manual do equipamento.'
+    },
+    {
+      id:'comp-sensores', category:'Componentes e peças', name:'Sensores (temperatura/NTC)', icon:'thermometer', imageKind:'eletric', diagramKind:'eletric',
+      description:'Sensores monitoram temperatura (ambiente, serpentina, descarga etc.) e enviam sinal ? placa eletrúnica. Falhas podem causar erros e mau funcionamento.',
+      specs:[['Função','Leitura de temperatura/condi??o'],['Tipos comuns','NTC (10k/20k/50k etc.) ? depende do modelo'],['Curva resist?ncia x temperatura','Pendente de documentação (específica por fabricante)'],['Localização','Ambiente, serpentina, descarga etc.']],
+      install:['Desenergizar o equipamento.','Instalar no mesmo ponto/encaixe original.','Garantir bom contato térmico quando aplic?vel.','Conectar plug/terminal corretamente na placa.'],
       use:['Evitar dobrar excessivamente o bulbo/cabo.','Manter sensor fixo no alojamento correto.'],
-      care:['Inspecionar oxidação em conectores.','Verificar isolamento do cabo.'],
+      care:['Inspecionar oxida??o em conectores.','Verificar isolamento do cabo.'],
       problems:[['Erro de sensor','Sensor aberto/curto, mau contato, leitura fora da faixa.'],['Ciclo irregular','Sensor mal posicionado ou fora de especificação.']],
-      solutions:['Medir resistência e comparar com tabela do fabricante.','Revisar conector/posicionamento e substituir se necessário.'],
-      manualNote:'A curva de resistência (kΩ x °C) varia por fabricante/modelo. Consulte o manual de serviço.' },
-    { id:'comp-placas', category:'Componentes e peças', name:'Placas eletrônicas', icon:'cpu', imageKind:'eletric', diagramKind:'eletric',
-      description:'A placa eletrônica comanda o funcionamento do equipamento (sensores, motores, compressor, comunicação). Diagnóstico deve ser feito com referência no manual.',
-      specs:[['Função','Controle e comando do sistema'],['Tipos','Placa evaporadora, condensadora, inversora'],['Tensão de alimentação','Conforme modelo'],['Compatibilidade','Específica por modelo/versão']],
-      install:['Desenergizar e aguardar descarga de capacitores (especialmente inverter).','Confirmar código/versão exata da placa compatível.','Transferir conexões uma a uma (fotos/etiquetas ajudam).','Verificar isolação e fixação para evitar curto/vibração.'],
+      solutions:['Medir resist?ncia e comparar com tabela do fabricante.','Revisar conector/posicionamento e substituir se necessário.'],
+      manualNote:'A curva de resist?ncia (k? x ?C) varia por fabricante/modelo. Consulte o manual de serviço.'
+    },
+    {
+      id:'comp-placas', category:'Componentes e peças', name:'Placas eletrúnicas', icon:'cpu', imageKind:'eletric', diagramKind:'eletric',
+      description:'A placa eletrúnica comanda o funcionamento do equipamento (sensores, motores, compressor, comunicação). Diagnóstico deve ser feito com referência no manual.',
+      specs:[['Função','Controle e comando do sistema'],['Tipos','Placa evaporadora, condensadora, inversora'],['Tensão de alimenta??o','Conforme modelo'],['Compatibilidade','Espec?fica por modelo/versão']],
+      install:['Desenergizar e aguardar descarga de capacitores (especialmente inverter).','Confirmar código/versão exata da placa compatével.','Transferir conexões uma a uma (fotos/etiquetas ajudam).','Verificar isola??o e fixa??o para evitar curto/vibração.'],
       use:['Corrigir a causa da falha antes de trocar (curto, surto, umidade).','Proteger contra surtos quando indicado.'],
       care:['Manter placa seca e limpa.','Verificar conectores frouxos e sinais de queimado.'],
-      problems:[['Não liga','Fusível, alimentação, fonte da placa.'],['Comandos erráticos','Mau contato, umidade, dano em componentes.']],
-      solutions:['Conferir alimentação/entradas e saídas conforme esquema.','Inspecionar trilhas e conectores; substituir por peça compatível.'],
-      manualNote:'Nunca substituir por placa "parecida" sem confirmar compatibilidade. Consulte manual/part number.' },
-    { id:'comp-compressores', category:'Componentes e peças', name:'Compressores', icon:'cog', imageKind:'eletric', diagramKind:'split',
-      description:'O compressor bombeia o fluido refrigerante no ciclo. Substituição exige procedimentos corretos de limpeza, vácuo e carga, além de correção da causa raiz.',
-      specs:[['Função','Compressão do fluido refrigerante'],['Tipos','Rotativo, scroll, alternativo, inverter (varia)'],['Fluido/óleo','Conforme fabricante/modelo'],['Dados elétricos','Pendente de documentação (modelo específico)']],
-      install:['Confirmar diagnóstico (não condenar sem testes).','Recuperar fluido e retirar compressor com segurança.','Corrigir causa da falha (contaminação, elétrica, retorno de líquido).','Seguir procedimento de brasagem (com proteção de nitrogênio quando aplicável).','Trocar filtro secador e avaliar limpeza do sistema.','Evacuar corretamente e carregar fluido conforme especificação.'],
-      use:['Operar dentro das condições especificadas.','Monitorar corrente e pressões na partida.'],
-      care:['Manter sistema limpo, seco e estanque.','Garantir ventilação adequada da condensadora.'],
-      problems:[['Não parte','Elétrica, capacitor, placa, proteção térmica, travamento.'],['Baixa eficiência','Desgaste interno, carga incorreta, restrição.']],
+      problems:[['Não liga','Fus?vel, alimenta??o, fonte da placa.'],['Comandos err?ticos','Mau contato, umidade, dano em componentes.']],
+      solutions:['Conferir alimenta??o/entradas e saídas conforme esquema.','Inspecionar trilhas e conectores; substituir por peça compatével.'],
+      manualNote:'Nunca substituir por placa "parecida" sem confirmar compatibilidade. Consulte manual/part number.'
+    },
+    {
+      id:'comp-compressores', category:'Componentes e peças', name:'Compressores', icon:'cog', imageKind:'eletric', diagramKind:'split',
+      description:'O compressor bombeia o fluido refrigerante no ciclo. Substitui??o exige procedimentos corretos de limpeza, vácuo e carga, além de corre??o da causa raiz.',
+      specs:[['Função','Compressão do fluido refrigerante'],['Tipos','Rotativo, scroll, alternativo, inverter (varia)'],['Fluido/?leo','Conforme fabricante/modelo'],['Dados elétricos','Pendente de documentação (modelo específico)']],
+      install:['Confirmar diagnóstico (não condenar sem testes).','Recuperar fluido e retirar compressor com segurança.','Corrigir causa da falha (contamina??o, elétrica, retorno de líquido).','Seguir procedimento de brasagem (com proteção de nitrog?nio quando aplic?vel).','Trocar filtro secador e avaliar limpeza do sistema.','Evacuar corretamente e carregar fluido conforme especificação.'],
+      use:['Operar dentro das condi??es especificadas.','Monitorar corrente e press?es na partida.'],
+      care:['Manter sistema limpo, seco e estanque.','Garantir ventila??o adequada da condensadora.'],
+      problems:[['Não parte','Elétrica, capacitor, placa, proteção térmica, travamento.'],['Baixa efici?ncia','Desgaste interno, carga incorreta, restri??o.']],
       solutions:['Realizar testes elétricos e de pressão antes da troca.','Após troca, garantir vácuo profundo e carga correta.'],
-      manualNote:'Modelo, óleo e fluidos são específicos. Consulte a etiqueta e o manual do fabricante.' },
-    { id:'comp-valvulas', category:'Componentes e peças', name:'Válvulas de serviço', icon:'circle-dot', imageKind:'split', diagramKind:'split',
+      manualNote:'Modelo, ?leo e fluidos são específicos. Consulte a etiqueta e o manual do fabricante.'
+    },
+    {
+      id:'comp-valvulas', category:'Componentes e peças', name:'Válvulas de serviço', icon:'circle-dot', imageKind:'split', diagramKind:'split',
       description:'Válvulas de serviço (Schrader/serviço na condensadora) permitem acesso ao sistema para medição, vácuo e carga. Devem ser estanques e protegidas.',
-      specs:[['Função','Acesso ao circuito frigorígeno'],['Tipos comuns','Schrader, válvulas de serviço 2/3 vias'],['Tamanhos','Conforme linha/equipamento'],['Vedação','Tampas e núcleos em bom estado']],
-      install:['Manter tampas de proteção sempre instaladas.','Usar ferramenta adequada para núcleo Schrader.','Conferir estanqueidade após intervenção.'],
-      use:['Conectar mangueiras com cuidado para não danificar o núcleo.','Fechar corretamente após procedimentos.'],
-      care:['Substituir núcleos/gaxetas danificados.','Evitar sujeira na porta de serviço.'],
-      problems:[['Vazamento na válvula','Núcleo defeituoso, tampa sem vedação, assento danificado.'],['Dificuldade de acesso','Obstrução ou válvula travada.']],
-      solutions:['Trocar núcleo Schrader e testar com detector/espuma.','Usar tampa com vedação adequada.'],
-      manualNote:'Tipos e posições variam por modelo. Consulte o manual do equipamento.' },
-    { id:'comp-tubulacoes', category:'Componentes e peças', name:'Tubulações de cobre', icon:'minus', imageKind:'split', diagramKind:'split',
-      description:'Tubos de cobre conduzem o fluido refrigerante entre evaporadora e condensadora. Devem ser próprios para refrigeração e instalados sem contaminação.',
-      specs:[['Material','Cobre para refrigeração'],['Diâmetros','Definidos pelo fabricante do equipamento'],['Estado','Limpo, desidratado, sem amassados'],['Isolamento','Necessário conforme linha/aplicação']],
+      specs:[['Função','Acesso ao circuito frigorígeno'],['Tipos comuns','Schrader, válvulas de serviço 2/3 vias'],['Tamanhos','Conforme linha/equipamento'],['Vedação','Tampas e n?cleos em bom estado']],
+      install:['Manter tampas de proteção sempre instaladas.','Usar ferramenta adequada para n?cleo Schrader.','Conferir estanqueidade após interven??o.'],
+      use:['Conectar mangueiras com cuidado para não danificar o n?cleo.','Fechar corretamente após procedimentos.'],
+      care:['Substituir n?cleos/gaxetas danificados.','Evitar sujeira na porta de serviço.'],
+      problems:[['Vazamento na válvula','N?cleo defeituoso, tampa sem vedação, assento danificado.'],['Dificuldade de acesso','Obstrução ou válvula travada.']],
+      solutions:['Trocar n?cleo Schrader e testar com detector/espuma.','Usar tampa com vedação adequada.'],
+      manualNote:'Tipos e posi??es variam por modelo. Consulte o manual do equipamento.'
+    },
+    {
+      id:'comp-tubulacoes', category:'Componentes e peças', name:'Tubulações de cobre', icon:'minus', imageKind:'split', diagramKind:'split',
+      description:'Tubos de cobre conduzem o fluido refrigerante entre evaporadora e condensadora. Devem ser próprios para refrigeração e instalados sem contamina??o.',
+      specs:[['Material','Cobre para refrigeração'],['Diâmetros','Definidos pelo fabricante do equipamento'],['Estado','Limpo, desidratado, sem amassados'],['Isolamento','Necess?rio conforme linha/aplicação']],
       install:['Selecionar bitolas conforme manual do equipamento.','Cortar, escarear e proteger contra sujeira/umidade.','Evitar amassamentos e vibração por contato com estruturas.','Isolar corretamente.'],
       use:['Respeitar limites de comprimento e desnível do fabricante.'],
-      care:['Inspecionar pontos de atrito e corrosão.','Manter fixação adequada.'],
-      problems:[['Vazamento','Furo por atrito, flare mal feito, corrosão.'],['Restrição','Amassamento ou dobra excessiva.']],
+      care:['Inspecionar pontos de atrito e corrosão.','Manter fixa??o adequada.'],
+      problems:[['Vazamento','Furo por atrito, flare mal feito, corrosão.'],['Restri??o','Amassamento ou dobra excessiva.']],
       solutions:['Corrigir trecho danificado e refazer conexões.','Rever suporte e proteção mecânica.'],
-      manualNote:'Diâmetros e limites devem seguir o manual do modelo específico.' },
-    { id:'comp-conexoes', category:'Componentes e peças', name:'Conexões e flare', icon:'link', imageKind:'eletric', diagramKind:'eletric',
+      manualNote:'Diâmetros e limites devem seguir o manual do modelo específico.'
+    },
+    {
+      id:'comp-conexoes', category:'Componentes e peças', name:'Conexões e flare', icon:'link', imageKind:'eletric', diagramKind:'eletric',
       description:'Conexões unem trechos de tubulação e equipamentos. A qualidade do flange (flare) e o torque correto são fundamentais para evitar vazamentos.',
-      specs:[['Tipos comuns','Flare, solda, porca, união'],['Medidas','Compatíveis com a tubulação'],['Torque','Pendente de documentação (conforme fabricante/bitola)'],['Vedação','Assentamento limpo e sem danos']],
+      specs:[['Tipos comuns','Flare, solda, porca, uni?o'],['Medidas','Compatéveis com a tubulação'],['Torque','Pendente de documentação (conforme fabricante/bitola)'],['Vedação','Assentamento limpo e sem danos']],
       install:['Usar porcas e flanges em bom estado.','Fazer flare uniforme e sem trincas.','Apertar com torque recomendado pelo fabricante.','Testar estanqueidade após montagem.'],
       use:['Evitar reapertos excessivos que deformem o flare.'],
-      care:['Proteger roscas e superfícies de assentamento.','Substituir peças danificadas.'],
+      care:['Proteger roscas e superf?cies de assentamento.','Substituir peças danificadas.'],
       problems:[['Vazamento no flare','Flare trincado, sujo, torque inadequado.'],['Porca espanada','Ferramenta incorreta ou desalinhamento.']],
-      solutions:['Refazer flare e usar chave adequada (preferencialmente torquímetro).','Substituir porca/conexão danificada.'],
-      manualNote:'Valores de torque variam por bitola e fabricante. Consulte o manual.' },
-    { id:'comp-isolamentos', category:'Componentes e peças', name:'Isolamentos térmicos', icon:'layers', imageKind:'split', diagramKind:'split',
-      description:'Isolamentos térmicos para linhas frigoríficas e drenos reduzem troca de calor e evitam condensação. Escolha conforme diâmetro e aplicação.',
-      specs:[['Material comum','Elastômero expandido'],['Formato','Tubo esponjoso, fita, manta'],['Diâmetros','Compatíveis com a tubulação'],['Espessura','Pendente de documentação (depende do projeto/ambiente)']],
+      solutions:['Refazer flare e usar chave adequada (preferencialmente torqu?metro).','Substituir porca/conexão danificada.'],
+      manualNote:'Valores de torque variam por bitola e fabricante. Consulte o manual.'
+    },
+    {
+      id:'comp-isolamentos', category:'Componentes e peças', name:'Isolamentos térmicos', icon:'layers', imageKind:'split', diagramKind:'split',
+      description:'Isolamentos térmicos para linhas frigor?ficas e drenos reduzem troca de calor e evitam condensa??o. Escolha conforme diâmetro e aplicação.',
+      specs:[['Material comum','Elast?mero expandido'],['Formato','Tubo esponjoso, fita, manta'],['Diâmetros','Compatéveis com a tubulação'],['Espessura','Pendente de documentação (depende do projeto/ambiente)']],
       install:['Aplicar sobre tubulação limpa e seca.','Vedar juntas e emendas completamente.','Proteger contra UV quando instalado externamente.'],
       use:['Cobrir toda a extensão necessária, incluindo conexões críticas.'],
       care:['Substituir trechos ressecados ou abertos.','Verificar após manutenções.'],
-      problems:[['Condensação externa','Emendas abertas, espessura insuficiente.'],['Degradação','Exposição ao sol sem proteção.']],
-      solutions:['Revedar com fita adequada e complementar isolamento.','Aplicar proteção UV/pintura compatível quando indicado.'],
-      manualNote:'Escolha espessura e tipo conforme recomendação do fabricante e condições do local.' }
+      problems:[['Condensa??o externa','Emendas abertas, espessura insuficiente.'],['Degrada??o','Exposição ao sol sem proteção.']],
+      solutions:['Revedar com fita adequada e complementar isolamento.','Aplicar proteção UV/pintura compatével quando indicado.'],
+      manualNote:'Escolha espessura e tipo conforme recomenda??o do fabricante e condi??es do local.'
+    }
   ];
 
   /* ---------- Library UI ---------- */
@@ -2207,6 +2146,7 @@
     const q = (document.getElementById('librarySearch').value || '').toLowerCase().trim();
     const container = document.getElementById('libraryContent');
     const cats = getLibraryCategories();
+
     if(q){
       const results = LIBRARY.filter(it => {
         const blob = `${it.name} ${it.category} ${it.description} ${it.install.join(' ')} ${it.problems.map(p=>p.join(' ')).join(' ')}`.toLowerCase();
@@ -2214,39 +2154,72 @@
       });
       if(!results.length){
         container.innerHTML = `<div class="panel">${emptyState('search','Nenhum item encontrado','Tente buscar por "bomba", "vácuo", "split", "capacitor" etc.')}</div>`;
-        refreshIcons(); return;
+        refreshIcons();
+        return;
       }
-      container.innerHTML = `<div class="panel"><div class="list">${results.map(it => `
-        <div class="list-item clickable" onclick="openLibraryItem('${it.id}')">
-          <div class="li-icon"><i data-lucide="${it.icon || 'book-open'}"></i></div>
-          <div class="li-body"><div class="li-title">${escapeHtml(it.name)}</div><div class="li-sub">${escapeHtml(it.category)}</div></div>
-          <div class="li-meta"><span class="chevron"><i data-lucide="chevron-right"></i></span></div>
-        </div>`).join('')}</div></div>`;
-      refreshIcons(); return;
+      container.innerHTML = `
+        <div class="panel">
+          <div class="list">
+            ${results.map(it => `
+              <div class="list-item clickable" onclick="openLibraryItem('${it.id}')">
+                <div class="li-icon"><i data-lucide="${it.icon || 'book-open'}"></i></div>
+                <div class="li-body">
+                  <div class="li-title">${escapeHtml(it.name)}</div>
+                  <div class="li-sub">${escapeHtml(it.category)}</div>
+                </div>
+                <div class="li-meta"><span class="chevron"><i data-lucide="chevron-right"></i></span></div>
+              </div>`).join('')}
+          </div>
+        </div>`;
+      refreshIcons();
+      return;
     }
-    container.innerHTML = `<div class="lib-cats">${cats.map(cat => {
-      const items = LIBRARY.filter(i => i.category === cat);
-      return `<div class="lib-cat">
-        <div class="lib-cat-head">
-          <div class="lib-cat-icon"><i data-lucide="${iconForCategory(cat)}"></i></div>
-          <div><div class="lib-cat-title">${escapeHtml(cat)}</div><div class="lib-cat-count">${items.length} itens com guia visual</div></div>
-        </div>
-        <div class="lib-items">${items.map(it => `
-          <button class="lib-item-link" onclick="openLibraryItem('${it.id}')">
-            <span><i data-lucide="${it.icon || 'file-text'}"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(it.name)}</span></span>
-            <i data-lucide="chevron-right" style="width:16px;height:16px;color:#71839a;flex:0 0 16px"></i>
-          </button>`).join('')}</div>
+
+    container.innerHTML = `
+      <div class="lib-cats">
+        ${cats.map(cat => {
+          const items = LIBRARY.filter(i => i.category === cat);
+          return `
+            <div class="lib-cat">
+              <div class="lib-cat-head">
+                <div class="lib-cat-icon"><i data-lucide="${iconForCategory(cat)}"></i></div>
+                <div>
+                  <div class="lib-cat-title">${escapeHtml(cat)}</div>
+                  <div class="lib-cat-count">${items.length} itens com guia visual</div>
+                </div>
+              </div>
+              <div class="lib-items">
+                ${items.map(it => `
+                  <button class="lib-item-link" onclick="openLibraryItem('${it.id}')">
+                    <span><i data-lucide="${it.icon || 'file-text'}"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(it.name)}</span></span>
+                    <i data-lucide="chevron-right" style="width:16px;height:16px;color:#71839a;flex:0 0 16px"></i>
+                  </button>
+                `).join('')}
+              </div>
+            </div>`;
+        }).join('')}
       </div>`;
-    }).join('')}</div>`;
     refreshIcons();
   }
 
-  function openLibraryItem(id){ currentLibraryItemId = id; showScreen('library-detail'); }
+  function openLibraryItem(id){
+    currentLibraryItemId = id;
+    showScreen('library-detail');
+  }
+
+  function diagramFor(kind){
+    // reuse manualSVG for consistent visuals; wrap in larger frame
+    return manualSVG(kind).replace('viewBox="0 0 240 180"', 'viewBox="0 0 240 180"');
+  }
 
   function renderLibraryDetail(){
     const it = LIBRARY.find(x => x.id === currentLibraryItemId);
     const el = document.getElementById('libraryDetailContent');
-    if(!it){ el.innerHTML = `<div class="panel">${emptyState('book-x','Item não encontrado','O item selecionado não está disponível.')}</div>`; refreshIcons(); return; }
+    if(!it){
+      el.innerHTML = `<div class="panel">${emptyState('book-x','Item não encontrado','O item selecionado não está disponível.')}</div>`;
+      refreshIcons();
+      return;
+    }
     const related = LIBRARY.filter(x => x.category === it.category && x.id !== it.id).slice(0,6);
     el.innerHTML = `
       <div class="manual-layout">
@@ -2269,31 +2242,48 @@
 
           <div class="info-grid">
             <div class="info-block">
-              <h3><i data-lucide="list-checks"></i>Especificações / dados</h3>
-              <div class="spec-list">${it.specs.map(([k,v]) => `
-                <div class="spec-row"><div class="spec-k">${escapeHtml(k)}</div><div class="spec-v">${escapeHtml(v)}</div></div>`).join('')}</div>
+              <h3><i data-lucide="list-checks"></i>Especifica??es / dados</h3>
+              <div class="spec-list">
+                ${it.specs.map(([k,v]) => `
+                  <div class="spec-row">
+                    <div class="spec-k">${escapeHtml(k)}</div>
+                    <div class="spec-v">${escapeHtml(v)}</div>
+                  </div>`).join('')}
+              </div>
             </div>
+
             <div class="info-block">
               <h3><i data-lucide="hard-hat"></i>Passo a passo (instalação/aplicação)</h3>
-              <div class="step-list">${it.install.map((s,i) => `
-                <div class="step"><div class="step-n">${i+1}</div><div class="step-text">${escapeHtml(s)}</div></div>`).join('')}</div>
+              <div class="step-list">
+                ${it.install.map((s, i) => `
+                  <div class="step">
+                    <div class="step-n">${i+1}</div>
+                    <div class="step-text">${escapeHtml(s)}</div>
+                  </div>`).join('')}
+              </div>
             </div>
+
             <div class="info-block">
-              <h3><i data-lucide="circle-play"></i>Modo de utilização</h3>
+              <h3><i data-lucide="circle-play"></i>Modo de utiliza??o</h3>
               <ul>${it.use.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
             </div>
+
             <div class="info-block">
               <h3><i data-lucide="shield-alert"></i>Cuidados importantes</h3>
               <ul>${it.care.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
             </div>
+
             <div class="info-block">
               <h3><i data-lucide="triangle-alert"></i>Problemas comuns</h3>
-              <div class="spec-list">${it.problems.map(([p,c]) => `
-                <div style="padding:10px 0;border-bottom:1px dashed #263244">
-                  <div style="font-weight:700;color:#f1f5f9;font-size:13px;margin-bottom:4px">${escapeHtml(p)}</div>
-                  <div style="font-size:12px;color:#c2cfdb;line-height:1.65">${escapeHtml(c)}</div>
-                </div>`).join('')}</div>
+              <div class="spec-list">
+                ${it.problems.map(([p,c]) => `
+                  <div style="padding:10px 0;border-bottom:1px dashed #263244">
+                    <div style="font-weight:700;color:#f1f5f9;font-size:13px;margin-bottom:4px">${escapeHtml(p)}</div>
+                    <div style="font-size:12px;color:#c2cfdb;line-height:1.65">${escapeHtml(c)}</div>
+                  </div>`).join('')}
+              </div>
             </div>
+
             <div class="info-block">
               <h3><i data-lucide="wrench"></i>Soluções recomendadas</h3>
               <ul>${it.solutions.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
@@ -2303,7 +2293,10 @@
           <div class="section" style="margin-top:14px">
             <div class="info-block">
               <h3><i data-lucide="file-text"></i>Manual / documentação</h3>
-              <div class="pending-box"><strong>Referência técnica (verificar modelo):</strong><br>${escapeHtml(it.manualNote || 'Consulte o manual oficial do fabricante para o modelo exato.')}</div>
+              <div class="pending-box">
+                <strong>Referência técnica (verificar modelo):</strong><br>
+                ${escapeHtml(it.manualNote || 'Consulte o manual oficial do fabricante para o modelo exato.')}
+              </div>
               <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
                 <button class="btn btn-secondary btn-sm" onclick="copyManualSummary('${it.id}')"><i data-lucide="copy"></i>Copiar resumo</button>
                 <button class="btn btn-ghost btn-sm" onclick="createNoteFromLibrary('${it.id}')"><i data-lucide="notebook-pen"></i>Criar anotação</button>
@@ -2315,10 +2308,13 @@
 
         <div style="display:flex;flex-direction:column;gap:14px">
           <div class="diagram-card">
-            <div class="diagram-head"><h3><i data-lucide="image"></i>Diagrama visual</h3><span class="pill blue">Ilustrativo</span></div>
+            <div class="diagram-head">
+              <h3><i data-lucide="image"></i>Diagrama visual</h3>
+              <span class="pill blue">Ilustrativo</span>
+            </div>
             <div class="diagram-body">
               ${manualSVG(it.diagramKind || it.imageKind || 'generic')}
-              <div class="diagram-caption">Ilustração de referência para apoio em campo. Confirme medidas, ligações e procedimentos no manual do fabricante do modelo específico.</div>
+              <div class="diagram-caption">Ilustra??o de referência para apoio em campo. Confirme medidas, liga??es e procedimentos no manual do fabricante do modelo específico.</div>
               <div class="diagram-legend">
                 <span class="legend-item"><span class="legend-dot" style="background:#43c1ff"></span>Componente/linha</span>
                 <span class="legend-item"><span class="legend-dot" style="background:#57e2ad"></span>Fluxo/saída</span>
@@ -2326,37 +2322,113 @@
               </div>
             </div>
           </div>
+
           <div class="diagram-card">
-            <div class="diagram-head"><h3><i data-lucide="clipboard-check"></i>Checklist rápido</h3></div>
-            <div class="diagram-body"><div class="step-list">${it.install.slice(0,5).map((s,i)=>`
-              <div class="step" style="padding:8px 0"><div class="step-n" style="background:rgba(53,211,154,.12);color:#7ce8be">${i+1}</div><div class="step-text" style="font-size:12px">${escapeHtml(s)}</div></div>`).join('')}</div></div>
+            <div class="diagram-head">
+              <h3><i data-lucide="clipboard-check"></i>Checklist rápido</h3>
+            </div>
+            <div class="diagram-body">
+              <div class="step-list">
+                ${it.install.slice(0,5).map((s,i)=>`
+                  <div class="step" style="padding:8px 0">
+                    <div class="step-n" style="background:rgba(53,211,154,.12);color:#7ce8be">${i+1}</div>
+                    <div class="step-text" style="font-size:12px">${escapeHtml(s)}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
           </div>
-          ${related.length ? `<div class="panel"><div class="panel-pad" style="padding-bottom:10px"><div style="font-size:14px;font-weight:800;margin-bottom:4px">Itens relacionados</div><div class="subtle">Mais conteúdos desta categoria</div></div>
-            <div class="list">${related.map(r => `
-              <div class="list-item clickable" onclick="openLibraryItem('${r.id}')">
-                <div class="li-icon gray"><i data-lucide="${r.icon || 'book-open'}"></i></div>
-                <div class="li-body"><div class="li-title">${escapeHtml(r.name)}</div><div class="li-sub">${escapeHtml(r.category)}</div></div>
-                <div class="li-meta"><span class="chevron"><i data-lucide="chevron-right"></i></span></div>
-              </div>`).join('')}</div></div>` : ''}
+
+          ${related.length ? `
+          <div class="panel">
+            <div class="panel-pad" style="padding-bottom:10px">
+              <div style="font-size:14px;font-weight:800;margin-bottom:4px">Itens relacionados</div>
+              <div class="subtle">Mais conteúdos desta categoria</div>
+            </div>
+            <div class="list">
+              ${related.map(r => `
+                <div class="list-item clickable" onclick="openLibraryItem('${r.id}')">
+                  <div class="li-icon gray"><i data-lucide="${r.icon || 'book-open'}"></i></div>
+                  <div class="li-body">
+                    <div class="li-title">${escapeHtml(r.name)}</div>
+                    <div class="li-sub">${escapeHtml(r.category)}</div>
+                  </div>
+                  <div class="li-meta"><span class="chevron"><i data-lucide="chevron-right"></i></span></div>
+                </div>`).join('')}
+            </div>
+          </div>` : ''}
         </div>
-      </div>`;
+      </div>
+    `;
     refreshIcons();
   }
 
   function copyManualSummary(id){
+    const it = LIBRARY.find(x=>x.id===id);
+    if(!it) return;
+    const text = [
+      `${it.name} (${it.category})`,
+      '',
+      it.description,
+      '',
+      'Passos principais:',
+      ...it.install.slice(0,6).map((x,i)=>`${i+1}. ${x}`),
+      '',
+      'Cuidados:',
+      ...it.care.map(x=>'- '+x),
+      '',
+      'Problemas comuns:',
+      ...it.problems.map(p=>`- ${p[0]}: ${p[1]}`)
+    ].join('\n');
+    navigator.clipboard?.writeText(text).then(()=>showToast('Resumo copiado.', 'success')).catch(()=>{
+      const ta = document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Resumo copiado.', 'success');
+    });
+  }
+
+  function createNoteFromLibrary(id){
+    const it = LIBRARY.find(x=>x.id===id);
+    if(!it) return;
+    openNoteModal(null, null, {
+      title: `Referência: ${it.name}`,
+      category: 'Instalação',
+      body: `${it.description}\n\nPassos principais:\n- ${it.install.slice(0,5).join('\n- ')}\n\nPontos de atenção:\n- ${it.care.join('\n- ')}\n\nObservação: ${it.manualNote || 'Consultar manual do fabricante.'}`
+    });
+  }
+
+  function copyManualSummary(id){
     const it = LIBRARY.find(x=>x.id===id); if(!it) return;
-    const text = [`${it.name} (${it.category})`,'',it.description,'','Passos principais:',...it.install.slice(0,6).map((x,i)=>`${i+1}. ${x}`),'','Cuidados:',...it.care.map(x=>'- '+x),'','Problemas comuns:',...it.problems.map(p=>`- ${p[0]}: ${p[1]}`),'','Observação: ' + (it.manualNote || 'Consultar manual do fabricante.')].join('\n');
-    navigator.clipboard?.writeText(text).then(()=>showToast('Resumo copiado.', 'success')).catch(()=>{ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Resumo copiado.', 'success'); });
+    const text = [
+      `${it.name} (${it.category})`,
+      '',
+      it.description,
+      '',
+      'Passos principais:',
+      ...it.install.slice(0,6).map((x,i)=>`${i+1}. ${x}`),
+      '',
+      'Cuidados:',
+      ...it.care.map(x=>'- '+x),
+      '',
+      'Problemas comuns:',
+      ...it.problems.map(p=>`- ${p[0]}: ${p[1]}`),
+      '',
+      'Observação: ' + (it.manualNote || 'Consultar manual do fabricante.')
+    ].join('\n');
+    navigator.clipboard?.writeText(text).then(()=>showToast('Resumo copiado.', 'success')).catch(()=>{
+      const ta = document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); showToast('Resumo copiado.', 'success');
+    });
   }
   function createNoteFromLibrary(id){
     const it = LIBRARY.find(x=>x.id===id); if(!it) return;
-    openNoteModal(null, null, { title:`Referência: ${it.name}`, category:'Instalação', body:`${it.description}\n\nPassos principais:\n- ${it.install.slice(0,5).join('\n- ')}\n\nPontos de atenção:\n- ${it.care.join('\n- ')}\n\nObservação: ${it.manualNote || 'Consultar manual do fabricante.'}` });
+    openNoteModal(null, null, {
+      title: `Referência: ${it.name}`,
+      category: 'Instalação',
+      body: `${it.description}\n\nPassos principais:\n- ${it.install.slice(0,5).join('\n- ')}\n\nPontos de atenção:\n- ${it.care.join('\n- ')}\n\nObservação: ${it.manualNote || 'Consultar manual do fabricante.'}`
+    });
   }
 
   /* ---------- Clients ---------- */
   function renderClients(){
     const q = (document.getElementById('clientSearch').value || '').toLowerCase().trim();
-    const sort = document.getElementById('clientSort').value;
+    const sort = document.getElementById('clientSort') ? document.getElementById('clientSort').value : 'recent';
     let list = db.clients.slice();
     if(q){ list = list.filter(c => (`${c.name} ${c.phone} ${c.city} ${c.address} ${c.doc} ${c.notes}`).toLowerCase().includes(q)); }
     list.sort((a,b) => {
@@ -2364,8 +2436,10 @@
       if(sort === 'city') return (a.city||'').localeCompare(b.city||'', 'pt-BR') || (a.name||'').localeCompare(b.name||'', 'pt-BR');
       return String(b.createdAt||'').localeCompare(String(a.createdAt||''));
     });
-    document.getElementById('clientsSubtitle').textContent = `${list.length} ${list.length===1?'cliente':'clientes'} ${q?'encontrado(s)':'cadastrado(s)'}`;
+    const sub = document.getElementById('clientsSubtitle');
+    if(sub) sub.textContent = `${list.length} ${list.length===1?'cliente':'clientes'} ${q?'encontrado(s)':'cadastrado(s)'}`;
     const el = document.getElementById('clientsList');
+    if(!el) return;
     if(!list.length){
       el.innerHTML = emptyState('users','Nenhum cliente encontrado','Cadastre um cliente para organizar equipamentos, serviços e histórico.', q ? '' : `<button class="btn btn-primary btn-sm" id="clientsEmptyBtn"><i data-lucide="plus"></i>Novo cliente</button>`);
       const b = document.getElementById('clientsEmptyBtn'); if(b) b.onclick = ()=>openClientModal();
@@ -2395,7 +2469,11 @@
   function renderClientDetail(){
     const c = getClient(currentClientId);
     const container = document.getElementById('clientDetailContent');
-    if(!c){ container.innerHTML = emptyState('user-x','Cliente não encontrado','O cliente pode ter sido removido.', `<button class="btn btn-secondary btn-sm" onclick="showScreen('clients')">Voltar</button>`); refreshIcons(); return; }
+    if(!container) return;
+    if(!c){
+      container.innerHTML = emptyState('user-x','Cliente não encontrado','O cliente pode ter sido removido.', `<button class="btn btn-secondary btn-sm" onclick="showScreen('clients')">Voltar</button>`);
+      refreshIcons(); return;
+    }
     const services = sortByDateDesc(db.services.filter(s => s.clientId === c.id));
     const notes = sortByDateDesc(db.notes.filter(n => n.clientId === c.id), 'updatedAt');
     const budgets = sortByDateDesc(db.budgets.filter(b => b.clientId === c.id));
@@ -2511,7 +2589,7 @@
         </div>
         ${e.notes ? `<div class="service-desc" style="margin-top:12px"><span class="muted">Obs. técnica:</span> ${escapeHtml(e.notes)}</div>` : ''}
         <div class="service-footer">
-          <div class="subtle">ID interno: ${escapeHtml(e.id.slice(-6).toUpperCase())}</div>
+          <div class="subtle">ID interno: ${escapeHtml((e.id||'').slice(-6).toUpperCase())}</div>
           <div class="row">
             <button class="btn btn-ghost btn-sm" onclick="openEquipmentModal('${client.id}','${e.id}')"><i data-lucide="pencil"></i>Editar</button>
             <button class="btn btn-danger btn-sm" onclick="deleteEquipment('${client.id}','${e.id}')"><i data-lucide="trash-2"></i>Excluir</button>
@@ -2519,6 +2597,11 @@
         </div>
       </div>`;
     }).join('');
+  }
+
+  function renderClientHistory(services){
+    if(!services.length) return `<div class="panel">${emptyState('history','Nenhum serviço registrado','Os atendimentos deste cliente aparecerão aqui.')}</div>`;
+    return services.map(serviceCard).join('');
   }
 
   function serviceCard(s){
@@ -2555,21 +2638,20 @@
       </div>
     </div>`;
   }
-  function renderClientHistory(services){ if(!services.length) return `<div class="panel">${emptyState('history','Nenhum serviço registrado','Os atendimentos deste cliente aparecerão aqui.')}</div>`; return services.map(serviceCard).join(''); }
-
-
 
   /* ---------- Services ---------- */
   function renderServices(){
-    const q = (document.getElementById('serviceSearch').value || '').toLowerCase().trim();
-    const fType = document.getElementById('serviceTypeFilter').value;
-    const fStatus = document.getElementById('serviceStatusFilter').value;
+    const q = (document.getElementById('serviceSearch')?.value || '').toLowerCase().trim();
+    const fType = document.getElementById('serviceTypeFilter')?.value || '';
+    const fStatus = document.getElementById('serviceStatusFilter')?.value || '';
     let list = sortByDateDesc(db.services);
     if(fType) list = list.filter(s => s.type === fType);
     if(fStatus) list = list.filter(s => s.status === fStatus);
     if(q) list = list.filter(s => { const c=getClient(s.clientId); const blob = `${s.code} ${s.type} ${s.status} ${s.description} ${s.materials} ${c?.name||''}`.toLowerCase(); return blob.includes(q); });
-    document.getElementById('servicesSubtitle').textContent = `${list.length} ${list.length===1?'serviço encontrado':'serviços encontrados'}`;
+    const sub = document.getElementById('servicesSubtitle');
+    if(sub) sub.textContent = `${list.length} ${list.length===1?'serviço encontrado':'serviços encontrados'}`;
     const el = document.getElementById('servicesList');
+    if(!el) return;
     if(!list.length){ el.innerHTML = `<div class="panel">${emptyState('clipboard-list','Nenhum serviço encontrado','Ajuste os filtros ou registre um novo atendimento.')}</div>`; refreshIcons(); return; }
     el.innerHTML = list.map(serviceCard).join('');
     refreshIcons();
@@ -2592,19 +2674,19 @@
     </div>`;
   }
   function renderNotes(){
-    const q = (document.getElementById('notesSearch').value || '').toLowerCase().trim();
-    const fCat = document.getElementById('notesCategoryFilter').value;
+    const q = (document.getElementById('notesSearch')?.value || '').toLowerCase().trim();
+    const fCat = document.getElementById('notesCategoryFilter')?.value || '';
     let list = sortByDateDesc(db.notes, 'updatedAt');
     if(fCat === '__fav__') list = list.filter(n => n.favorite);
     else if(fCat) list = list.filter(n => n.category === fCat);
     if(q) list = list.filter(n => (`${n.title} ${n.body} ${n.category} ${getClient(n.clientId)?.name||''}`).toLowerCase().includes(q));
-    document.getElementById('notesSubtitle').textContent = `${list.length} ${list.length===1?'anotação':'anotações'}`;
-    const el = document.getElementById('notesList');
+    const sub = document.getElementById('notesSubtitle'); if(sub) sub.textContent = `${list.length} ${list.length===1?'anotação':'anotações'}`;
+    const el = document.getElementById('notesList'); if(!el) return;
     if(!list.length){ el.innerHTML = `<div class="panel" style="grid-column:1/-1">${emptyState('notebook-pen','Nenhuma anotação','Registre senhas de Wi-Fi, detalhes técnicos, observações e lembretes.')}</div>`; refreshIcons(); return; }
     el.innerHTML = list.map(noteCard).join('');
     refreshIcons();
   }
-  function toggleFavorite(id){ const n = db.notes.find(x=>x.id===id); if(!n) return; n.favorite = !n.favorite; n.updatedAt = nowISO(); saveDB(); renderNotes(); if(currentScreen==='home') renderHome(); }
+  function toggleFavorite(id){ const n=db.notes.find(x=>x.id===id); if(!n) return; n.favorite=!n.favorite; n.updatedAt=nowISO(); saveDB(); renderNotes(); if(currentScreen==='home') renderHome(); }
 
   /* ---------- Agenda ---------- */
   function agendaCard(a){
@@ -2638,17 +2720,17 @@
     </div>`;
   }
   function renderAgenda(){
-    const q = (document.getElementById('agendaSearch').value || '').toLowerCase().trim();
-    const fType = document.getElementById('agendaTypeFilter').value;
-    const fStatus = document.getElementById('agendaStatusFilter').value;
+    const q = (document.getElementById('agendaSearch')?.value || '').toLowerCase().trim();
+    const fType = document.getElementById('agendaTypeFilter')?.value || '';
+    const fStatus = document.getElementById('agendaStatusFilter')?.value || '';
     let list = sortByDateAsc(db.agenda);
     if(fType) list = list.filter(a => a.type === fType);
     if(fStatus) list = list.filter(a => (a.status||'Pendente') === fStatus);
     if(q) list = list.filter(a => { const c=getClient(a.clientId); const blob=`${a.title} ${a.type} ${a.status} ${a.location} ${a.notes} ${c?.name||''}`.toLowerCase(); return blob.includes(q); });
     const pending = list.filter(a => a.status !== 'Concluído');
     const done = list.filter(a => a.status === 'Concluído');
-    document.getElementById('agendaSubtitle').textContent = `${pending.length} pendente(s) • ${done.length} concluído(s)`;
-    const el = document.getElementById('agendaList');
+    const sub = document.getElementById('agendaSubtitle'); if(sub) sub.textContent = `${pending.length} pendente(s) • ${done.length} concluído(s)`;
+    const el = document.getElementById('agendaList'); if(!el) return;
     const sections = [];
     if(pending.length) sections.push(`<div class="section"><div class="section-head"><div><div class="section-title" style="font-size:16px">Próximos compromissos</div></div></div><div class="list">${pending.map(agendaCard).join('')}</div></div>`);
     if(done.length) sections.push(`<div class="section"><div class="section-head"><div><div class="section-title" style="font-size:16px">Concluídos</div></div></div><div class="list">${done.map(agendaCard).join('')}</div></div>`);
@@ -2659,8 +2741,8 @@
 
   /* ---------- Finance ---------- */
   function renderFinance(){
-    const q = (document.getElementById('financeSearch').value || '').toLowerCase().trim();
-    const fStatus = document.getElementById('financeStatusFilter').value;
+    const q = (document.getElementById('financeSearch')?.value || '').toLowerCase().trim();
+    const fStatus = document.getElementById('financeStatusFilter')?.value || '';
     let list = sortByDateDesc(db.budgets);
     if(fStatus) list = list.filter(b => b.status === fStatus);
     if(q) list = list.filter(b => { const c=getClient(b.clientId); const blob=`${b.description} ${b.status} ${c?.name||''}`.toLowerCase(); return blob.includes(q); });
@@ -2671,13 +2753,14 @@
     const month = todayISO().slice(0,7);
     const monthTotal = db.budgets.filter(b => String(b.date||'').slice(0,7) === month).reduce((s,b)=>s + Number(b.total||0), 0);
 
-    document.getElementById('finTotalBudgeted').textContent = fmtMoney(totalBudgeted);
-    document.getElementById('finTotalReceived').textContent = fmtMoney(totalReceived);
-    document.getElementById('finTotalPending').textContent = fmtMoney(totalPending);
-    document.getElementById('finMonthTotal').textContent = fmtMoney(monthTotal);
-    document.getElementById('financeSubtitle').textContent = `${list.length} ${list.length===1?'registro':'registros'} • ${fmtMoney(totalPending)} pendente(s)`;
+    const set = (id,val) => { const el=document.getElementById(id); if(el) el.textContent = val; };
+    set('finTotalBudgeted', fmtMoney(totalBudgeted));
+    set('finTotalReceived', fmtMoney(totalReceived));
+    set('finTotalPending', fmtMoney(totalPending));
+    set('finMonthTotal', fmtMoney(monthTotal));
+    const sub = document.getElementById('financeSubtitle'); if(sub) sub.textContent = `${list.length} ${list.length===1?'registro':'registros'} • ${fmtMoney(totalPending)} pendente(s)`;
 
-    const el = document.getElementById('financeList');
+    const el = document.getElementById('financeList'); if(!el) return;
     if(!list.length){ el.innerHTML = `<tr><td colspan="7" style="padding:0">${emptyState('wallet','Nenhum orçamento encontrado','Crie um orçamento para controlar valores e pagamentos.')}</td></tr>`; refreshIcons(); return; }
     el.innerHTML = list.map(b => {
       const c = getClient(b.clientId);
@@ -2698,23 +2781,157 @@
     refreshIcons();
   }
 
+  /* ---------- Navigation / Events ---------- */
+  function bindEvents(){
+    document.querySelectorAll('.nav-item[data-screen]').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.screen));
+    });
+    document.querySelectorAll('.rail-btn[data-screen]').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.screen));
+    });
+    const brandHome = document.getElementById('brandHome');
+    if(brandHome) brandHome.addEventListener('click', () => navigate('home'));
+    const btnGlobalSearch = document.getElementById('btnGlobalSearch');
+    if(btnGlobalSearch) btnGlobalSearch.addEventListener('click', () => {
+      if(typeof openGlobalSearch === 'function') openGlobalSearch();
+      else { const s = document.getElementById('clientSearch'); if(s){ navigate('clients'); setTimeout(()=>s.focus(),120);} }
+    });
+    const btnQuickAdd = document.getElementById('btnQuickAdd');
+    if(btnQuickAdd) btnQuickAdd.addEventListener('click', () => {
+      if(currentScreen === 'clients' || currentScreen === 'client-detail') { if(typeof openNewClientModal==='function') openNewClientModal(); return; }
+      if(currentScreen === 'services') { if(typeof openServiceModal==='function') openServiceModal(); return; }
+      if(currentScreen === 'agenda') { if(typeof openAgendaModal==='function') openAgendaModal(); return; }
+      if(currentScreen === 'notes') { if(typeof openNoteModal==='function') openNoteModal(); return; }
+      if(typeof openQuickAddModal==='function') openQuickAddModal();
+      else if(typeof openNewClientModal==='function') openNewClientModal();
+    });
+
+    // Home quick actions
+    const qaNewClient = document.getElementById('qaNewClient');
+    if(qaNewClient) qaNewClient.addEventListener('click', ()=> typeof openNewClientModal==='function' && openNewClientModal());
+    const qaNewService = document.getElementById('qaNewService');
+    if(qaNewService) qaNewService.addEventListener('click', ()=> typeof openServiceModal==='function' && openServiceModal());
+    const qaNewAgenda = document.getElementById('qaNewAgenda');
+    if(qaNewAgenda) qaNewAgenda.addEventListener('click', ()=> typeof openAgendaModal==='function' && openAgendaModal());
+    const qaOpenRoute = document.getElementById('qaOpenRoute');
+    if(qaOpenRoute) qaOpenRoute.addEventListener('click', ()=> navigate('route'));
+
+    const addClientBtn = document.getElementById('addClientBtn');
+    if(addClientBtn) addClientBtn.addEventListener('click', ()=> typeof openNewClientModal==='function' && openNewClientModal());
+    const addServiceBtn = document.getElementById('addServiceBtn');
+    if(addServiceBtn) addServiceBtn.addEventListener('click', ()=> typeof openServiceModal==='function' && openServiceModal());
+    const addAgendaBtn = document.getElementById('addAgendaBtn');
+    if(addAgendaBtn) addAgendaBtn.addEventListener('click', ()=> typeof openAgendaModal==='function' && openAgendaModal());
+    const addNoteBtn = document.getElementById('addNoteBtn');
+    if(addNoteBtn) addNoteBtn.addEventListener('click', ()=> typeof openNoteModal==='function' && openNoteModal());
+    const addBudgetBtn = document.getElementById('addBudgetBtn');
+    if(addBudgetBtn) addBudgetBtn.addEventListener('click', ()=> typeof openBudgetModal==='function' && openBudgetModal());
+
+    // Filters / search inputs
+    const clientSearch = document.getElementById('clientSearch');
+    if(clientSearch) clientSearch.addEventListener('input', ()=> { if(typeof renderClients==='function') renderClients(); });
+    const serviceSearch = document.getElementById('serviceSearch');
+    if(serviceSearch) serviceSearch.addEventListener('input', ()=> { if(typeof renderServices==='function') renderServices(); });
+    const serviceStatusFilter = document.getElementById('serviceStatusFilter');
+    if(serviceStatusFilter) serviceStatusFilter.addEventListener('change', ()=> { if(typeof renderServices==='function') renderServices(); });
+    const serviceTypeFilter = document.getElementById('serviceTypeFilter');
+    if(serviceTypeFilter) serviceTypeFilter.addEventListener('change', ()=> { if(typeof renderServices==='function') renderServices(); });
+    const noteSearch = document.getElementById('noteSearch');
+    if(noteSearch) noteSearch.addEventListener('input', ()=> { if(typeof renderNotes==='function') renderNotes(); });
+    const agendaFilter = document.getElementById('agendaFilter');
+    if(agendaFilter) agendaFilter.addEventListener('change', ()=> { if(typeof renderAgenda==='function') renderAgenda(); });
+    const financeFilter = document.getElementById('financeFilter');
+    if(financeFilter) financeFilter.addEventListener('change', ()=> { if(typeof renderFinance==='function') renderFinance(); });
+    const financeSearch = document.getElementById('financeSearch');
+    if(financeSearch) financeSearch.addEventListener('input', ()=> { if(typeof renderFinance==='function') renderFinance(); });
+
+    // Route buttons
+    const btnLocate = document.getElementById('btnLocate');
+    if(btnLocate) btnLocate.addEventListener('click', ()=> typeof locateUser==='function' && locateUser());
+    const btnBuildRoute = document.getElementById('btnBuildRoute');
+    if(btnBuildRoute) btnBuildRoute.addEventListener('click', ()=> typeof buildRoute==='function' && buildRoute());
+    const btnOpenGoogleMaps = document.getElementById('btnOpenGoogleMaps');
+    if(btnOpenGoogleMaps) btnOpenGoogleMaps.addEventListener('click', ()=> typeof openGoogleMaps==='function' && openGoogleMaps());
+    const btnClearRoute = document.getElementById('btnClearRoute');
+    if(btnClearRoute) btnClearRoute.addEventListener('click', ()=> typeof clearRouteSelection==='function' && clearRouteSelection());
+
+    // More screen cards
+    document.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', () => {
+        const go = el.getAttribute('data-go');
+        if(go) navigate(go);
+      });
+    });
+
+    // Modal close
+    const modalOverlay = document.getElementById('modalOverlay');
+    if(modalOverlay) modalOverlay.addEventListener('click', (e)=>{ if(e.target === modalOverlay) closeModal(); });
+    const modalClose = document.getElementById('modalClose');
+    if(modalClose) modalClose.addEventListener('click', closeModal);
+
+    // Settings buttons
+    const btnExportData = document.getElementById('btnExportData');
+    if(btnExportData) btnExportData.addEventListener('click', ()=> typeof exportData==='function' && exportData());
+    const btnImportData = document.getElementById('btnImportData');
+    if(btnImportData) btnImportData.addEventListener('click', ()=> document.getElementById('importFileInput')?.click());
+    const importFileInput = document.getElementById('importFileInput');
+    if(importFileInput) importFileInput.addEventListener('change', (e)=> typeof importData==='function' && importData(e));
+    const btnResetData = document.getElementById('btnResetData');
+    if(btnResetData) btnResetData.addEventListener('click', ()=> typeof resetData==='function' && resetData());
+
+    // Generic delegate for data-action buttons
+    document.body.addEventListener('click', (e)=>{
+      const btn = e.target.closest('[data-action]');
+      if(!btn) return;
+      const action = btn.getAttribute('data-action');
+      const id = btn.getAttribute('data-id');
+      const screen = btn.getAttribute('data-screen');
+      if(action === 'go' && screen){ navigate(screen); return; }
+      if(action === 'edit-client' && id && typeof openEditClientModal==='function') openEditClientModal(id);
+      if(action === 'delete-client' && id && typeof deleteClient==='function') deleteClient(id);
+      if(action === 'open-client' && id) { if(typeof showClientDetail==='function') showClientDetail(id); else { currentClientId=id; navigate('client-detail'); } }
+      if(action === 'edit-service' && id && typeof openServiceModal==='function') openServiceModal(id);
+      if(action === 'delete-service' && id && typeof deleteService==='function') deleteService(id);
+      if(action === 'edit-agenda' && id && typeof openAgendaModal==='function') openAgendaModal(id);
+      if(action === 'delete-agenda' && id && typeof deleteAgenda==='function') deleteAgenda(id);
+      if(action === 'edit-note' && id && typeof openNoteModal==='function') openNoteModal(id);
+      if(action === 'delete-note' && id && typeof deleteNote==='function') deleteNote(id);
+      if(action === 'toggle-note-fav' && id && typeof toggleNoteFavorite==='function') toggleNoteFavorite(id);
+      if(action === 'open-library' && id && typeof showLibraryDetail==='function') showLibraryDetail(id);
+      if(action === 'new-note-from-library' && id && typeof createNoteFromLibrary==='function') createNoteFromLibrary(id);
+    });
+  }
+
+  function init(){
+    bindEvents();
+    navigate('home');
+    render();
+    refreshIcons();
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+</script>
+</body>
+</html>
+
   /* ---------- Settings ---------- */
   function renderSettings(){
     const s = db.settings || {};
-    document.getElementById('setUserName').value = s.userName || '';
-    document.getElementById('setCompanyName').value = s.companyName || '';
-    document.getElementById('setBusinessPhone').value = s.businessPhone || '';
-    document.getElementById('setDefaultCity').value = s.defaultCity || '';
-    document.getElementById('setBaseCity').value = s.baseCity || '';
-    document.getElementById('setBaseAddress').value = s.baseAddress || '';
+    const set = (id, v) => { const el=document.getElementById(id); if(el) el.value = v || ''; };
+    set('settingsName', s.userName);
+    set('settingsCompany', s.companyName);
+    set('settingsPhone', s.businessPhone);
+    set('settingsCity', s.baseCity || s.defaultCity);
+    set('settingsAddress', s.baseAddress);
   }
   function saveSettingsFromForm(){
-    db.settings.userName = document.getElementById('setUserName').value.trim();
-    db.settings.companyName = document.getElementById('setCompanyName').value.trim();
-    db.settings.businessPhone = document.getElementById('setBusinessPhone').value.trim();
-    db.settings.defaultCity = document.getElementById('setDefaultCity').value.trim();
-    db.settings.baseCity = document.getElementById('setBaseCity').value.trim();
-    db.settings.baseAddress = document.getElementById('setBaseAddress').value.trim();
+    db.settings.userName = (document.getElementById('settingsName')?.value || '').trim();
+    db.settings.companyName = (document.getElementById('settingsCompany')?.value || '').trim();
+    db.settings.businessPhone = (document.getElementById('settingsPhone')?.value || '').trim();
+    db.settings.baseCity = (document.getElementById('settingsCity')?.value || '').trim();
+    db.settings.defaultCity = db.settings.baseCity;
+    db.settings.baseAddress = (document.getElementById('settingsAddress')?.value || '').trim();
     saveDB();
     renderHome();
     showToast('Configurações salvas.', 'success');
@@ -2750,7 +2967,7 @@
     reader.readAsText(file);
   }
   function clearAllData(){
-    if(!confirm('Apagar todos os dados do ClimaPro neste navegador? Esta ação não pode ser desfeita.')) return;
+    if(!confirmDialog('Apagar todos os dados do ClimaPro neste navegador? Esta ação não pode ser desfeita.')) return;
     db = normalizeDB(defaultDB());
     db.clients = [];
     db.services = [];
@@ -2759,13 +2976,15 @@
     db.budgets = [];
     saveDB();
     render();
+    showScreen('home');
     showToast('Todos os dados foram apagados.', 'success');
   }
   function reloadDemoData(){
-    if(!confirm('Restaurar os dados de demonstração? Os dados atuais serão substituídos.')) return;
+    if(!confirmDialog('Restaurar os dados de demonstração? Os dados atuais serão substituídos.')) return;
     db = normalizeDB(defaultDB());
     saveDB();
     render();
+    showScreen('home');
     showToast('Dados de demonstração restaurados.', 'success');
   }
 
@@ -2774,8 +2993,9 @@
     const q = (query || '').toLowerCase().trim();
     const container = document.getElementById('globalSearchResults');
     const meta = document.getElementById('searchMeta');
+    if(!container) return;
     if(!q){
-      meta.textContent = 'Digite para buscar em clientes, serviços, biblioteca e anotações.';
+      if(meta) meta.textContent = 'Digite para buscar em clientes, serviços, biblioteca e anotações.';
       container.innerHTML = `<div class="panel"><div class="panel-pad"><div class="subtle">Exemplos: “Marcos”, “Aspen”, “vácuo”, “preventiva”, “condensadora”.</div></div></div>`;
       refreshIcons(); return;
     }
@@ -2784,7 +3004,7 @@
     const notes = db.notes.filter(n => (`${n.title} ${n.body} ${n.category}`).toLowerCase().includes(q)).slice(0,6);
     const lib = LIBRARY.filter(it => (`${it.name} ${it.category} ${it.description}`).toLowerCase().includes(q)).slice(0,6);
     const total = clients.length + services.length + notes.length + lib.length;
-    meta.textContent = `${total} resultado(s) para “${query}”`;
+    if(meta) meta.textContent = `${total} resultado(s) para “${query}”`;
 
     const section = (title, icon, inner, count) => `
       <div class="result-group">
@@ -2825,89 +3045,66 @@
   }
   function openGlobalSearch(prefill=''){
     const ov = document.getElementById('searchOverlay');
-    ov.classList.add('open');
+    if(!ov) return;
+    ov.classList.add('show','open');
     const input = document.getElementById('globalSearchInput');
-    if(typeof prefill === 'string') input.value = prefill;
-    renderGlobalSearch(input.value);
-    setTimeout(()=>input.focus(), 50);
+    if(input){ if(typeof prefill === 'string') input.value = prefill; setTimeout(()=>input.focus(), 50); }
+    renderGlobalSearch(input ? input.value : '');
   }
-  function closeGlobalSearch(){ document.getElementById('searchOverlay').classList.remove('open'); }
+  function closeGlobalSearch(){
+    const ov = document.getElementById('searchOverlay');
+    if(ov){ ov.classList.remove('show','open'); }
+  }
 
   /* ---------- GPS / Routes ---------- */
   let map = null;
   let mapMarkers = [];
   let mapRouteLine = null;
-  let routeOrigin = null; // {lat,lng,label}
-  let routeDestination = null; // {lat,lng,label}
+  let routeOrigin = null;
+  let routeDestination = null;
   let lastRouteData = null;
 
   function ensureMap(){
     const el = document.getElementById('routeMap');
     if(!el) return;
-    if(map){ setTimeout(()=>map.invalidateSize(), 80); return; }
+    if(map){ setTimeout(()=>{ try{ map.invalidateSize(); }catch(e){} }, 80); return; }
+    if(typeof L === 'undefined'){ setRouteStatus('Mapa indisponível (Leaflet não carregou).', false); return; }
     map = L.map(el, { zoomControl: true }).setView([-14.2350, -51.9253], 4);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap'
     }).addTo(map);
-    // Default origin/destination labels
-    renderRouteSelectors();
-    setTimeout(()=>map.invalidateSize(), 120);
+    setTimeout(()=>{ try{ map.invalidateSize(); }catch(e){} }, 120);
   }
   function clearMapOverlays(){
+    if(!map) return;
     mapMarkers.forEach(m => { try{ map.removeLayer(m); }catch(e){} });
     mapMarkers = [];
     if(mapRouteLine){ try{ map.removeLayer(mapRouteLine); }catch(e){} mapRouteLine = null; }
   }
   function addMarker(lat,lng,label,color='#39b8ff'){
-    if(!map) return null;
+    if(!map || typeof L === 'undefined') return null;
     const icon = L.divIcon({ className:'', html:`<div style="width:18px;height:18px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45)"></div>`, iconSize:[18,18], iconAnchor:[9,9] });
     const m = L.marker([lat,lng], {icon}).addTo(map).bindPopup(escapeHtml(label||'Ponto'));
     mapMarkers.push(m);
     return m;
   }
   function fitMapToPoints(points){
-    if(!map || !points.length) return;
-    if(points.length === 1){ map.setView([points[0].lat, points[0].lng], 15); return; }
-    const bounds = L.latLngBounds(points.map(p => [p.lat,p.lng]));
+    if(!map || !points.length || typeof L === 'undefined') return;
+    const valid = points.filter(p => p && Number.isFinite(p.lat) && Number.isFinite(p.lng));
+    if(!valid.length) return;
+    if(valid.length === 1){ map.setView([valid[0].lat, valid[0].lng], 15); return; }
+    const bounds = L.latLngBounds(valid.map(p => [p.lat,p.lng]));
     map.fitBounds(bounds.pad(0.18));
   }
-  function setRouteStatus(text, ok=null){
-    const el = document.getElementById('routeStatus');
-    el.textContent = text;
-    el.style.color = ok===true ? '#7ce8be' : ok===false ? '#f87171' : '#9bb0c3';
-  }
-  function fmtKm(meters){ if(!Number.isFinite(meters)) return '—'; return (meters/1000).toFixed(1).replace('.',',') + ' km'; }
+  function fmtKm(meters){ if(!Number.isFinite(meters)) return '-'; return (meters/1000).toFixed(1).replace('.',',') + ' km'; }
   function fmtDuration(seconds){
-    if(!Number.isFinite(seconds)) return '—';
+    if(!Number.isFinite(seconds)) return '-';
     const mins = Math.round(seconds/60);
     if(mins < 60) return `${mins} min`;
     const h = Math.floor(mins/60); const m = mins%60;
     return m ? `${h} h ${m} min` : `${h} h`;
   }
-
-  function renderRouteSelectors(){
-    const sel = document.getElementById('routeClientSelect');
-    const current = sel.value;
-    const opts = ['<option value="">Selecionar cliente...</option>'].concat(
-      db.clients.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR')).map(c => `<option value="${c.id}">${escapeHtml(c.name)}${c.city ? ' — '+escapeHtml(c.city):''}${hasCoords(c)?' • GPS':''}</option>`)
-    );
-    sel.innerHTML = opts.join('');
-    if(current) sel.value = current;
-
-    const originInput = document.getElementById('routeOrigin');
-    const destInput = document.getElementById('routeDestination');
-    const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
-    if(!originInput.value) originInput.value = routeOrigin?.label || base || '';
-    if(!destInput.value && routeDestination?.label) destInput.value = routeDestination.label;
-    updateClientRouteLinks();
-  }
-
-  function getSelectedRouteClient(){
-    const id = document.getElementById('routeClientSelect').value;
-    return getClient(id);
-  }
-
   async function geocodeAddress(query){
     const q = (query||'').trim();
     if(!q) throw new Error('Endereço vazio.');
@@ -2918,7 +3115,6 @@
     if(!data || !data.length) throw new Error('Endereço não encontrado. Tente incluir cidade/UF.');
     return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), label: data[0].display_name };
   }
-
   async function getCurrentPosition(){
     return new Promise((resolve, reject) => {
       if(!navigator.geolocation){ reject(new Error('Geolocalização não suportada neste navegador.')); return; }
@@ -2933,1022 +3129,286 @@
     });
   }
 
-  async function useCurrentLocationAsOrigin(){
-    try{
-      setRouteStatus('Obtendo localização atual...');
-      const pos = await getCurrentPosition();
-      routeOrigin = { lat: pos.lat, lng: pos.lng, label: `Minha localização (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})` };
-      document.getElementById('routeOrigin').value = 'Minha localização atual';
-      ensureMap();
-      addMarker(pos.lat, pos.lng, 'Minha localização', '#57e2ad');
-      map.setView([pos.lat, pos.lng], 15);
-      setRouteStatus('Localização atual definida como origem.', true);
-      if(routeDestination) await calculateRoute();
-    }catch(err){
-      console.error(err);
-      setRouteStatus(err.message || 'Não foi possível obter a localização.', false);
-      showToast(err.message || 'Não foi possível obter a localização.', 'error');
-    }
-  }
-
-  function fillDestinationFromClient(){
-    const c = getSelectedRouteClient();
-    if(!c){ showToast('Selecione um cliente.', 'error'); return; }
-    const label = [c.address, c.city].filter(Boolean).join(', ') || c.name;
-    document.getElementById('routeDestination').value = label;
-    if(hasCoords(c)){
-      routeDestination = { lat: Number(c.lat), lng: Number(c.lng), label: `${c.name} — ${label}` };
-      ensureMap(); clearMapOverlays();
-      if(routeOrigin) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label, '#57e2ad');
-      addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label, '#39b8ff');
-      fitMapToPoints([routeOrigin, routeDestination].filter(Boolean));
-      setRouteStatus('Destino preenchido com as coordenadas salvas do cliente.', true);
-    } else {
-      routeDestination = { label: `${c.name} — ${label}`, address: label };
-      setRouteStatus('Destino preenchido. O endereço será geocodificado ao calcular a rota.', null);
-    }
-    updateClientRouteLinks();
-  }
-
-  async function resolvePoint(inputValue, pointObj, fallbackLabel){
-    if(pointObj && Number.isFinite(pointObj.lat) && Number.isFinite(pointObj.lng)) return pointObj;
-    const text = (inputValue||'').trim();
-    if(!text) throw new Error(`${fallbackLabel} não informado.`);
-    // if user typed "Minha localização atual" but no coords
-    if(/minha localiza/i.test(text) && routeOrigin && Number.isFinite(routeOrigin.lat)) return routeOrigin;
-    const geo = await geocodeAddress(text);
-    return { lat: geo.lat, lng: geo.lng, label: text };
-  }
-
-  async function calculateRoute(){
-    try{
-      ensureMap();
-      const originText = document.getElementById('routeOrigin').value;
-      const destText = document.getElementById('routeDestination').value;
-      if(!destText.trim()){ showToast('Informe o destino.', 'error'); return; }
-      setRouteStatus('Calculando rota...');
-      document.getElementById('btnCalcRoute').disabled = true;
-
-      // Resolve origin
-      let origin = null;
-      if(routeOrigin && Number.isFinite(routeOrigin.lat) && (!originText.trim() || /minha localiza/i.test(originText))){
-        origin = routeOrigin;
-      } else if(originText.trim()){
-        origin = await resolvePoint(originText, (routeOrigin && routeOrigin.label === originText ? routeOrigin : null), 'Origem');
-        routeOrigin = origin;
-      } else {
-        // try geolocation automatically
-        try{
-          const pos = await getCurrentPosition();
-          origin = { lat: pos.lat, lng: pos.lng, label: 'Minha localização atual' };
-          routeOrigin = origin;
-          document.getElementById('routeOrigin').value = 'Minha localização atual';
-        }catch(e){
-          throw new Error('Defina a origem ou use sua localização atual.');
-        }
-      }
-
-      // Resolve destination
-      let dest = null;
-      const selectedClient = getSelectedRouteClient();
-      if(routeDestination && Number.isFinite(routeDestination.lat) && (routeDestination.label === destText || (selectedClient && hasCoords(selectedClient) && destText.includes(selectedClient.name)))) {
-        // keep
-        dest = routeDestination;
-      } else if(selectedClient && hasCoords(selectedClient)){
-        const label = [selectedClient.address, selectedClient.city].filter(Boolean).join(', ');
-        if(destText.includes(selectedClient.name) || destText === label || !destText){
-          dest = { lat:Number(selectedClient.lat), lng:Number(selectedClient.lng), label: `${selectedClient.name} — ${label}` };
-        }
-      }
-      if(!dest){ dest = await resolvePoint(destText, null, 'Destino'); }
-      routeDestination = dest;
-
-      // OSRM route
-      const url = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${dest.lng},${dest.lat}?overview=full&geometries=geojson`;
-      const res = await fetch(url);
-      if(!res.ok) throw new Error('Falha ao consultar rota (OSRM).');
-      const data = await res.json();
-      if(!data.routes || !data.routes.length) throw new Error('Não foi possível calcular a rota para este trajeto.');
-
-      const route = data.routes[0];
-      const coords = route.geometry.coordinates.map(([lng,lat]) => [lat,lng]);
-      clearMapOverlays();
-      addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label || 'Origem'), '#57e2ad');
-      addMarker(dest.lat, dest.lng, 'Destino: ' + (dest.label || 'Destino'), '#39b8ff');
-      mapRouteLine = L.polyline(coords, { color:'#39b8ff', weight:5, opacity:0.9 }).addTo(map);
-      map.fitBounds(mapRouteLine.getBounds().pad(0.18));
-
-      lastRouteData = { origin, destination: dest, distance: route.distance, duration: route.duration };
-      document.getElementById('routeDistance').textContent = fmtKm(route.distance);
-      document.getElementById('routeDuration').textContent = fmtDuration(route.duration);
-      document.getElementById('routeOriginLabel').textContent = /minha localiza/i.test(origin.label||originText) ? 'Localização atual' : (origin.label || originText || '—').slice(0, 42);
-      document.getElementById('routeDestinationLabel').textContent = (dest.label || destText || '—').slice(0, 42);
-      const summary = `Distância estimada: ${fmtKm(route.distance)} • Tempo: ${fmtDuration(route.duration)}. Origem: ${(origin.label||'Origem')}. Destino: ${(dest.label||'Destino')}.`;
-      document.getElementById('routeSummary').textContent = summary;
-      setRouteStatus('Rota calculada com sucesso.', true);
-      updateClientRouteLinks();
-      renderRouteStops();
-    }catch(err){
-      console.error(err);
-      setRouteStatus(err.message || 'Erro ao calcular rota.', false);
-      showToast(err.message || 'Erro ao calcular rota.', 'error');
-    }finally{
-      document.getElementById('btnCalcRoute').disabled = false;
-    }
-  }
-
-  function openInMaps(provider){
-    const dest = routeDestination || (getSelectedRouteClient() && hasCoords(getSelectedRouteClient()) ? (()=>{ const c=getSelectedRouteClient(); return {lat:c.lat,lng:c.lng,label:c.name}; })() : null);
-    const destText = document.getElementById('routeDestination').value.trim();
-    if(!dest && !destText){ showToast('Defina um destino primeiro.', 'error'); return; }
-    const origin = routeOrigin;
-    let url = '';
-    if(provider === 'google'){
-      const originPart = origin && Number.isFinite(origin.lat) ? `${origin.lat},${origin.lng}` : '';
-      const destPart = dest && Number.isFinite(dest.lat) ? `${dest.lat},${dest.lng}` : encodeURIComponent(destText || dest.label || '');
-      url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originPart)}&destination=${destPart}&travelmode=driving`;
-    } else {
-      // Waze
-      if(dest && Number.isFinite(dest.lat)){
-        url = `https://waze.com/ul?ll=${dest.lat},${dest.lng}&navigate=yes`;
-      } else {
-        url = `https://waze.com/ul?q=${encodeURIComponent(destText || dest.label || '')}&navigate=yes`;
-      }
-    }
-    window.open(url, '_blank');
-  }
-
-  function updateClientRouteLinks(){
-    const c = getSelectedRouteClient();
-    const g = document.getElementById('btnOpenMapsClient');
-    const w = document.getElementById('btnOpenWazeClient');
-    const hasDest = !!(c && (hasCoords(c) || c.address || c.city));
-    g.disabled = !hasDest && !document.getElementById('routeDestination').value.trim();
-    w.disabled = !hasDest && !document.getElementById('routeDestination').value.trim();
-  }
-
-  function openRouteForClient(clientId){
-    const c = getClient(clientId); if(!c) return;
-    showScreen('route');
-    setTimeout(()=>{
-      document.getElementById('routeClientSelect').value = c.id;
-      const label = [c.address, c.city].filter(Boolean).join(', ') || c.name;
-      document.getElementById('routeDestination').value = label;
-      if(hasCoords(c)) routeDestination = { lat:Number(c.lat), lng:Number(c.lng), label:`${c.name} — ${label}` };
-      else routeDestination = { label:`${c.name} — ${label}`, address: label };
-      ensureMap();
-      if(hasCoords(c)){
-        clearMapOverlays();
-        if(routeOrigin && Number.isFinite(routeOrigin.lat)) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label || 'Origem', '#57e2ad');
-        addMarker(Number(c.lat), Number(c.lng), c.name, '#39b8ff');
-        fitMapToPoints([routeOrigin, {lat:Number(c.lat),lng:Number(c.lng)}].filter(p=>p && Number.isFinite(p.lat)));
-        setRouteStatus('Cliente com GPS salvo. Clique em "Calcular rota" para ver distância e trajeto.', true);
-      } else {
-        setRouteStatus('Cliente sem coordenadas salvas. O endereço será geocodificado ao calcular a rota.', null);
-      }
-      renderRouteStops();
-      updateClientRouteLinks();
-    }, 80);
-  }
-
-  function openRouteForAgenda(agendaId){
-    const a = db.agenda.find(x=>x.id===agendaId);
-    if(!a){ showToast('Compromisso não encontrado.', 'error'); return; }
-    if(a.clientId) { openRouteForClient(a.clientId); return; }
-    showScreen('route');
-    setTimeout(()=>{
-      document.getElementById('routeDestination').value = a.location || a.title || '';
-      routeDestination = a.location ? { label: a.location, address: a.location } : null;
-      ensureMap();
-      setRouteStatus('Destino preenchido a partir da agenda. Calcule a rota.', null);
-      renderRouteStops();
-    }, 80);
-  }
-
-  /* ---------- GPS / Routes ---------- */
-  let map = null;
-  let mapMarkers = [];
-  let mapRouteLine = null;
-  let routeOrigin = null; // {lat,lng,label}
-  let routeDestination = null; // {lat,lng,label}
-  let lastRouteData = null;
-
-  function ensureMap(){
-    const el = document.getElementById('routeMap');
-    if(!el) return;
-    if(map){ setTimeout(()=>map.invalidateSize(), 80); return; }
-    map = L.map(el, { zoomControl: true }).setView([-14.2350, -51.9253], 4);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(map);
-    renderRouteSelectors();
-    setTimeout(()=>map.invalidateSize(), 120);
-  }
-  function clearMapOverlays(){
-    mapMarkers.forEach(m => { try{ map.removeLayer(m); }catch(e){} });
-    mapMarkers = [];
-    if(mapRouteLine){ try{ map.removeLayer(mapRouteLine); }catch(e){} mapRouteLine = null; }
-  }
-  function addMarker(lat,lng,label,color='#39b8ff'){
-    if(!map) return null;
-    const icon = L.divIcon({ className:'', html:`<div style="width:18px;height:18px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45)"></div>`, iconSize:[18,18], iconAnchor:[9,9] });
-    const m = L.marker([lat,lng], {icon}).addTo(map).bindPopup(escapeHtml(label||'Ponto'));
-    mapMarkers.push(m);
-    return m;
-  }
-  function fitMapToPoints(points){
-    if(!map || !points.length) return;
-    if(points.length === 1){ map.setView([points[0].lat, points[0].lng], 15); return; }
-    const bounds = L.latLngBounds(points.map(p => [p.lat,p.lng]));
-    map.fitBounds(bounds.pad(0.18));
-  }
   function setRouteStatus(text, ok=null){
-    const el = document.getElementById('routeStatus');
-    el.textContent = text;
-    el.style.color = ok===true ? '#7ce8be' : ok===false ? '#f87171' : '#9bb0c3';
-  }
-  function fmtKm(meters){ if(!Number.isFinite(meters)) return '—'; return (meters/1000).toFixed(1).replace('.',',') + ' km'; }
-  function fmtDuration(seconds){
-    if(!Number.isFinite(seconds)) return '—';
-    const mins = Math.round(seconds/60);
-    if(mins < 60) return `${mins} min`;
-    const h = Math.floor(mins/60); const m = mins%60;
-    return m ? `${h} h ${m} min` : `${h} h`;
+    const pill = document.getElementById('routeStatusPill');
+    if(pill){ pill.textContent = text; pill.className = 'pill ' + (ok===true?'green':ok===false?'red':'blue'); }
   }
 
-  function renderRouteSelectors(){
-    const sel = document.getElementById('routeClientSelect');
-    const current = sel.value;
-    const opts = ['<option value="">Selecionar cliente...</option>'].concat(
-      db.clients.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR')).map(c => `<option value="${c.id}">${escapeHtml(c.name)}${c.city ? ' — '+escapeHtml(c.city):''}${hasCoords(c)?' • GPS':''}</option>`)
-    );
-    sel.innerHTML = opts.join('');
-    if(current) sel.value = current;
-    const originInput = document.getElementById('routeOrigin');
-    const destInput = document.getElementById('routeDestination');
+  function syncRouteUI(){
+    const sel = document.getElementById('routeDestinationSelect');
+    if(sel && sel.options.length <= 1){
+      const opts = ['<option value="">Selecionar destino...</option>'];
+      db.clients.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR')).forEach(c=>{
+        const addr = [c.address,c.city].filter(Boolean).join(', ');
+        opts.push(`<option value="client:${c.id}">${escapeHtml(c.name)}${addr?' — '+escapeHtml(addr):''}${hasCoords(c)?' • GPS':''}</option>`);
+      });
+      const upcoming = sortByDateAsc(db.agenda.filter(a=>a.status!=='Concluído')).slice(0,10);
+      upcoming.forEach(a=>{
+        const c = getClient(a.clientId);
+        const label = a.title || a.type || 'Compromisso';
+        const addr = a.location || [c?.address,c?.city].filter(Boolean).join(', ');
+        if(addr || c){
+          opts.push(`<option value="agenda:${a.id}">${escapeHtml(fmtDate(a.date)+' '+label)}${addr?' — '+escapeHtml(addr):''}</option>`);
+        }
+      });
+      sel.innerHTML = opts.join('');
+    }
     const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
-    if(!originInput.value) originInput.value = routeOrigin?.label || base || '';
-    if(!destInput.value && routeDestination?.label) destInput.value = routeDestination.label;
-    updateClientRouteLinks();
+    const originInput = document.getElementById('routeOrigin');
+    if(originInput && !originInput.value) originInput.value = base || '';
   }
 
-  function getSelectedRouteClient(){
-    const id = document.getElementById('routeClientSelect').value;
-    return getClient(id);
-  }
-
-  async function geocodeAddress(query){
-    const q = (query||'').trim();
-    if(!q) throw new Error('Endereço vazio.');
-    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`;
-    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-    if(!res.ok) throw new Error('Falha ao geocodificar endereço.');
-    const data = await res.json();
-    if(!data || !data.length) throw new Error('Endereço não encontrado. Tente incluir cidade/UF.');
-    return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), label: data[0].display_name };
-  }
-
-  async function getCurrentPosition(){
-    return new Promise((resolve, reject) => {
-      if(!navigator.geolocation){ reject(new Error('Geolocalização não suportada neste navegador.')); return; }
-      navigator.geolocation.getCurrentPosition(
-        pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy }),
-        err => {
-          const msg = err.code === 1 ? 'Permissão de localização negada.' : err.code === 2 ? 'Localização indisponível.' : 'Tempo esgotado ao obter localização.';
-          reject(new Error(msg));
-        },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
-      );
-    });
-  }
-
-  async function useCurrentLocationAsOrigin(){
-    try{
-      setRouteStatus('Obtendo localização atual...');
-      const pos = await getCurrentPosition();
-      routeOrigin = { lat: pos.lat, lng: pos.lng, label: `Minha localização (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})` };
-      document.getElementById('routeOrigin').value = 'Minha localização atual';
-      ensureMap();
-      addMarker(pos.lat, pos.lng, 'Minha localização', '#57e2ad');
-      map.setView([pos.lat, pos.lng], 15);
-      setRouteStatus('Localização atual definida como origem.', true);
-      if(routeDestination) await calculateRoute();
-    }catch(err){
-      console.error(err);
-      setRouteStatus(err.message || 'Não foi possível obter a localização.', false);
-      showToast(err.message || 'Não foi possível obter a localização.', 'error');
+  function getSelectedRouteDestination(){
+    const sel = document.getElementById('routeDestinationSelect');
+    const manual = document.getElementById('routeDestinationManual');
+    const manualVal = manual ? manual.value.trim() : '';
+    if(manualVal) return { type:'manual', value: manualVal, label: manualVal, address: manualVal };
+    const v = sel ? sel.value : '';
+    if(!v) return null;
+    const [kind,id] = v.split(':');
+    if(kind==='client'){
+      const c = getClient(id);
+      if(!c) return null;
+      const label = [c.address,c.city].filter(Boolean).join(', ') || c.name;
+      return { type:'client', client:c, label:`${c.name} — ${label}`, address: label, lat: hasCoords(c)?Number(c.lat):null, lng: hasCoords(c)?Number(c.lng):null };
     }
-  }
-
-  function fillDestinationFromClient(){
-    const c = getSelectedRouteClient();
-    if(!c){ showToast('Selecione um cliente.', 'error'); return; }
-    const label = [c.address, c.city].filter(Boolean).join(', ') || c.name;
-    document.getElementById('routeDestination').value = label;
-    if(hasCoords(c)){
-      routeDestination = { lat: Number(c.lat), lng: Number(c.lng), label: `${c.name} — ${label}` };
-      ensureMap(); clearMapOverlays();
-      if(routeOrigin) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label, '#57e2ad');
-      addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label, '#39b8ff');
-      fitMapToPoints([routeOrigin, routeDestination].filter(Boolean));
-      setRouteStatus('Destino preenchido com as coordenadas salvas do cliente.', true);
-    } else {
-      routeDestination = { label: `${c.name} — ${label}`, address: label };
-      setRouteStatus('Destino preenchido. O endereço será geocodificado ao calcular a rota.', null);
+    if(kind==='agenda'){
+      const a = db.agenda.find(x=>x.id===id);
+      if(!a) return null;
+      const c = getClient(a.clientId);
+      const label = a.location || [c?.address,c?.city].filter(Boolean).join(', ') || a.title || '';
+      return { type:'agenda', agenda:a, client:c, label, address: label, lat: (c && hasCoords(c))?Number(c.lat):null, lng: (c && hasCoords(c))?Number(c.lng):null };
     }
-    updateClientRouteLinks();
+    return null;
   }
 
-  async function resolvePoint(inputValue, pointObj, fallbackLabel){
-    if(pointObj && Number.isFinite(pointObj.lat) && Number.isFinite(pointObj.lng)) return pointObj;
-    const text = (inputValue||'').trim();
-    if(!text) throw new Error(`${fallbackLabel} não informado.`);
-    if(/minha localiza/i.test(text) && routeOrigin && Number.isFinite(routeOrigin.lat)) return routeOrigin;
-    const geo = await geocodeAddress(text);
-    return { lat: geo.lat, lng: geo.lng, label: text };
-  }
-
-  async function calculateRoute(){
+  async function handleCalcRoute(){
     try{
       ensureMap();
-      const originText = document.getElementById('routeOrigin').value;
-      const destText = document.getElementById('routeDestination').value;
-      if(!destText.trim()){ showToast('Informe o destino.', 'error'); return; }
+      const originInput = document.getElementById('routeOrigin');
+      const originText = originInput ? originInput.value.trim() : '';
+      const dest = getSelectedRouteDestination();
+      if(!dest){ showToast('Selecione um destino ou digite um endereço.', 'error'); return; }
       setRouteStatus('Calculando rota...');
-      document.getElementById('btnCalcRoute').disabled = true;
+      const btn = document.getElementById('btnCalcRoute'); if(btn) btn.disabled = true;
 
       let origin = null;
-      if(routeOrigin && Number.isFinite(routeOrigin.lat) && (!originText.trim() || /minha localiza/i.test(originText))){
+      if(routeOrigin && Number.isFinite(routeOrigin.lat) && (!originText || /minha localiza/i.test(originText))){
         origin = routeOrigin;
-      } else if(originText.trim()){
-        origin = await resolvePoint(originText, (routeOrigin && routeOrigin.label === originText ? routeOrigin : null), 'Origem');
-        routeOrigin = origin;
+      } else if(originText){
+        if(/minha localiza/i.test(originText) && routeOrigin && Number.isFinite(routeOrigin.lat)) origin = routeOrigin;
+        else { const g = await geocodeAddress(originText); origin = {lat:g.lat,lng:g.lng,label:originText}; routeOrigin = origin; }
       } else {
-        try{
-          const pos = await getCurrentPosition();
-          origin = { lat: pos.lat, lng: pos.lng, label: 'Minha localização atual' };
-          routeOrigin = origin;
-          document.getElementById('routeOrigin').value = 'Minha localização atual';
-        }catch(e){
-          throw new Error('Defina a origem ou use sua localização atual.');
-        }
+        const pos = await getCurrentPosition();
+        origin = {lat:pos.lat,lng:pos.lng,label:'Minha localização atual'};
+        routeOrigin = origin;
+        if(originInput) originInput.value = 'Minha localização atual';
       }
 
-      let dest = null;
-      const selectedClient = getSelectedRouteClient();
-      if(routeDestination && Number.isFinite(routeDestination.lat) && (routeDestination.label === destText || (selectedClient && hasCoords(selectedClient) && destText.includes(selectedClient.name)))) {
-        dest = routeDestination;
-      } else if(selectedClient && hasCoords(selectedClient)){
-        const label = [selectedClient.address, selectedClient.city].filter(Boolean).join(', ');
-        if(destText.includes(selectedClient.name) || destText === label || !destText){
-          dest = { lat:Number(selectedClient.lat), lng:Number(selectedClient.lng), label: `${selectedClient.name} — ${label}` };
+      let destination = null;
+      if(dest.lat != null && dest.lng != null){
+        destination = {lat:dest.lat, lng:dest.lng, label: dest.label || dest.address};
+      } else {
+        const g = await geocodeAddress(dest.address || dest.value || dest.label);
+        destination = {lat:g.lat,lng:g.lng,label:dest.label || dest.address || dest.value};
+        if(dest.type==='client' && dest.client && confirm('Salvar coordenadas encontradas no cadastro deste cliente?')){
+          dest.client.lat = g.lat; dest.client.lng = g.lng; saveDB();
         }
       }
-      if(!dest){ dest = await resolvePoint(destText, null, 'Destino'); }
-      routeDestination = dest;
+      routeDestination = destination;
 
-      const url = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${dest.lng},${dest.lat}?overview=full&geometries=geojson`;
+      const url = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${destination.lng},${destination.lat}?overview=full&geometries=geojson`;
       const res = await fetch(url);
       if(!res.ok) throw new Error('Falha ao consultar rota (OSRM).');
       const data = await res.json();
-      if(!data.routes || !data.routes.length) throw new Error('Não foi possível calcular a rota para este trajeto.');
-
+      if(!data.routes || !data.routes.length) throw new Error('Não foi possível calcular a rota.');
       const route = data.routes[0];
       const coords = route.geometry.coordinates.map(([lng,lat]) => [lat,lng]);
       clearMapOverlays();
-      addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label || 'Origem'), '#57e2ad');
-      addMarker(dest.lat, dest.lng, 'Destino: ' + (dest.label || 'Destino'), '#39b8ff');
+      addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label||'Origem'), '#57e2ad');
+      addMarker(destination.lat, destination.lng, 'Destino: ' + (destination.label||'Destino'), '#39b8ff');
       mapRouteLine = L.polyline(coords, { color:'#39b8ff', weight:5, opacity:0.9 }).addTo(map);
       map.fitBounds(mapRouteLine.getBounds().pad(0.18));
 
-      lastRouteData = { origin, destination: dest, distance: route.distance, duration: route.duration };
-      document.getElementById('routeDistance').textContent = fmtKm(route.distance);
-      document.getElementById('routeDuration').textContent = fmtDuration(route.duration);
-      document.getElementById('routeOriginLabel').textContent = /minha localiza/i.test(origin.label||originText) ? 'Localização atual' : (origin.label || originText || '—').slice(0, 42);
-      document.getElementById('routeDestinationLabel').textContent = (dest.label || destText || '—').slice(0, 42);
-      const summary = `Distância estimada: ${fmtKm(route.distance)} • Tempo: ${fmtDuration(route.duration)}. Origem: ${(origin.label||'Origem')}. Destino: ${(dest.label||'Destino')}.`;
-      document.getElementById('routeSummary').textContent = summary;
-      setRouteStatus('Rota calculada com sucesso.', true);
-      updateClientRouteLinks();
+      lastRouteData = { origin, destination, distance: route.distance, duration: route.duration };
+      const distEl = document.getElementById('routeDistance');
+      const durEl = document.getElementById('routeDuration');
+      if(distEl) distEl.textContent = fmtKm(route.distance);
+      if(durEl) durEl.textContent = fmtDuration(route.duration);
+      setRouteStatus(`Rota: ${fmtKm(route.distance)} • ${fmtDuration(route.duration)}`, true);
       renderRouteStops();
     }catch(err){
       console.error(err);
       setRouteStatus(err.message || 'Erro ao calcular rota.', false);
       showToast(err.message || 'Erro ao calcular rota.', 'error');
     }finally{
-      document.getElementById('btnCalcRoute').disabled = false;
+      const btn = document.getElementById('btnCalcRoute'); if(btn) btn.disabled = false;
     }
   }
 
-  function openInMaps(provider){
-    const dest = routeDestination || (getSelectedRouteClient() && hasCoords(getSelectedRouteClient()) ? (()=>{ const c=getSelectedRouteClient(); return {lat:c.lat,lng:c.lng,label:c.name}; })() : null);
-    const destText = document.getElementById('routeDestination').value.trim();
-    if(!dest && !destText){ showToast('Defina um destino primeiro.', 'error'); return; }
-    const origin = routeOrigin;
-    let url = '';
-    if(provider === 'google'){
-      const originPart = origin && Number.isFinite(origin.lat) ? `${origin.lat},${origin.lng}` : '';
-      const destPart = dest && Number.isFinite(dest.lat) ? `${dest.lat},${dest.lng}` : encodeURIComponent(destText || dest.label || '');
-      url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originPart)}&destination=${destPart}&travelmode=driving`;
-    } else {
-      if(dest && Number.isFinite(dest.lat)){
-        url = `https://waze.com/ul?ll=${dest.lat},${dest.lng}&navigate=yes`;
-      } else {
-        url = `https://waze.com/ul?q=${encodeURIComponent(destText || dest.label || '')}&navigate=yes`;
-      }
-    }
-    window.open(url, '_blank');
-  }
-
-  function updateClientRouteLinks(){
-    const c = getSelectedRouteClient();
-    const g = document.getElementById('btnOpenMapsClient');
-    const w = document.getElementById('btnOpenWazeClient');
-    const hasDest = !!(c && (hasCoords(c) || c.address || c.city));
-    g.disabled = !hasDest && !document.getElementById('routeDestination').value.trim();
-    w.disabled = !hasDest && !document.getElementById('routeDestination').value.trim();
-  }
-
-  function openRouteForClient(clientId){
-    const c = getClient(clientId); if(!c) return;
-    showScreen('route');
-    setTimeout(()=>{
-      document.getElementById('routeClientSelect').value = c.id;
-      const label = [c.address, c.city].filter(Boolean).join(', ') || c.name;
-      document.getElementById('routeDestination').value = label;
-      if(hasCoords(c)) routeDestination = { lat:Number(c.lat), lng:Number(c.lng), label:`${c.name} — ${label}` };
-      else routeDestination = { label:`${c.name} — ${label}`, address: label };
-      ensureMap();
-      if(hasCoords(c)){
-        clearMapOverlays();
-        if(routeOrigin && Number.isFinite(routeOrigin.lat)) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label || 'Origem', '#57e2ad');
-        addMarker(Number(c.lat), Number(c.lng), c.name, '#39b8ff');
-        fitMapToPoints([routeOrigin, {lat:Number(c.lat),lng:Number(c.lng)}].filter(p=>p && Number.isFinite(p.lat)));
-        setRouteStatus('Cliente com GPS salvo. Clique em "Calcular rota" para ver distância e trajeto.', true);
-      } else {
-        setRouteStatus('Cliente sem coordenadas salvas. O endereço será geocodificado ao calcular a rota.', null);
-      }
-      renderRouteStops();
-      updateClientRouteLinks();
-    }, 80);
-  }
-
-  function openRouteForAgenda(agendaId){
-    const a = db.agenda.find(x=>x.id===agendaId);
-    if(!a){ showToast('Compromisso não encontrado.', 'error'); return; }
-    if(a.clientId) { openRouteForClient(a.clientId); return; }
-    showScreen('route');
-    setTimeout(()=>{
-      document.getElementById('routeDestination').value = a.location || a.title || '';
-      routeDestination = a.location ? { label: a.location, address: a.location } : null;
-      ensureMap();
-      setRouteStatus('Destino preenchido a partir da agenda. Calcule a rota.', null);
-      renderRouteStops();
-    }, 80);
+  function clearRoute(){
+    clearMapOverlays();
+    routeDestination = null;
+    lastRouteData = null;
+    const d = document.getElementById('routeDistance'); if(d) d.textContent='-';
+    const t = document.getElementById('routeDuration'); if(t) t.textContent='-';
+    const sel = document.getElementById('routeDestinationSelect'); if(sel) sel.value='';
+    const man = document.getElementById('routeDestinationManual'); if(man) man.value='';
+    setRouteStatus('GPS pronto', null);
+    renderRouteStops();
   }
 
   function renderRouteStops(){
-    const container = document.getElementById('routeStops');
+    const container = document.getElementById('routeStopsList');
+    if(!container) return;
     const today = todayISO();
     const items = sortByDateAsc(db.agenda.filter(a => a.status !== 'Concluído' && a.date >= today)).slice(0, 8);
     if(!items.length){
       container.innerHTML = `<div class="empty" style="padding:18px 8px"><div class="empty-icon" style="width:52px;height:52px;margin-bottom:10px"><i data-lucide="calendar-check-2"></i></div><div class="empty-title" style="font-size:15px">Sem paradas pendentes</div><div class="empty-text">Os próximos compromissos com cliente/endereço aparecerão aqui.</div></div>`;
       refreshIcons(); return;
     }
-    container.innerHTML = `<div class="list">${items.map(a => {
+    container.innerHTML = items.map(a => {
       const c = getClient(a.clientId);
       const label = c ? c.name : (a.location || 'Sem cliente');
       const sub = [fmtDate(a.date) + (a.time ? ' ' + a.time : ''), a.type, a.location || c?.city || ''].filter(Boolean).join(' • ');
-      return `<div class="list-item">
-        <div class="li-icon ${isToday(a.date)?'green':'blue'}"><i data-lucide="${isToday(a.date)?'map-pin':'calendar'}"></i></div>
-        <div class="li-body"><div class="li-title">${escapeHtml(a.title || a.type)}</div><div class="li-sub">${escapeHtml(label)} • ${escapeHtml(sub)}</div></div>
-        <div class="li-meta"><button class="mini-btn" onclick="openRouteForAgenda('${a.id}')" title="Traçar rota"><i data-lucide="navigation"></i></button></div>
+      return `<div class="stop-item">
+        <div class="stop-badge"><i data-lucide="${isToday(a.date)?'map-pin':'calendar'}"></i></div>
+        <div class="stop-body"><div class="stop-title">${escapeHtml(a.title || a.type)}</div><div class="stop-sub">${escapeHtml(label)} • ${escapeHtml(sub)}</div></div>
+        <div class="stop-actions"><button class="mini-btn" onclick="openRouteForAgenda('${a.id}')" title="Traçar rota"><i data-lucide="navigation"></i></button></div>
       </div>`;
-    }).join('')}</div>`;
+    }).join('');
     refreshIcons();
   }
 
   function renderRoutePage(){
     ensureMap();
-    renderRouteSelectors();
+    syncRouteUI();
     renderRouteStops();
-    updateClientRouteLinks();
     if(lastRouteData){
-      document.getElementById('routeDistance').textContent = fmtKm(lastRouteData.distance);
-      document.getElementById('routeDuration').textContent = fmtDuration(lastRouteData.duration);
-      document.getElementById('routeOriginLabel').textContent = (lastRouteData.origin?.label || '—').slice(0,42);
-      document.getElementById('routeDestinationLabel').textContent = (lastRouteData.destination?.label || '—').slice(0,42);
+      const d = document.getElementById('routeDistance'); if(d) d.textContent = fmtKm(lastRouteData.distance);
+      const t = document.getElementById('routeDuration'); if(t) t.textContent = fmtDuration(lastRouteData.duration);
+      setRouteStatus(`Rota: ${fmtKm(lastRouteData.distance)} • ${fmtDuration(lastRouteData.duration)}`, true);
     } else {
       const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
-      if(base && !document.getElementById('routeOrigin').value) document.getElementById('routeOrigin').value = base;
+      const o = document.getElementById('routeOrigin');
+      if(base && o && !o.value) o.value = base;
     }
-    setTimeout(()=>{ if(map) map.invalidateSize(); }, 120);
+    setTimeout(()=>{ if(map) try{ map.invalidateSize(); }catch(e){} }, 120);
+  }
+
+  async function useCurrentLocationAsOrigin(){
+    try{
+      setRouteStatus('Obtendo localização atual...');
+      const pos = await getCurrentPosition();
+      routeOrigin = { lat: pos.lat, lng: pos.lng, label: `Minha localização (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})` };
+      const originInput = document.getElementById('routeOrigin');
+      if(originInput) originInput.value = 'Minha localização atual';
+      ensureMap();
+      clearMapOverlays();
+      addMarker(pos.lat, pos.lng, 'Minha localização', '#57e2ad');
+      if(routeDestination && Number.isFinite(routeDestination.lat)){
+        addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff');
+        fitMapToPoints([routeOrigin, routeDestination]);
+      } else {
+        map.setView([pos.lat, pos.lng], 15);
+      }
+      setRouteStatus('Localização atual definida.', true);
+    }catch(err){
+      console.error(err);
+      setRouteStatus(err.message || 'Não foi possível obter a localização.', false);
+      showToast(err.message || 'Não foi possível obter a localização.', 'error');
+    }
+  }
+
+  function openInMaps(provider){
+    const destSel = getSelectedRouteDestination();
+    let dest = routeDestination;
+    let destText = '';
+    if(!dest && destSel){
+      if(destSel.lat!=null && destSel.lng!=null) dest = {lat:destSel.lat,lng:destSel.lng};
+      destText = destSel.address || destSel.value || destSel.label || '';
+    }
+    const manual = document.getElementById('routeDestinationManual');
+    if(!dest && manual && manual.value.trim()) destText = manual.value.trim();
+    if(!dest && !destText){ showToast('Defina um destino primeiro.', 'error'); return; }
+    const origin = routeOrigin;
+    let url = '';
+    if(provider === 'google'){
+      const originPart = origin && Number.isFinite(origin.lat) ? `${origin.lat},${origin.lng}` : '';
+      const destPart = dest && Number.isFinite(dest.lat) ? `${dest.lat},${dest.lng}` : encodeURIComponent(destText || dest.label || '');
+      url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originPart)}&destination=${destPart}&travelmode=driving`;
+    } else {
+      if(dest && Number.isFinite(dest.lat)) url = `https://waze.com/ul?ll=${dest.lat},${dest.lng}&navigate=yes`;
+      else url = `https://waze.com/ul?q=${encodeURIComponent(destText || dest.label || '')}&navigate=yes`;
+    }
+    window.open(url, '_blank');
+  }
+
+  function openRouteForClient(clientId){
+    const c = getClient(clientId); if(!c) return;
+    showScreen('route');
+    setTimeout(()=>{
+      syncRouteUI();
+      const sel = document.getElementById('routeDestinationSelect');
+      const manual = document.getElementById('routeDestinationManual');
+      if(manual) manual.value = '';
+      if(sel){
+        // ensure option exists
+        if(!Array.from(sel.options).some(o=>o.value===`client:${c.id}`)){
+          const opt = document.createElement('option');
+          opt.value = `client:${c.id}`;
+          const addr = [c.address,c.city].filter(Boolean).join(', ');
+          opt.textContent = `${c.name}${addr?' — '+addr:''}`;
+          sel.appendChild(opt);
+        }
+        sel.value = `client:${c.id}`;
+      }
+      const label = [c.address, c.city].filter(Boolean).join(', ') || c.name;
+      if(hasCoords(c)) routeDestination = { lat:Number(c.lat), lng:Number(c.lng), label:`${c.name} — ${label}` };
+      else routeDestination = { label:`${c.name} — ${label}`, address: label };
+      ensureMap();
+      clearMapOverlays();
+      if(routeOrigin && Number.isFinite(routeOrigin.lat)) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label || 'Origem', '#57e2ad');
+      if(hasCoords(c)){
+        addMarker(Number(c.lat), Number(c.lng), c.name, '#39b8ff');
+        fitMapToPoints([routeOrigin, {lat:Number(c.lat),lng:Number(c.lng)}].filter(p=>p && Number.isFinite(p.lat)));
+        setRouteStatus('Destino com GPS salvo. Clique em Calcular rota.', true);
+      } else {
+        setRouteStatus('Destino definido. O endereço será geocodificado ao calcular a rota.', null);
+      }
+      renderRouteStops();
+    }, 120);
+  }
+
+  function openRouteForAgenda(agendaId){
+    const a = db.agenda.find(x=>x.id===agendaId);
+    if(!a){ showToast('Compromisso não encontrado.', 'error'); return; }
+    if(a.clientId){ openRouteForClient(a.clientId); return; }
+    showScreen('route');
+    setTimeout(()=>{
+      syncRouteUI();
+      const manual = document.getElementById('routeDestinationManual');
+      const sel = document.getElementById('routeDestinationSelect');
+      if(sel) sel.value = '';
+      if(manual) manual.value = a.location || a.title || '';
+      routeDestination = a.location ? { label: a.location, address: a.location } : null;
+      ensureMap();
+      setRouteStatus('Destino preenchido a partir da agenda. Calcule a rota.', null);
+      renderRouteStops();
+    }, 120);
   }
 
   async function planDayRoute(){
     const today = todayISO();
     const items = sortByDateAsc(db.agenda.filter(a => a.status !== 'Concluído' && a.date === today && a.clientId));
     if(!items.length){ showToast('Não há compromissos de hoje com cliente para traçar.', 'error'); return; }
-    // pick first with coords/address
     for(const a of items){
       const c = getClient(a.clientId);
       if(c && (hasCoords(c) || c.address || c.city)){
         openRouteForClient(c.id);
-        showToast('Destino do primeiro compromisso de hoje carregado. Calcule a rota.', 'success');
+        showToast('Primeiro atendimento de hoje carregado no mapa.', 'success');
         return;
       }
     }
     showToast('Os compromissos de hoje não têm endereço/cliente com localização.', 'error');
   }
-
-  /* ---------- Modal / Forms ---------- */
-  function openModal({title, subtitle='', content='', actions='', wide=false}){
-    document.getElementById('modalTitle').textContent = title;
-    document.getElementById('modalSubtitle').textContent = subtitle;
-    document.getElementById('modalSubtitle').style.display = subtitle ? '' : 'none';
-    document.getElementById('modalBody').innerHTML = content;
-    document.getElementById('modalFooter').innerHTML = actions;
-    const box = document.getElementById('modalBox');
-    box.style.maxWidth = wide ? '980px' : '760px';
-    document.getElementById('modalOverlay').classList.add('open');
-    refreshIcons();
-  }
-  function closeModal(){
-    document.getElementById('modalOverlay').classList.remove('open');
-    document.getElementById('modalBody').innerHTML = '';
-    document.getElementById('modalFooter').innerHTML = '';
-  }
-  function confirmDialog(message){
-    return window.confirm(message);
-  }
-  function esc(v){ return escapeHtml(v ?? ''); }
-  function val(id){ const el=document.getElementById(id); return el ? el.value : ''; }
-  function checked(id){ const el=document.getElementById(id); return !!(el && el.checked); }
-
-  function openClientModal(clientId=null){
-    const c = clientId ? getClient(clientId) : null;
-    const isEdit = !!c;
-    openModal({
-      title: isEdit ? 'Editar cliente' : 'Novo cliente',
-      subtitle: isEdit ? 'Atualize os dados e a localização para rotas.' : 'Cadastre o cliente com endereço e coordenadas para GPS/rota.',
-      wide: true,
-      content: `
-        <div class="form-grid">
-          <div class="field full"><label>Nome *</label><input class="input" id="fClientName" value="${esc(c?.name)}" placeholder="Nome do cliente"></div>
-          <div class="field"><label>Telefone / WhatsApp</label><input class="input" id="fClientPhone" value="${esc(c?.phone)}" placeholder="(11) 99999-9999"></div>
-          <div class="field"><label>CPF/CNPJ (opcional)</label><input class="input" id="fClientDoc" value="${esc(c?.doc)}" placeholder="Documento"></div>
-          <div class="field full"><label>Endereço</label><input class="input" id="fClientAddress" value="${esc(c?.address)}" placeholder="Rua, número, bairro"></div>
-          <div class="field"><label>Cidade / UF</label><input class="input" id="fClientCity" value="${esc(c?.city || db.settings.defaultCity || '')}" placeholder="São Paulo - SP"></div>
-          <div class="field"><label>Data de cadastro</label><input class="input" id="fClientCreatedAt" type="date" value="${esc((c?.createdAt || todayISO()).slice(0,10))}"></div>
-          <div class="field"><label>Latitude (GPS)</label><input class="input" id="fClientLat" value="${c?.lat ?? ''}" placeholder="-23.55052"></div>
-          <div class="field"><label>Longitude (GPS)</label><input class="input" id="fClientLng" value="${c?.lng ?? ''}" placeholder="-46.63331"></div>
-          <div class="field full">
-            <div class="row" style="gap:8px;flex-wrap:wrap">
-              <button class="btn btn-secondary btn-sm" type="button" id="btnGeocodeClient"><i data-lucide="map-pin"></i>Buscar coordenadas pelo endereço</button>
-              <button class="btn btn-ghost btn-sm" type="button" id="btnUseMyLocationClient"><i data-lucide="locate-fixed"></i>Usar minha localização</button>
-            </div>
-            <div class="help">As coordenadas são usadas para traçar rota e calcular distância. Você pode salvar sem GPS.</div>
-          </div>
-          <div class="field full"><label>Observações</label><textarea class="input" id="fClientNotes" placeholder="Observações sobre o cliente, acesso, preferência de horário etc.">${esc(c?.notes)}</textarea></div>
-        </div>`,
-      actions: `
-        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteClientModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
-        <div style="flex:1"></div>
-        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
-        <button class="btn btn-primary" id="btnSaveClient"><i data-lucide="save"></i>Salvar cliente</button>`
-    });
-
-    document.getElementById('btnCancelModal').onclick = closeModal;
-    if(isEdit) document.getElementById('btnDeleteClientModal').onclick = () => { closeModal(); deleteClient(c.id); };
-    document.getElementById('btnGeocodeClient').onclick = async () => {
-      const address = [val('fClientAddress'), val('fClientCity')].filter(Boolean).join(', ');
-      if(!address.trim()){ showToast('Preencha endereço e cidade para buscar coordenadas.', 'error'); return; }
-      try{
-        setRouteStatus; // noop reference
-        const btn = document.getElementById('btnGeocodeClient');
-        btn.disabled = true; btn.innerHTML = '<i data-lucide="loader-circle"></i>Buscando...'; refreshIcons();
-        const geo = await geocodeAddress(address);
-        document.getElementById('fClientLat').value = geo.lat.toFixed(6);
-        document.getElementById('fClientLng').value = geo.lng.toFixed(6);
-        showToast('Coordenadas encontradas.', 'success');
-      }catch(err){ showToast(err.message || 'Falha ao buscar coordenadas.', 'error'); }
-      finally{
-        const btn = document.getElementById('btnGeocodeClient');
-        if(btn){ btn.disabled = false; btn.innerHTML = '<i data-lucide="map-pin"></i>Buscar coordenadas pelo endereço'; refreshIcons(); }
-      }
-    };
-    document.getElementById('btnUseMyLocationClient').onclick = async () => {
-      try{
-        const btn = document.getElementById('btnUseMyLocationClient');
-        btn.disabled = true; btn.innerHTML = '<i data-lucide="loader-circle"></i>Obtendo...'; refreshIcons();
-        const pos = await getCurrentPosition();
-        document.getElementById('fClientLat').value = pos.lat.toFixed(6);
-        document.getElementById('fClientLng').value = pos.lng.toFixed(6);
-        showToast('Localização atual aplicada.', 'success');
-      }catch(err){ showToast(err.message || 'Não foi possível obter localização.', 'error'); }
-      finally{
-        const btn = document.getElementById('btnUseMyLocationClient');
-        if(btn){ btn.disabled = false; btn.innerHTML = '<i data-lucide="locate-fixed"></i>Usar minha localização'; refreshIcons(); }
-      }
-    };
-    document.getElementById('btnSaveClient').onclick = () => {
-      const name = val('fClientName').trim();
-      if(!name){ showToast('Informe o nome do cliente.', 'error'); return; }
-      const payload = {
-        name,
-        phone: val('fClientPhone').trim(),
-        doc: val('fClientDoc').trim(),
-        address: val('fClientAddress').trim(),
-        city: val('fClientCity').trim(),
-        lat: safeNum(val('fClientLat').trim()),
-        lng: safeNum(val('fClientLng').trim()),
-        notes: val('fClientNotes').trim(),
-        createdAt: val('fClientCreatedAt') || todayISO()
-      };
-      if(isEdit){
-        Object.assign(c, payload);
-      } else {
-        db.clients.push({ id: uid(), equipments: [], ...payload });
-      }
-      saveDB();
-      closeModal();
-      render();
-      if(isEdit) openClientDetail(c.id);
-      showToast(isEdit ? 'Cliente atualizado.' : 'Cliente cadastrado.', 'success');
-    };
-  }
-
-  function deleteClient(id){
-    const c = getClient(id); if(!c) return;
-    if(!confirmDialog(`Excluir o cliente "${c.name}"? Os serviços, notas, agenda e orçamentos vinculados também serão removidos.`)) return;
-    db.clients = db.clients.filter(x => x.id !== id);
-    db.services = db.services.filter(x => x.clientId !== id);
-    db.notes = db.notes.filter(x => x.clientId !== id);
-    db.agenda = db.agenda.filter(x => x.clientId !== id);
-    db.budgets = db.budgets.filter(x => x.clientId !== id);
-    saveDB();
-    if(currentClientId === id) currentClientId = null;
-    showScreen('clients');
-    render();
-    showToast('Cliente excluído.', 'success');
-  }
-
-  function openEquipmentModal(clientId, equipmentId=null){
-    const client = getClient(clientId);
-    if(!client){ showToast('Cliente não encontrado.', 'error'); return; }
-    const eq = equipmentId ? (client.equipments||[]).find(e=>e.id===equipmentId) : null;
-    const isEdit = !!eq;
-    openModal({
-      title: isEdit ? 'Editar equipamento' : 'Novo equipamento',
-      subtitle: `${client.name} • Cadastre os dados do aparelho para histórico e manutenção.`,
-      content: `
-        <div class="form-grid">
-          <div class="field"><label>Marca</label><input class="input" id="fEqBrand" value="${esc(eq?.brand)}" placeholder="Ex.: LG"></div>
-          <div class="field"><label>Modelo</label><input class="input" id="fEqModel" value="${esc(eq?.model)}" placeholder="Ex.: S4-W12JA31A"></div>
-          <div class="field"><label>BTUs</label><input class="input" id="fEqBtus" type="number" value="${esc(eq?.btus ?? '')}" placeholder="12000"></div>
-          <div class="field"><label>Tipo</label>
-            <select class="input" id="fEqType">
-              ${['','Split Hi-Wall','Split Inverter','Multi Split','Cassete','Piso-teto','Janela','Portátil','Outro'].map(t=>`<option value="${t}" ${eq?.type===t?'selected':''}>${t || 'Selecionar...'}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field"><label>Número de série</label><input class="input" id="fEqSerial" value="${esc(eq?.serial)}" placeholder="Opcional"></div>
-          <div class="field"><label>Local de instalação</label><input class="input" id="fEqLocation" value="${esc(eq?.location)}" placeholder="Sala, quarto, escritório..."></div>
-          <div class="field"><label>Data de instalação</label><input class="input" id="fEqInstallDate" type="date" value="${esc(eq?.installDate || '')}"></div>
-          <div class="field"><label>Garantia até</label><input class="input" id="fEqWarranty" type="date" value="${esc(eq?.warranty || '')}"></div>
-          <div class="field full"><label>Observações técnicas</label><textarea class="input" id="fEqNotes" placeholder="Capacidade, gás, acesso, particularidades...">${esc(eq?.notes)}</textarea></div>
-        </div>`,
-      actions: `
-        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteEqModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
-        <div style="flex:1"></div>
-        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
-        <button class="btn btn-primary" id="btnSaveEq"><i data-lucide="save"></i>Salvar equipamento</button>`
-    });
-    document.getElementById('btnCancelModal').onclick = closeModal;
-    if(isEdit) document.getElementById('btnDeleteEqModal').onclick = () => { closeModal(); deleteEquipment(client.id, eq.id); };
-    document.getElementById('btnSaveEq').onclick = () => {
-      const brand = val('fEqBrand').trim();
-      const model = val('fEqModel').trim();
-      if(!brand && !model){ showToast('Informe ao menos marca ou modelo.', 'error'); return; }
-      const payload = {
-        brand, model,
-        btus: safeNum(val('fEqBtus')),
-        type: val('fEqType'),
-        serial: val('fEqSerial').trim(),
-        location: val('fEqLocation').trim(),
-        installDate: val('fEqInstallDate') || null,
-        warranty: val('fEqWarranty') || null,
-        notes: val('fEqNotes').trim()
-      };
-      if(isEdit) Object.assign(eq, payload);
-      else { client.equipments = client.equipments || []; client.equipments.push({ id: uid(), ...payload }); }
-      saveDB(); closeModal(); render(); openClientDetail(client.id); showToast(isEdit ? 'Equipamento atualizado.' : 'Equipamento adicionado.', 'success');
-    };
-  }
-
-  function deleteEquipment(clientId, eqId){
-    const client = getClient(clientId); if(!client) return;
-    const eq = (client.equipments||[]).find(e=>e.id===eqId);
-    if(!confirmDialog(`Excluir o equipamento "${eq ? (eq.brand+' '+eq.model).trim() : ''}"?`)) return;
-    client.equipments = (client.equipments||[]).filter(e=>e.id!==eqId);
-    db.services.forEach(s => { if(s.clientId===clientId && s.equipmentId===eqId) s.equipmentId=null; });
-    saveDB(); render(); openClientDetail(clientId); showToast('Equipamento excluído.', 'success');
-  }
-
-
-  function nextServiceCode(){
-    db._seq = Number(db._seq || 0) + 1;
-    const code = 'OS-' + String(db._seq).padStart(4,'0');
-    return code;
-  }
-
-  function openServiceModal(serviceId=null, presetClientId=null){
-    const s = serviceId ? db.services.find(x=>x.id===serviceId) : null;
-    const isEdit = !!s;
-    const clientId = s?.clientId || presetClientId || (db.clients[0]?.id || '');
-    const clientOptions = db.clients.map(c => `<option value="${c.id}" ${c.id===clientId?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
-    const getEquipOptions = (cid, selectedId='') => {
-      const c = getClient(cid);
-      const eqs = c?.equipments || [];
-      return `<option value="">Sem equipamento vinculado</option>` + eqs.map(e => `<option value="${e.id}" ${e.id===selectedId?'selected':''}>${escapeHtml(equipmentShort(e))}</option>`).join('');
-    };
-    openModal({
-      title: isEdit ? 'Editar serviço' : 'Novo serviço',
-      subtitle: isEdit ? `Atualize a OS ${esc(s.code)}.` : 'Registre o atendimento com status, materiais, valor e fotos.',
-      wide: true,
-      content: `
-        <div class="form-grid">
-          <div class="field"><label>Cliente *</label><select class="input" id="fSvcClient">${clientOptions || '<option value="">Cadastre um cliente primeiro</option>'}</select></div>
-          <div class="field"><label>Equipamento</label><select class="input" id="fSvcEquipment">${getEquipOptions(clientId, s?.equipmentId || '')}</select></div>
-          <div class="field"><label>Tipo de serviço</label>
-            <select class="input" id="fSvcType">
-              ${['Instalação','Desinstalação','Higienização','Manutenção preventiva','Manutenção corretiva','Recarga de gás','Troca de peça','Desobstrução de dreno','Visita técnica','Outro'].map(t=>`<option ${s?.type===t?'selected':''}>${t}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field"><label>Status</label>
-            <select class="input" id="fSvcStatus">
-              ${['Pendente','Em andamento','Concluído'].map(t=>`<option ${ (s?.status||'Pendente')===t?'selected':''}>${t}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field"><label>Data</label><input class="input" id="fSvcDate" type="date" value="${esc((s?.date || todayISO()).slice(0,10))}"></div>
-          <div class="field"><label>Valor (R$)</label><input class="input" id="fSvcValue" type="number" step="0.01" min="0" value="${esc(s?.value ?? '')}" placeholder="0,00"></div>
-          <div class="field full"><label>Descrição do serviço</label><textarea class="input" id="fSvcDesc" placeholder="O que foi feito, diagnóstico, testes...">${esc(s?.description)}</textarea></div>
-          <div class="field full"><label>Peças / materiais utilizados</label><textarea class="input" id="fSvcMaterials" placeholder="Ex.: Suporte, gás R410A, fita, dreno..." style="min-height:80px">${esc(s?.materials)}</textarea></div>
-          <div class="field full"><label>Fotos (opcional)</label><input class="input" id="fSvcPhotos" type="file" accept="image/*" multiple>
-            <div class="help">As fotos são salvas localmente no navegador (LocalStorage). Use poucas imagens para não pesar o armazenamento.</div>
-            <div id="svcPhotosPreview" class="thumbs" style="margin-top:10px">${(s?.photos||[]).map((src,idx)=>`<div class="thumb"><img src="${src}" alt="foto"><button type="button" onclick="removeServicePhoto('${s.id}', ${idx})">×</button></div>`).join('')}</div>
-          </div>
-          <div class="field full"><label>Observações internas</label><textarea class="input" id="fSvcNotes" placeholder="Observações para você/empresa..." style="min-height:80px">${esc(s?.notes)}</textarea></div>
-        </div>`,
-      actions: `
-        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteSvcModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
-        <div style="flex:1"></div>
-        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
-        <button class="btn btn-primary" id="btnSaveSvc"><i data-lucide="save"></i>Salvar serviço</button>`
-    });
-
-    const clientSel = document.getElementById('fSvcClient');
-    const eqSel = document.getElementById('fSvcEquipment');
-    clientSel.onchange = () => { eqSel.innerHTML = getEquipOptions(clientSel.value, ''); };
-    document.getElementById('btnCancelModal').onclick = closeModal;
-    if(isEdit) document.getElementById('btnDeleteSvcModal').onclick = () => { closeModal(); deleteService(s.id); };
-
-    document.getElementById('btnSaveSvc').onclick = async () => {
-      const clientIdVal = val('fSvcClient');
-      if(!clientIdVal){ showToast('Selecione um cliente.', 'error'); return; }
-      const photosInput = document.getElementById('fSvcPhotos');
-      let photos = isEdit ? (s.photos || []).slice() : [];
-      if(photosInput.files && photosInput.files.length){
-        const newPhotos = await readFilesAsDataUrls(photosInput.files, 6 - photos.length);
-        photos = photos.concat(newPhotos);
-      }
-      const payload = {
-        clientId: clientIdVal,
-        equipmentId: val('fSvcEquipment') || null,
-        type: val('fSvcType'),
-        status: val('fSvcStatus'),
-        date: val('fSvcDate') || todayISO(),
-        value: Number(val('fSvcValue') || 0),
-        description: val('fSvcDesc').trim(),
-        materials: val('fSvcMaterials').trim(),
-        notes: val('fSvcNotes').trim(),
-        photos
-      };
-      if(isEdit){ Object.assign(s, payload); }
-      else { db.services.push({ id: uid(), code: nextServiceCode(), createdAt: nowISO(), ...payload }); }
-      saveDB(); closeModal(); render();
-      if(currentScreen === 'client-detail' && currentClientId) renderClientDetail();
-      showToast(isEdit ? 'Serviço atualizado.' : 'Serviço registrado.', 'success');
-    };
-  }
-
-  function removeServicePhoto(serviceId, index){
-    const s = db.services.find(x=>x.id===serviceId); if(!s) return;
-    s.photos = (s.photos||[]).filter((_,i)=>i!==index);
-    saveDB();
-    openServiceModal(serviceId);
-    showToast('Foto removida.', 'success');
-  }
-
-  function readFilesAsDataUrls(fileList, maxCount=4){
-    const files = Array.from(fileList || []).slice(0, Math.max(0,maxCount));
-    return Promise.all(files.map(file => new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => resolve(null);
-      reader.readAsDataURL(file);
-    }))).then(list => list.filter(Boolean));
-  }
-
-  function deleteService(id){
-    const s = db.services.find(x=>x.id===id); if(!s) return;
-    if(!confirmDialog('Excluir este serviço?')) return;
-    db.services = db.services.filter(x=>x.id!==id);
-    saveDB(); render();
-    if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
-    showToast('Serviço excluído.', 'success');
-  }
-
-  function openNoteModal(noteId=null, presetClientId=null, preset={}){
-    const n = noteId ? db.notes.find(x=>x.id===noteId) : null;
-    const isEdit = !!n;
-    const clientOptions = `<option value="">Sem vínculo</option>` + db.clients.map(c => `<option value="${c.id}" ${(n?.clientId||presetClientId||'')===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
-    openModal({
-      title: isEdit ? 'Editar anotação' : 'Nova anotação',
-      subtitle: 'Guarde observações técnicas, medições, senhas e lembretes.',
-      content: `
-        <div class="form-grid">
-          <div class="field full"><label>Título *</label><input class="input" id="fNoteTitle" value="${esc(n?.title || preset.title || '')}" placeholder="Ex.: Medição sala - João"></div>
-          <div class="field"><label>Categoria</label>
-            <select class="input" id="fNoteCategory">
-              ${['Medição','Cliente','Orçamento','Instalação','Manutenção','Garantia','Geral'].map(c=>`<option ${(n?.category||preset.category||'Geral')===c?'selected':''}>${c}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field"><label>Cliente vinculado</label><select class="input" id="fNoteClient">${clientOptions}</select></div>
-          <div class="field full"><label>Conteúdo</label><textarea class="input" id="fNoteBody" style="min-height:180px" placeholder="Escreva sua anotação...">${esc(n?.body || preset.body || '')}</textarea></div>
-          <div class="field full"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="fNoteFav" ${n?.favorite?'checked':''}> Marcar como favorita</label></div>
-        </div>`,
-      actions: `
-        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteNoteModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
-        <div style="flex:1"></div>
-        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
-        <button class="btn btn-primary" id="btnSaveNote"><i data-lucide="save"></i>Salvar anotação</button>`
-    });
-    document.getElementById('btnCancelModal').onclick = closeModal;
-    if(isEdit) document.getElementById('btnDeleteNoteModal').onclick = () => { closeModal(); deleteNote(n.id); };
-    document.getElementById('btnSaveNote').onclick = () => {
-      const title = val('fNoteTitle').trim();
-      if(!title){ showToast('Informe o título da anotação.', 'error'); return; }
-      const payload = {
-        title,
-        category: val('fNoteCategory'),
-        clientId: val('fNoteClient') || null,
-        body: val('fNoteBody').trim(),
-        favorite: checked('fNoteFav'),
-        updatedAt: nowISO()
-      };
-      if(isEdit) Object.assign(n, payload);
-      else db.notes.push({ id: uid(), createdAt: nowISO(), ...payload });
-      saveDB(); closeModal(); render();
-      if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
-      showToast(isEdit ? 'Anotação atualizada.' : 'Anotação criada.', 'success');
-    };
-  }
-  function deleteNote(id){
-    if(!confirmDialog('Excluir esta anotação?')) return;
-    db.notes = db.notes.filter(n=>n.id!==id);
-    saveDB(); render();
-    if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
-    showToast('Anotação excluída.', 'success');
-  }
-
-  function openAgendaModal(agendaId=null, presetDate=null){
-    const a = agendaId ? db.agenda.find(x=>x.id===agendaId) : null;
-    const isEdit = !!a;
-    const clientOptions = `<option value="">Sem cliente vinculado</option>` + db.clients.map(c => `<option value="${c.id}" ${a?.clientId===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
-    openModal({
-      title: isEdit ? 'Editar compromisso' : 'Novo compromisso',
-      subtitle: 'Agende instalações, manutenções, visitas ou retornos.',
-      content: `
-        <div class="form-grid">
-          <div class="field full"><label>Título *</label><input class="input" id="fAgTitle" value="${esc(a?.title)}" placeholder="Ex.: Instalação 12.000 BTUs"></div>
-          <div class="field"><label>Tipo</label><select class="input" id="fAgType">${['Instalação','Manutenção','Visita técnica','Retorno','Preventiva','Outro'].map(t=>`<option ${(a?.type||'Instalação')===t?'selected':''}>${t}</option>`).join('')}</select></div>
-          <div class="field"><label>Status</label><select class="input" id="fAgStatus">${['Pendente','Confirmado','Concluído','Cancelado'].map(t=>`<option ${(a?.status||'Pendente')===t?'selected':''}>${t}</option>`).join('')}</select></div>
-          <div class="field"><label>Data</label><input class="input" id="fAgDate" type="date" value="${esc((a?.date || presetDate || todayISO()).slice(0,10))}"></div>
-          <div class="field"><label>Hora</label><input class="input" id="fAgTime" type="time" value="${esc(a?.time || '')}"></div>
-          <div class="field full"><label>Cliente</label><select class="input" id="fAgClient">${clientOptions}</select></div>
-          <div class="field full"><label>Local / endereço</label><input class="input" id="fAgLocation" value="${esc(a?.location || '')}" placeholder="Endereço do atendimento"></div>
-          <div class="field full"><label>Observações</label><textarea class="input" id="fAgNotes" style="min-height:90px">${esc(a?.notes || '')}</textarea></div>
-        </div>`,
-      actions: `
-        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteAgModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
-        <div style="flex:1"></div>
-        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
-        <button class="btn btn-primary" id="btnSaveAg"><i data-lucide="save"></i>Salvar compromisso</button>`
-    });
-    document.getElementById('btnCancelModal').onclick = closeModal;
-    if(isEdit) document.getElementById('btnDeleteAgModal').onclick = () => { closeModal(); deleteAgenda(a.id); };
-    document.getElementById('fAgClient').addEventListener('change', (e) => {
-      const c = getClient(e.target.value);
-      if(c && !val('fAgLocation').trim()) document.getElementById('fAgLocation').value = [c.address,c.city].filter(Boolean).join(', ');
-    });
-    document.getElementById('btnSaveAg').onclick = () => {
-      const title = val('fAgTitle').trim();
-      if(!title){ showToast('Informe o título do compromisso.', 'error'); return; }
-      const payload = {
-        title,
-        type: val('fAgType'),
-        status: val('fAgStatus'),
-        date: val('fAgDate') || todayISO(),
-        time: val('fAgTime') || '',
-        clientId: val('fAgClient') || null,
-        location: val('fAgLocation').trim(),
-        notes: val('fAgNotes').trim()
-      };
-      if(isEdit) Object.assign(a, payload); else db.agenda.push({ id: uid(), createdAt: nowISO(), ...payload });
-      saveDB(); closeModal(); render(); showToast(isEdit ? 'Compromisso atualizado.' : 'Compromisso criado.', 'success');
-    };
-  }
-  function deleteAgenda(id){
-    if(!confirmDialog('Excluir este compromisso?')) return;
-    db.agenda = db.agenda.filter(a=>a.id!==id);
-    saveDB(); render(); showToast('Compromisso excluído.', 'success');
-  }
-
-  function openBudgetModal(budgetId=null, presetClientId=null){
-    const b = budgetId ? db.budgets.find(x=>x.id===budgetId) : null;
-    const isEdit = !!b;
-    const clientOptions = `<option value="">Selecione...</option>` + db.clients.map(c => `<option value="${c.id}" ${(b?.clientId||presetClientId||'')===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
-    openModal({
-      title: isEdit ? 'Editar orçamento' : 'Novo orçamento',
-      subtitle: 'Controle valores de serviço, materiais e pagamento.',
-      content: `
-        <div class="form-grid">
-          <div class="field"><label>Cliente *</label><select class="input" id="fBudClient">${clientOptions}</select></div>
-          <div class="field"><label>Data</label><input class="input" id="fBudDate" type="date" value="${esc((b?.date||todayISO()).slice(0,10))}"></div>
-          <div class="field full"><label>Descrição</label><input class="input" id="fBudDesc" value="${esc(b?.description || '')}" placeholder="Ex.: Instalação + material"></div>
-          <div class="field"><label>Mão de obra (R$)</label><input class="input" id="fBudLabor" type="number" step="0.01" min="0" value="${esc(b?.labor ?? 0)}"></div>
-          <div class="field"><label>Materiais (R$)</label><input class="input" id="fBudMaterials" type="number" step="0.01" min="0" value="${esc(b?.materials ?? 0)}"></div>
-          <div class="field"><label>Valor total (R$)</label><input class="input" id="fBudTotal" type="number" step="0.01" min="0" value="${esc(b?.total ?? 0)}"></div>
-          <div class="field"><label>Valor pago (R$)</label><input class="input" id="fBudPaid" type="number" step="0.01" min="0" value="${esc(b?.paid ?? 0)}"></div>
-          <div class="field"><label>Status</label><select class="input" id="fBudStatus">${['Pendente','Aprovado','Pago','Cancelado'].map(s=>`<option ${(b?.status||'Pendente')===s?'selected':''}>${s}</option>`).join('')}</select></div>
-          <div class="field"><label>Forma de pagamento</label><input class="input" id="fBudPayMethod" value="${esc(b?.paymentMethod || '')}" placeholder="Pix, cartão, dinheiro..."></div>
-          <div class="field full"><label>Observações</label><textarea class="input" id="fBudNotes" style="min-height:90px">${esc(b?.notes || '')}</textarea></div>
-        </div>`,
-      actions: `
-        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteBudModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
-        <div style="flex:1"></div>
-        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
-        <button class="btn btn-primary" id="btnSaveBud"><i data-lucide="save"></i>Salvar orçamento</button>`
-    });
-    const recalc = () => {
-      const labor = Number(val('fBudLabor')||0);
-      const materials = Number(val('fBudMaterials')||0);
-      const totalEl = document.getElementById('fBudTotal');
-      if(document.activeElement !== totalEl || !totalEl.dataset.touched){
-        totalEl.value = (labor + materials).toFixed(2);
-      }
-      const total = Number(val('fBudTotal')||0);
-      const paid = Number(val('fBudPaid')||0);
-      const status = document.getElementById('fBudStatus');
-      if(paid <= 0 && status.value === 'Pago') status.value = 'Pendente';
-      if(paid >= total && total > 0) status.value = 'Pago';
-      else if(paid > 0 && paid < total && status.value === 'Pago') status.value = 'Aprovado';
-    };
-    ['fBudLabor','fBudMaterials','fBudPaid'].forEach(id => document.getElementById(id).addEventListener('input', recalc));
-    document.getElementById('fBudTotal').addEventListener('input', () => { document.getElementById('fBudTotal').dataset.touched = '1'; });
-    document.getElementById('btnCancelModal').onclick = closeModal;
-    if(isEdit) document.getElementById('btnDeleteBudModal').onclick = () => { closeModal(); deleteBudget(b.id); };
-    document.getElementById('btnSaveBud').onclick = () => {
-      const clientId = val('fBudClient');
-      if(!clientId){ showToast('Selecione um cliente.', 'error'); return; }
-      const total = Number(val('fBudTotal')||0);
-      const paid = Number(val('fBudPaid')||0);
-      let status = val('fBudStatus');
-      if(total > 0 && paid >= total) status = 'Pago';
-      const payload = {
-        clientId,
-        date: val('fBudDate') || todayISO(),
-        description: val('fBudDesc').trim(),
-        labor: Number(val('fBudLabor')||0),
-        materials: Number(val('fBudMaterials')||0),
-        total,
-        paid,
-        status,
-        paymentMethod: val('fBudPayMethod').trim(),
-        notes: val('fBudNotes').trim()
-      };
-      if(isEdit) Object.assign(b, payload); else db.budgets.push({ id: uid(), createdAt: nowISO(), ...payload });
-      saveDB(); closeModal(); render();
-      if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
-      showToast(isEdit ? 'Orçamento atualizado.' : 'Orçamento criado.', 'success');
-    };
-  }
-  function deleteBudget(id){
-    if(!confirmDialog('Excluir este orçamento?')) return;
-    db.budgets = db.budgets.filter(b=>b.id!==id);
-    saveDB(); render();
-    if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
-    showToast('Orçamento excluído.', 'success');
-  }
-
