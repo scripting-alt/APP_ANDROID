@@ -3202,8 +3202,9 @@ const initials = (name='') => {
   async function getApproxLocationByIP(){
     // Fallback when GPS is denied/unavailable (approximate city-level)
     const endpoints = [
+      'https://ipwho.is/',
       'https://ipapi.co/json/',
-      'https://ipwho.is/'
+      'https://get.geojs.io/v1/ip/geo.json'
     ];
     for(const url of endpoints){
       try{
@@ -3214,14 +3215,15 @@ const initials = (name='') => {
         const lng = Number(d.longitude ?? d.lon ?? d.lng);
         if(Number.isFinite(lat) && Number.isFinite(lng)){
           const city = d.city || d.town || '';
-          const region = d.region || d.region_code || d.state || '';
-          const country = d.country_name || d.country || '';
+          const region = d.region || d.region_code || d.state || d.region_name || '';
+          const country = d.country_name || d.country || d.country_code || '';
           const label = [city, region, country].filter(Boolean).join(', ') || 'Localização aproximada por IP';
           return { lat, lng, accuracy: 5000, source:'ip', label };
         }
       }catch(e){ /* try next */ }
     }
-    throw new Error('Não foi possível obter localização por IP.');
+    // last resort: default SP
+    return { lat: -23.5505, lng: -46.6333, accuracy: 50000, source:'default', label: 'São Paulo, Brasil (padrão)' };
   }
 
   async function getBestLocation(){
