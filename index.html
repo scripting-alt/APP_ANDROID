@@ -454,24 +454,13 @@
     @media (orientation:portrait){
       body{overflow-x:hidden}
     }
-    /* portrait-only on small touch devices: show a gentle notice via JS-free CSS */
-    #rotateNotice{display:none}
-    @media (max-width: 900px) and (orientation: landscape) and (pointer: coarse){
-      #rotateNotice{display:flex;position:fixed;inset:0;z-index:9999;background:#0f151d;color:#e6edf5;align-items:center;justify-content:center;text-align:center;padding:24px;flex-direction:column;gap:14px}
-      #rotateNotice .icon{width:64px;height:64px;border-radius:18px;background:rgba(57,184,255,.12);color:#7fd3ff;display:flex;align-items:center;justify-content:center}
-      #rotateNotice .icon svg{width:32px;height:32px}
-      #rotateNotice h2{font-size:20px;font-weight:800}
-      #rotateNotice p{font-size:13px;color:#9fb0c2;max-width:280px;line-height:1.6}
-      .app{filter:blur(2px);pointer-events:none;user-select:none}
+    /* mobile portrait-friendly layout */
+    @media (max-width: 900px) and (orientation: landscape){
+      .main{padding-bottom: calc(var(--nav-h) + 20px + var(--safe-bottom));}
     }
   </style>
 </head>
 <body>
-  <div id="rotateNotice">
-    <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg></div>
-    <h2>Use em modo retrato</h2>
-    <p>O ClimaPro foi otimizado para celular na vertical. Gire o aparelho para continuar.</p>
-  </div>
   <div class="app" id="app">
     <header class="topbar">
       <div class="topbar-left">
