@@ -400,86 +400,62 @@
     .legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#c3d2e1;padding:6px 8px;background:#111a24;border:1px solid #223247;border-radius:999px}
     .legend-dot{width:10px;height:10px;border-radius:3px}
 
-    /* route / gps */
-    .route-shell{display:flex;flex-direction:column;gap:14px}
-    .route-map-card{padding:14px;overflow:hidden}
-    .route-map-panel{padding:12px;overflow:hidden}
-    .route-search-bar{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-    .route-search-row{display:flex;align-items:center;gap:10px;background:#111a24;border:1px solid #26384d;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-    .route-search-icon{color:#8aa0b6;display:flex;align-items:center}
-    .route-search-icon svg{width:18px;height:18px}
-    .route-search-input{flex:1;min-width:0;background:transparent !important;border:none !important;padding:0 !important;height:auto !important;min-height:unset !important;color:var(--text);outline:none !important;box-shadow:none !important}
-    .route-search-input::placeholder{color:#7f93a8}
-    .route-locate-btn{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#9fd7ff;background:rgba(57,184,255,.10);border:1px solid rgba(57,184,255,.18);flex:0 0 auto}
-    .route-locate-btn svg{width:18px;height:18px}
-    .route-search-meta{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:0 2px}
-    .route-mini-label{font-size:11px;color:var(--text-muted)}
-    .map-frame{position:relative;border-radius:20px;overflow:hidden;border:1px solid #223247;background:#0d141d;isolation:isolate}
-    #routeMap{width:100% !important;height:52vh !important;min-height:340px;max-height:560px;display:block !important;border-radius:0;overflow:hidden !important;background:linear-gradient(180deg,#101a24,#0d141d);position:relative !important;inset:auto !important;margin:0 !important}
+    /* route / gps (redone) */
+    #screen-route .route-shell{display:flex;flex-direction:column;gap:14px}
+    #screen-route .route-card{background:var(--bg-elev);border:1px solid var(--line-soft);border-radius:20px;overflow:hidden}
+    #screen-route .route-card-pad{padding:14px}
+    #screen-route .route-map-card{padding:12px}
+    #screen-route .route-search{display:flex;align-items:center;gap:10px;background:#111a24;border:1px solid #26384d;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.16);margin-bottom:10px}
+    #screen-route .route-search-icon{color:#8aa0b6;display:flex;align-items:center;flex:0 0 auto}
+    #screen-route .route-search-icon svg{width:18px;height:18px}
+    #screen-route .route-search-input{flex:1;min-width:0;background:transparent !important;border:none !important;padding:0 !important;height:auto !important;min-height:0 !important;box-shadow:none !important;outline:none !important;color:var(--text);font-size:14px}
+    #screen-route .route-search-input::placeholder{color:#7f93a8}
+    #screen-route .route-icon-btn{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#9fd7ff;background:rgba(57,184,255,.10);border:1px solid rgba(57,184,255,.18);flex:0 0 auto}
+    #screen-route .route-icon-btn svg{width:18px;height:18px}
+    #screen-route .route-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding:0 2px}
+    #screen-route .route-subtle{font-size:11px;color:var(--text-muted);line-height:1.4}
+    #screen-route .map-frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid #223247;background:#0d141d;isolation:isolate}
+    #routeMap{width:100% !important;height:56vh !important;min-height:340px;max-height:620px;display:block !important;position:relative !important;overflow:hidden !important;background:linear-gradient(180deg,#101a24,#0d141d)}
     #routeMap .map-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb0c2;font-size:13px;padding:20px;text-align:center;z-index:2;pointer-events:none}
-    #routeMap .maplibregl-map,#routeMap .maplibregl-canvas-container,#routeMap .maplibregl-canvas{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:100% !important}
-    #routeMap .maplibregl-canvas{display:block}
-    .maplibregl-ctrl-top-right{top:64px;right:10px}
-    .maplibregl-ctrl-bottom-left{left:8px;bottom:8px}
-    .maplibregl-ctrl-bottom-right{right:8px;bottom:8px}
-    .map-overlay-controls{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;z-index:5;pointer-events:none}
-    .map-chip{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(16,25,35,.92);border:1px solid rgba(255,255,255,.08);color:#dbe7f3;font-size:12px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.25);backdrop-filter:blur(8px)}
-    .map-chip svg{width:14px;height:14px}
-    .map-chip.active{background:rgba(57,184,255,.18);color:#9fd7ff;border-color:rgba(57,184,255,.35)}
-    .map-fab-locate{position:absolute;right:12px;bottom:18px;width:48px;height:48px;border-radius:16px;background:#111a24;border:1px solid #2a3c52;color:#9fd7ff;display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-    .map-fab-locate svg{width:22px;height:22px}
-    .route-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0;align-content:start;width:100%;margin-top:12px}
-    .route-kpis-scroll{overflow:visible}
-    .kpi-mini{background:#111a24;border:1px solid #223247;border-radius:14px;padding:12px;min-width:0}
-    .kpi-mini .k{font-size:11px;color:var(--text-muted);margin-bottom:6px}
-    .kpi-mini .v{font-size:20px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .kpi-mini .s{font-size:11px;color:var(--text-soft);margin-top:6px;line-height:1.35}
-    .route-bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-    .map-card{padding:14px;overflow:hidden;min-width:0;max-width:100%;width:100%}
-    .map-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-    .map-toolbar h3{font-size:18px;margin:0}
-    .map-toolbar p{font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.5}
-    .map-side{display:grid;grid-template-columns:1fr;gap:14px;min-width:0;width:100%}
-    .route-stats,.map-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-    .route-stat{background:#111a24;border:1px solid #223247;border-radius:14px;padding:12px;min-width:0}
-    .route-stat .label{font-size:11px;color:var(--text-muted);display:block;margin-bottom:6px}
-    .route-stat .value{font-size:16px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .map-mini{margin-top:12px}
-    .gps-note{font-size:12px;color:var(--text-muted);line-height:1.6}
-    .stop-list,.route-items{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-    .route-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-    .route-item,.stop-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #1d2a38}
-    .route-item:last-child,.stop-item:last-child{border-bottom:none;padding-bottom:0}
-    .route-item-icon,.stop-badge{width:30px;height:30px;border-radius:10px;background:rgba(57,184,255,.12);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}
-    .route-item-icon svg,.stop-badge svg{width:15px;height:15px}
-    .route-item-body,.stop-body{min-width:0;flex:1}
-    .route-item-title,.stop-title{font-size:13px;font-weight:700}
-    .route-item-sub,.stop-sub{font-size:12px;color:var(--text-muted);margin-top:3px;line-height:1.5}
-    .stop-actions{flex-shrink:0}
-    .leaflet-container{font-family:inherit;background:#0d141d}
-    .route-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr);gap:16px}
-    @media (max-width: 980px){
-      .route-bottom-grid,.map-layout,.route-layout,.route-grid{grid-template-columns:1fr !important}
-      #routeMap{height:50vh !important;min-height:320px;max-height:520px}
-      .route-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #routeMap .maplibregl-map,#routeMap .maplibregl-canvas-container,#routeMap .maplibregl-canvas{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important}
+    #routeMap .maplibregl-ctrl-top-right{top:64px;right:10px}
+    #screen-route .map-overlay-controls{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;flex-wrap:wrap;z-index:5;pointer-events:none}
+    #screen-route .map-chip{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:999px;background:rgba(16,25,35,.92);border:1px solid rgba(255,255,255,.08);color:#dbe7f3;font-size:12px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.25);backdrop-filter:blur(8px)}
+    #screen-route .map-chip svg{width:14px;height:14px}
+    #screen-route .map-chip.active{background:rgba(57,184,255,.18);color:#9fd7ff;border-color:rgba(57,184,255,.35)}
+    #screen-route .map-fab-locate{position:absolute;right:12px;bottom:16px;width:48px;height:48px;border-radius:16px;background:#111a24;border:1px solid #2a3c52;color:#9fd7ff;display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    #screen-route .map-fab-locate svg{width:22px;height:22px}
+    #screen-route .route-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+    #screen-route .kpi-mini{background:#111a24;border:1px solid #223247;border-radius:14px;padding:12px;min-width:0}
+    #screen-route .kpi-mini .k{font-size:11px;color:var(--text-muted);margin-bottom:6px}
+    #screen-route .kpi-mini .v{font-size:20px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #screen-route .kpi-mini .s{font-size:11px;color:var(--text-soft);margin-top:6px;line-height:1.35}
+    #screen-route .route-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    #screen-route .route-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    #screen-route .route-actions .btn{flex:1;min-width:140px}
+    #screen-route .route-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+    #screen-route .route-items{display:flex;flex-direction:column;gap:10px}
+    #screen-route .route-item,#screen-route .stop-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #1d2a38}
+    #screen-route .route-item:last-child,#screen-route .stop-item:last-child{border-bottom:none;padding-bottom:0}
+    #screen-route .route-item-icon,#screen-route .stop-badge{width:30px;height:30px;border-radius:10px;background:rgba(57,184,255,.12);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}
+    #screen-route .route-item-icon svg,#screen-route .stop-badge svg{width:15px;height:15px}
+    #screen-route .route-item-body,#screen-route .stop-body{min-width:0;flex:1}
+    #screen-route .route-item-title,#screen-route .stop-title{font-size:13px;font-weight:700}
+    #screen-route .route-item-sub,#screen-route .stop-sub{font-size:12px;color:var(--text-muted);margin-top:3px;line-height:1.5}
+    #screen-route .stop-actions{flex-shrink:0}
+    @media (max-width: 900px){
+      #screen-route .route-form-grid{grid-template-columns:1fr}
     }
     @media (max-width: 700px){
-      .route-stats,.map-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .route-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-      .route-map-panel{padding:10px}
-      #routeMap{height:56vh !important;min-height:340px;max-height:60vh}
-      .map-overlay-controls{top:10px;left:10px;right:58px;gap:6px}
-      .map-chip{padding:8px 10px;font-size:11px}
-      .map-chip span{display:none}
-      .map-chip svg{width:16px;height:16px}
-      .map-fab-locate{width:46px;height:46px;right:10px;bottom:14px}
-      .route-search-row{padding:10px 10px}
-      .route-search-input{font-size:14px}
-      .route-head .btn span{display:none}
-      .route-head .btn{padding:10px 12px}
-      .kpi-mini{padding:10px}
-      .kpi-mini .v{font-size:17px}
-      .kpi-mini .s{font-size:10px}
+      #screen-route .route-map-card{padding:10px}
+      #routeMap{height:54vh !important;min-height:320px;max-height:58vh}
+      #screen-route .map-overlay-controls{top:10px;left:10px;right:58px;gap:6px}
+      #screen-route .map-chip{padding:8px 10px;font-size:11px}
+      #screen-route .map-chip span{display:none}
+      #screen-route .route-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      #screen-route .kpi-mini{padding:10px}
+      #screen-route .kpi-mini .v{font-size:17px}
+      #screen-route .route-actions .btn{min-width:0}
     }
   </style>
 </head>
@@ -734,26 +710,24 @@
 
         <!-- ROUTES / GPS -->
         <section class="screen" id="screen-route">
-          <div class="section-head route-head">
+          <div class="section-head">
             <div>
               <div class="section-title">Rotas & GPS</div>
-              <div class="section-sub">Mapa, rota, distância e alertas</div>
+              <div class="section-sub">Mapa, distância, curvas e radares</div>
             </div>
             <button class="btn btn-primary btn-sm" id="btnUseGps"><i data-lucide="locate-fixed"></i><span>Minha localização</span></button>
           </div>
 
-          <div class="route-shell gmaps-layout">
-            <div class="panel route-map-panel">
-              <div class="route-search-bar">
-                <div class="route-search-row">
-                  <div class="route-search-icon"><i data-lucide="search"></i></div>
-                  <input type="text" id="routeDestinationManual" placeholder="Para onde? Digite um endereço..." class="route-search-input">
-                  <button class="route-locate-btn" id="btnSetOriginGps" title="Usar minha localização"><i data-lucide="crosshair"></i></button>
-                </div>
-                <div class="route-search-meta">
-                  <span class="pill blue" id="routeStatusPill">Mapa pronto</span>
-                  <span class="route-mini-label" id="routeMapSubtitle">GPS ou localização por IP</span>
-                </div>
+          <div class="route-shell">
+            <div class="route-card route-map-card">
+              <div class="route-search">
+                <span class="route-search-icon"><i data-lucide="search"></i></span>
+                <input type="text" id="routeDestinationManual" class="route-search-input" placeholder="Para onde? Digite um endereço...">
+                <button class="route-icon-btn" id="btnSetOriginGps" title="Usar minha localização"><i data-lucide="crosshair"></i></button>
+              </div>
+              <div class="route-meta">
+                <span class="pill blue" id="routeStatusPill">Mapa pronto</span>
+                <span class="route-subtle" id="routeMapSubtitle">Toque no mapa ou use GPS/IP para localizar</span>
               </div>
 
               <div class="map-frame">
@@ -766,9 +740,8 @@
                 </div>
                 <button class="map-fab-locate" id="btnUseGpsTop" title="Minha localização"><i data-lucide="locate-fixed"></i></button>
               </div>
-              <div class="hint" id="routeMapHint" style="padding:10px 14px 0">Radares/câmeras via OpenStreetMap (onde disponível).</div>
 
-              <div class="route-kpis route-kpis-scroll">
+              <div class="route-stats-grid">
                 <div class="kpi-mini"><div class="k">Distância</div><div class="v" id="routeDistance">—</div><div class="s">km</div></div>
                 <div class="kpi-mini"><div class="k">Tempo</div><div class="v" id="routeDuration">—</div><div class="s">estimado</div></div>
                 <div class="kpi-mini"><div class="k">Curvas</div><div class="v" id="routeCurves">—</div><div class="s">na rota</div></div>
@@ -776,16 +749,15 @@
                 <div class="kpi-mini"><div class="k">Vel. radar</div><div class="v" id="routeRadarSpeed">—</div><div class="s">limite</div></div>
                 <div class="kpi-mini"><div class="k">Destino</div><div class="v" id="routeDestinationLabel" style="font-size:12px;line-height:1.3">Nenhum</div><div class="s">selecionado</div></div>
               </div>
+              <div class="route-subtle" id="routeMapHint" style="margin-top:10px;padding:0 2px">Radares/câmeras via OpenStreetMap (onde disponível). Ative "Radares" para carregar.</div>
             </div>
 
-            <div class="route-bottom-grid">
-              <div class="panel panel-pad route-form-card">
+            <div class="route-form-grid">
+              <div class="route-card route-card-pad">
                 <div class="field" style="margin-bottom:10px">
                   <label>Origem</label>
-                  <div class="row" style="gap:8px">
-                    <input type="text" id="routeOrigin" placeholder="Minha localização atual (GPS/IP)" style="flex:1">
-                  </div>
-                  <div class="hint" id="originHint">Dica: use o botão de localização no mapa. Se o GPS falhar, usa IP.</div>
+                  <input type="text" id="routeOrigin" placeholder="Minha localização atual (GPS/IP)">
+                  <div class="hint" id="originHint">Se o GPS falhar, o app usa localização aproximada por IP.</div>
                 </div>
                 <div class="field" style="margin-bottom:10px">
                   <label>Destino rápido (cliente / agenda)</label>
@@ -795,15 +767,15 @@
                 </div>
                 <div class="route-actions">
                   <button class="btn btn-primary" id="btnCalcRoute"><i data-lucide="route"></i>Calcular rota</button>
-                  <button class="btn btn-secondary" id="btnOpenGoogleMaps"><i data-lucide="external-link"></i>Maps</button>
+                  <button class="btn btn-secondary" id="btnClearRoute"><i data-lucide="x"></i>Limpar</button>
                 </div>
                 <div class="route-actions">
-                  <button class="btn btn-ghost" id="btnOpenWaze"><i data-lucide="navigation"></i>Waze</button>
-                  <button class="btn btn-ghost" id="btnClearRoute"><i data-lucide="x"></i>Limpar</button>
+                  <button class="btn btn-ghost" id="btnOpenGoogleMaps"><i data-lucide="external-link"></i>Abrir no Maps</button>
+                  <button class="btn btn-ghost" id="btnOpenWaze"><i data-lucide="navigation"></i>Abrir no Waze</button>
                 </div>
               </div>
 
-              <div class="panel panel-pad">
+              <div class="route-card route-card-pad">
                 <div class="route-list-head">
                   <h3 style="margin:0;font-size:15px">Radares / alertas</h3>
                   <span class="pill gray" id="routeRadarPill">0 encontrados</span>
