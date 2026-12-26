@@ -1,4 +1,4 @@
-﻿package com.climapro.app;
+package com.climapro.app;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
