@@ -3044,8 +3044,11 @@ const initials = (name='') => {
         style: MAP_STYLES.streets,
         center: [-46.6333, -23.5505], // SP fallback
         zoom: 12,
+        minZoom: 3,
+        maxZoom: 17,
         pitch: 0,
         bearing: 0,
+        fadeDuration: 0,
         attributionControl: true
       });
       map.addControl(new maplibregl.NavigationControl({visualizePitch:true, showCompass:true, showZoom:true}), 'top-right');
@@ -3070,10 +3073,17 @@ const initials = (name='') => {
         if(map3D) apply3D(true);
         if(radarLayerOn) loadRadarCameras();
       });
+      map.on('moveend', () => {
+        clearTimeout(window.__radarMoveTimer);
+        window.__radarMoveTimer = setTimeout(() => { if (radarLayerOn) loadRadarCameras(); }, 400);
+      });
+      map.on('zoomend', () => { try { map.resize(); } catch(e){} });
       map.on('error', (e) => {
         console.warn('map error', e && e.error || e);
+        const msg = String((e && e.error && (e.error.message || e.error.status || e.error)) || '').toLowerCase();
+        if (msg.includes('404') || msg.includes('not found') || msg.includes('map data')) return;
         const fb2 = document.getElementById('mapFallback');
-        if(fb2 && fb2.style.display !== 'none') fb2.textContent = 'Erro ao carregar o mapa. Verifique sua internet.';
+        if(fb2 && fb2.style.display !== 'none' && !map.loaded()) fb2.textContent = 'Erro ao carregar o mapa. Verifique sua internet.';
       });
       // in case load event is delayed
       setTimeout(()=>{ try{ map.resize(); }catch(e){} }, 300);
@@ -3154,22 +3164,32 @@ const initials = (name='') => {
     showToast(mode === 'satellite' ? 'Mapa satélite ativado.' : 'Mapa de ruas ativado.');
   }
 
+  let _radarReq = 0;
   async function loadRadarCameras(){
     if(!map || typeof fetch === 'undefined') return;
-    clearRadarMarkers();
+    const reqId = ++_radarReq;
     try{
       const b = map.getBounds();
-      const s = b.getSouth(), w = b.getWest(), n = b.getNorth(), e = b.getEast();
-      if(Math.abs(n-s) > 1.5 || Math.abs(e-w) > 1.5){
-        showToast('Aproxime o mapa para carregar radares nesta área.', 'error');
+      const south = b.getSouth(), west = b.getWest(), north = b.getNorth(), east = b.getEast();
+      if (Math.abs(north-south) > 1.2 || Math.abs(east-west) > 1.2) {
+        clearRadarMarkers();
         renderRadarList([]);
+        setRouteStatus('Aproxime o mapa para carregar radares (área grande).', null);
         return;
       }
-      const q = `[out:json][timeout:20];(node["highway"="speed_camera"](${s},${w},${n},${e});node["man_made"="surveillance"]["surveillance:type"="camera"](${s},${w},${n},${e}););out body 80;`;
-      const res = await fetch('https://overpass-api.de/api/interpreter', { method:'POST', body: q, headers:{'Content-Type':'text/plain'} });
-      if(!res.ok) throw new Error('Falha ao consultar radares.');
+      if (map.getZoom() < 10) {
+        clearRadarMarkers();
+        renderRadarList([]);
+        setRouteStatus('Dê mais zoom para carregar radares.', null);
+        return;
+      }
+      const q = `[out:json][timeout:25];(node["highway"="speed_camera"](${south},${west},${north},${east});way["highway"="speed_camera"](${south},${west},${north},${east});node["enforcement"="maxspeed"](${south},${west},${north},${east});node["device"="speed_camera"](${south},${west},${north},${east}););out center 120;`;
+      const res = await fetch('https://overpass-api.de/api/interpreter', { method:'POST', body: q, headers:{'Content-Type':'text/plain;charset=UTF-8'} });
+      if(!res.ok) throw new Error('Falha ao consultar radares (Overpass).');
       const data = await res.json();
-      const els = (data.elements||[]).slice(0,80);
+      if(reqId !== _radarReq) return;
+      clearRadarMarkers();
+      const els = (data.elements||[]).slice(0,120);
       const center = map.getCenter();
       const toRad = d=>d*Math.PI/180;
       const distKm = (lat1,lng1,lat2,lng2)=>{
@@ -3178,28 +3198,42 @@ const initials = (name='') => {
         return 2*R*Math.asin(Math.min(1,Math.sqrt(a)));
       };
       const items = [];
+      const seen = new Set();
       els.forEach(el => {
-        const lat = el.lat, lng = el.lon;
+        const lat = Number(el.lat ?? el.center?.lat);
+        const lng = Number(el.lon ?? el.center?.lon);
         if(!Number.isFinite(lat)||!Number.isFinite(lng)) return;
-        const maxspeed = (el.tags && (el.tags.maxspeed || el.tags['maxspeed:forward'] || el.tags['maxspeed:backward'])) || '';
-        const label = maxspeed ? `Radar ${maxspeed} km/h` : 'Radar/câmera (OSM)';
+        const key = lat.toFixed(5)+','+lng.toFixed(5);
+        if(seen.has(key)) return; seen.add(key);
+        const tags = el.tags || {};
+        const maxspeedRaw = tags.maxspeed || tags['maxspeed:forward'] || tags['maxspeed:backward'] || tags['maxspeed:hgv'] || '';
+        const maxspeed = String(maxspeedRaw).match(/\d+/)?.[0] || '';
+        const label = maxspeed ? `Radar ${maxspeed} km/h` : 'Radar (OSM)';
         const distanceKm = distKm(center.lat, center.lng, lat, lng);
         items.push({ lat,lng,maxspeed,label,distanceKm });
         const d = document.createElement('div');
         d.title = label;
-        d.style.cssText = 'width:24px;height:24px;border-radius:50%;background:#ffbf47;border:2px solid #5a3b00;box-shadow:0 2px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#3a2600;cursor:pointer;';
-        d.textContent = maxspeed ? String(parseInt(maxspeed,10)||'!') : '!';
-        const m = new maplibregl.Marker({element:d, anchor:'center'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:10}).setText(label)).addTo(map);
-        radarMarkers.push(m);
+        d.style.cssText = 'width:28px;height:28px;border-radius:50%;background:#ffbf47;border:2px solid #5a3b00;box-shadow:0 2px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#3a2600;cursor:pointer;';
+        d.textContent = maxspeed ? String(parseInt(maxspeed,10)).slice(0,3) : '!';
+        const mk = new maplibregl.Marker({element:d, anchor:'center'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:10}).setText(label)).addTo(map);
+        radarMarkers.push(mk);
       });
       items.sort((a,b)=> (a.distanceKm??999) - (b.distanceKm??999));
       renderRadarList(items);
-      if(!items.length){ showToast('Nenhum radar/câmera encontrado nesta área (dados OSM).'); }
-      else { showToast(`${items.length} radar(es)/câmera(s) carregado(s).`); }
+      if(!items.length){
+        showToast('Nenhum radar cadastrado no OSM nesta área.', 'warning');
+        setRouteStatus('Sem radares OSM nesta área', null);
+      } else {
+        showToast(`${items.length} radar(es) carregado(s).`);
+        setRouteStatus(`${items.length} radar(es) na área`, true);
+      }
     }catch(err){
       console.warn(err);
-      renderRadarList([]);
-      showToast('Não foi possível carregar radares agora.', 'error');
+      if(reqId === _radarReq){
+        clearRadarMarkers();
+        renderRadarList([]);
+        showToast('Não foi possível carregar radares agora (Overpass/OSM).', 'error');
+      }
     }
   }
   function clearRadarMarkers(){ radarMarkers.forEach(m=>{try{m.remove();}catch(e){}}); radarMarkers=[]; }
