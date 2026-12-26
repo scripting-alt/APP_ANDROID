@@ -401,14 +401,23 @@
     .legend-dot{width:10px;height:10px;border-radius:3px}
 
     /* route / gps */
-    #routeMap{height:340px;min-height:220px;max-height:40vh;width:100%;display:block !important;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#101a24,#0d141d);border:1px solid #223247;position:relative}
+    .route-shell{display:flex;flex-direction:column;gap:14px}
+    .route-map-card{padding:14px}
+    .route-top-grid{display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr);gap:14px;align-items:start}
+    .map-square-wrap{min-width:0}
+    #routeMap{height:340px;min-height:220px;max-height:340px;width:100%;max-width:420px;aspect-ratio:1/1;display:block !important;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#101a24,#0d141d);border:1px solid #223247;position:relative}
     #routeMap .map-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb0c2;font-size:13px;padding:20px;text-align:center;z-index:2;pointer-events:none}
     .maplibregl-map{position:absolute !important;inset:0;width:100% !important;height:100% !important}
     .maplibregl-canvas{width:100% !important;height:100% !important}
     .maplibregl-ctrl-group button{width:34px;height:34px}
-    .map-float{position:absolute;z-index:5;display:flex;gap:8px}
-    .map-float.right{right:12px;bottom:12px;flex-direction:column}
-    .map-layout{display:grid !important;grid-template-columns:1fr !important;gap:14px;align-items:start}
+    .map-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .map-controls .btn{padding:9px 10px}
+    .route-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+    .kpi-mini{background:#111a24;border:1px solid #223247;border-radius:14px;padding:12px;min-width:0}
+    .kpi-mini .k{font-size:11px;color:var(--text-muted);margin-bottom:6px}
+    .kpi-mini .v{font-size:20px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .kpi-mini .s{font-size:11px;color:var(--text-soft);margin-top:6px;line-height:1.35}
+    .route-bottom-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
     .map-card{padding:14px;overflow:hidden;min-width:0;max-width:100%;width:100%}
     .map-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;flex-wrap:wrap}
     .map-toolbar h3{font-size:18px;margin:0}
@@ -431,21 +440,21 @@
     .stop-actions{flex-shrink:0}
     .leaflet-container{font-family:inherit;background:#0d141d}
     .route-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr);gap:16px}
-    @media (max-width: 1200px){
-      .map-layout,.route-layout,.route-grid{grid-template-columns:1fr !important}
-      .map-side{grid-template-columns:1fr;width:100%;min-width:0}
-      .map-card{min-width:0}
-      #routeMap{height:34vh;min-height:220px;max-height:320px}
+    @media (max-width: 1100px){
+      .route-top-grid,.route-bottom-grid,.map-layout,.route-layout,.route-grid{grid-template-columns:1fr !important}
+      .route-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+      #routeMap{max-width:100%;height:min(70vw,360px);max-height:360px}
     }
     @media (max-width: 700px){
       .route-stats,.map-stats{grid-template-columns:1fr}
-      #routeMap{height:220px !important;min-height:180px;max-height:220px}
+      .route-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #routeMap{height:min(86vw,320px) !important;min-height:220px;max-height:320px;max-width:100%}
       .map-toolbar{flex-direction:column;align-items:flex-start}
-      .map-card{padding:10px}
+      .map-card,.route-map-card{padding:10px}
       .map-layout{gap:12px}
       .map-toolbar h3{font-size:16px}
-      .map-toolbar .row{width:100%}
-      .map-toolbar .btn{padding:10px 12px}
+      .map-controls .btn{padding:9px 10px;font-size:12px}
+      .kpi-mini .v{font-size:18px}
     }
   </style>
 </head>
@@ -703,44 +712,54 @@
           <div class="section-head">
             <div>
               <div class="section-title">Rotas & GPS</div>
-              <div class="section-sub">Localize-se, trace rotas e acompanhe a distância em km</div>
+              <div class="section-sub">Mapa, rota, distância e alertas de radar</div>
             </div>
-            <button class="btn btn-primary" id="btnUseGps"><i data-lucide="locate-fixed"></i><span>Usar meu GPS</span></button>
+            <button class="btn btn-primary" id="btnUseGps"><i data-lucide="locate-fixed"></i><span>Minha localização</span></button>
           </div>
 
-          <div class="map-layout">
-            <div class="map-card">
-              <div class="map-toolbar">
+          <div class="route-shell">
+            <div class="panel map-card route-map-card">
+              <div class="map-toolbar compact">
                 <div>
-                  <h3 id="routeMapTitle">Mapa de atendimento</h3>
-                  <p id="routeMapSubtitle">Selecione um destino ou use sua localização para calcular a rota.</p>
+                  <h3 id="routeMapTitle" style="margin:0;font-size:16px">Mapa</h3>
+                  <p id="routeMapSubtitle" style="margin:4px 0 0;font-size:12px;color:var(--text-muted)">Mapa estilo navegação. Use GPS ou localização por IP.</p>
                 </div>
-                <div class="row" style="gap:8px;flex-wrap:wrap">
-                  <span class="pill blue" id="routeStatusPill">Mapa pronto</span>
-                  <button class="btn btn-secondary btn-sm" id="btnUseGpsTop"><i data-lucide="locate-fixed"></i>Usar minha localização</button>
-                </div>
+                <span class="pill blue" id="routeStatusPill">Mapa pronto</span>
               </div>
-              <div id="routeMap"><div class="map-fallback" id="mapFallback">Carregando mapa...</div></div>
-              <div class="panel-pad" style="padding:10px 12px;border-top:1px solid var(--line-soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-                <div class="row" style="gap:8px;flex-wrap:wrap">
-                  <button class="btn btn-secondary btn-sm" id="btnMapStreets" data-map-style="streets"><i data-lucide="map"></i>Ruas</button>
-                  <button class="btn btn-secondary btn-sm" id="btnMapSatellite" data-map-style="satellite"><i data-lucide="image"></i>Satélite</button>
-                  <button class="btn btn-secondary btn-sm" id="btnMap3D"><i data-lucide="box"></i>3D</button>
-                  <button class="btn btn-secondary btn-sm" id="btnMapRadar"><i data-lucide="shield-alert"></i>Radares</button>
+
+              <div class="route-top-grid">
+                <div class="map-square-wrap">
+                  <div id="routeMap"><div class="map-fallback" id="mapFallback">Carregando mapa...</div></div>
+                  <div class="map-controls">
+                    <button class="btn btn-secondary btn-sm" id="btnMapStreets" data-map-style="streets"><i data-lucide="map"></i>Ruas</button>
+                    <button class="btn btn-secondary btn-sm" id="btnMapSatellite" data-map-style="satellite"><i data-lucide="image"></i>Satélite</button>
+                    <button class="btn btn-secondary btn-sm" id="btnMap3D"><i data-lucide="box"></i>3D</button>
+                    <button class="btn btn-secondary btn-sm" id="btnMapRadar"><i data-lucide="shield-alert"></i>Radares</button>
+                  </div>
+                  <div class="hint" id="routeMapHint">Radares/câmeras via OpenStreetMap (onde disponível).</div>
                 </div>
-                <div class="hint" style="margin:0">Mapa com nomes de ruas/curvas. Radares via OpenStreetMap (onde disponível).</div>
+
+                <div class="route-kpis">
+                  <div class="kpi-mini"><div class="k">Distância</div><div class="v" id="routeDistance">—</div><div class="s">km estimados</div></div>
+                  <div class="kpi-mini"><div class="k">Tempo</div><div class="v" id="routeDuration">—</div><div class="s">estimado</div></div>
+                  <div class="kpi-mini"><div class="k">Curvas</div><div class="v" id="routeCurves">—</div><div class="s">na rota</div></div>
+                  <div class="kpi-mini"><div class="k">Radares</div><div class="v" id="routeRadarCount">0</div><div class="s">na área/rota</div></div>
+                  <div class="kpi-mini"><div class="k">Vel. radar</div><div class="v" id="routeRadarSpeed">—</div><div class="s">limite detectado</div></div>
+                  <div class="kpi-mini"><div class="k">Destino</div><div class="v" id="routeDestinationLabel" style="font-size:13px;line-height:1.3">Nenhum</div><div class="s">selecionado</div></div>
+                </div>
               </div>
             </div>
 
-            <div class="map-side">
+            <div class="route-bottom-grid">
               <div class="panel panel-pad">
                 <div class="field" style="margin-bottom:10px">
                   <label>Origem</label>
                   <div class="row" style="gap:8px">
-                    <input type="text" id="routeOrigin" placeholder="Minha localização atual (GPS)" style="flex:1">
-                    <button class="btn btn-secondary btn-sm" id="btnSetOriginGps" title="Usar GPS"><i data-lucide="crosshair"></i></button>
+                    <input type="text" id="routeOrigin" placeholder="Minha localização atual (GPS/IP)" style="flex:1">
+                    <button class="btn btn-secondary btn-sm" id="btnSetOriginGps" title="Usar localização"><i data-lucide="crosshair"></i></button>
+                    <button class="btn btn-secondary btn-sm" id="btnUseGpsTop" title="Usar minha localização"><i data-lucide="locate-fixed"></i></button>
                   </div>
-                  <div class="hint" id="originHint">Dica: clique em “Usar meu GPS” para definir a origem automaticamente.</div>
+                  <div class="hint" id="originHint">Dica: toque no alvo para usar GPS. Se falhar, usa IP.</div>
                 </div>
                 <div class="field" style="margin-bottom:10px">
                   <label>Destino (cliente / agenda / endereço)</label>
@@ -762,22 +781,14 @@
                 </div>
               </div>
 
-              <div class="route-stats">
-                <div class="route-stat">
-                  <div class="k">Distância</div>
-                  <div class="v" id="routeDistance">—</div>
-                  <div class="s">quilômetros estimados</div>
-                </div>
-                <div class="route-stat">
-                  <div class="k">Tempo estimado</div>
-                  <div class="v" id="routeDuration">—</div>
-                  <div class="s">deslocamento de carro</div>
-                </div>
-              </div>
-
-              <div class="route-list">
+              <div class="panel panel-pad">
                 <div class="route-list-head">
-                  <h3>Paradas do dia</h3>
+                  <h3 style="margin:0;font-size:15px">Radares / alertas</h3>
+                  <span class="pill gray" id="routeRadarPill">0 encontrados</span>
+                </div>
+                <div class="route-items" id="routeRadarList"><div class="hint" style="padding:8px 0">Ative “Radares” para carregar alertas na área do mapa.</div></div>
+                <div class="route-list-head" style="margin-top:14px">
+                  <h3 style="margin:0;font-size:15px">Paradas do dia</h3>
                   <button class="link-btn" id="btnRouteToday">Traçar dia</button>
                 </div>
                 <div class="route-items" id="routeStopsList"></div>
@@ -785,8 +796,7 @@
             </div>
           </div>
         </section>
-
-        <!-- MORE -->
+<!-- MORE -->
         <section class="screen" id="screen-more">
           <div class="section-head">
             <div>
@@ -3153,33 +3163,48 @@ const initials = (name='') => {
   async function loadRadarCameras(){
     if(!map || typeof fetch === 'undefined') return;
     clearRadarMarkers();
-    // Use current map bounds (limited) to query OSM speed cameras
     try{
       const b = map.getBounds();
       const s = b.getSouth(), w = b.getWest(), n = b.getNorth(), e = b.getEast();
-      // limit area to avoid huge queries
       if(Math.abs(n-s) > 1.5 || Math.abs(e-w) > 1.5){
         showToast('Aproxime o mapa para carregar radares nesta área.', 'error');
+        renderRadarList([]);
         return;
       }
-      const q = `[out:json][timeout:20];(node["highway"="speed_camera"](${s},${w},${n},${e});node["man_made"="surveillance"]["surveillance:type"="camera"](${s},${w},${n},${e}););out body 60;`;
+      const q = `[out:json][timeout:20];(node["highway"="speed_camera"](${s},${w},${n},${e});node["man_made"="surveillance"]["surveillance:type"="camera"](${s},${w},${n},${e}););out body 80;`;
       const res = await fetch('https://overpass-api.de/api/interpreter', { method:'POST', body: q, headers:{'Content-Type':'text/plain'} });
       if(!res.ok) throw new Error('Falha ao consultar radares.');
       const data = await res.json();
-      const els = (data.elements||[]).slice(0,60);
-      if(!els.length){ showToast('Nenhum radar/câmera encontrado nesta área (dados OSM).'); }
+      const els = (data.elements||[]).slice(0,80);
+      const center = map.getCenter();
+      const toRad = d=>d*Math.PI/180;
+      const distKm = (lat1,lng1,lat2,lng2)=>{
+        const R=6371; const dLat=toRad(lat2-lat1); const dLng=toRad(lng2-lng1);
+        const a=Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)**2;
+        return 2*R*Math.asin(Math.min(1,Math.sqrt(a)));
+      };
+      const items = [];
       els.forEach(el => {
         const lat = el.lat, lng = el.lon;
         if(!Number.isFinite(lat)||!Number.isFinite(lng)) return;
+        const maxspeed = (el.tags && (el.tags.maxspeed || el.tags['maxspeed:forward'] || el.tags['maxspeed:backward'])) || '';
+        const label = maxspeed ? `Radar ${maxspeed} km/h` : 'Radar/câmera (OSM)';
+        const distanceKm = distKm(center.lat, center.lng, lat, lng);
+        items.push({ lat,lng,maxspeed,label,distanceKm });
         const d = document.createElement('div');
-        d.title = 'Radar/Câmera';
-        d.style.cssText = 'width:22px;height:22px;border-radius:50%;background:#ffbf47;border:2px solid #5a3b00;box-shadow:0 2px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#3a2600;';
-        d.textContent = '!';
-        const m = new maplibregl.Marker({element:d, anchor:'center'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:10}).setText((el.tags && (el.tags.maxspeed ? `Radar ${el.tags.maxspeed} km/h` : 'Radar/câmera (OSM)')) || 'Radar')).addTo(map);
+        d.title = label;
+        d.style.cssText = 'width:24px;height:24px;border-radius:50%;background:#ffbf47;border:2px solid #5a3b00;box-shadow:0 2px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#3a2600;cursor:pointer;';
+        d.textContent = maxspeed ? String(parseInt(maxspeed,10)||'!') : '!';
+        const m = new maplibregl.Marker({element:d, anchor:'center'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:10}).setText(label)).addTo(map);
         radarMarkers.push(m);
       });
+      items.sort((a,b)=> (a.distanceKm??999) - (b.distanceKm??999));
+      renderRadarList(items);
+      if(!items.length){ showToast('Nenhum radar/câmera encontrado nesta área (dados OSM).'); }
+      else { showToast(`${items.length} radar(es)/câmera(s) carregado(s).`); }
     }catch(err){
       console.warn(err);
+      renderRadarList([]);
       showToast('Não foi possível carregar radares agora.', 'error');
     }
   }
@@ -3188,7 +3213,7 @@ const initials = (name='') => {
     radarLayerOn = !radarLayerOn;
     const btn = document.getElementById('btnMapRadar'); if(btn){ btn.classList.toggle('active', radarLayerOn); }
     if(radarLayerOn){ showToast('Carregando radares/câmeras (OSM)...'); loadRadarCameras(); }
-    else { clearRadarMarkers(); showToast('Camada de radares desativada.'); }
+    else { clearRadarMarkers(); renderRadarList([]); showToast('Camada de radares desativada.'); }
   }
 
   function fmtKmMeters(meters){ if(!Number.isFinite(meters)) return '-'; return (meters/1000).toFixed(1).replace('.',',') + ' km'; }
@@ -3198,6 +3223,64 @@ const initials = (name='') => {
     if(mins < 60) return `${mins} min`;
     const h = Math.floor(mins/60); const m = mins%60;
     return m ? `${h} h ${m} min` : `${h} h`;
+  }
+
+  function countRouteCurves(coords){
+    // Rough curve count: angle changes above threshold over route points
+    if(!Array.isArray(coords) || coords.length < 3) return 0;
+    let curves = 0;
+    const step = Math.max(1, Math.floor(coords.length / 120)); // sample to avoid noise
+    const pts = [];
+    for(let i=0;i<coords.length;i+=step) pts.push(coords[i]);
+    if(pts[pts.length-1] !== coords[coords.length-1]) pts.push(coords[coords.length-1]);
+    const toRad = d => d*Math.PI/180;
+    const bearing = (a,b) => {
+      const [lng1,lat1]=a,[lng2,lat2]=b;
+      const y = Math.sin(toRad(lng2-lng1)) * Math.cos(toRad(lat2));
+      const x = Math.cos(toRad(lat1))*Math.sin(toRad(lat2)) - Math.sin(toRad(lat1))*Math.cos(toRad(lat2))*Math.cos(toRad(lng2-lng1));
+      return (Math.atan2(y,x)*180/Math.PI + 360) % 360;
+    };
+    for(let i=1;i<pts.length-1;i++){
+      const b1 = bearing(pts[i-1], pts[i]);
+      const b2 = bearing(pts[i], pts[i+1]);
+      let diff = Math.abs(b2-b1); if(diff>180) diff = 360-diff;
+      if(diff >= 35) curves++;
+    }
+    return curves;
+  }
+
+  function updateRouteKpis({distance, duration, coords, destinationLabel} = {}){
+    const dEl = document.getElementById('routeDistance'); if(dEl) dEl.textContent = fmtKmMeters(distance);
+    const tEl = document.getElementById('routeDuration'); if(tEl) tEl.textContent = fmtDurationSec(duration);
+    const cEl = document.getElementById('routeCurves'); if(cEl) cEl.textContent = (coords && coords.length) ? String(countRouteCurves(coords)) : '—';
+    const destEl = document.getElementById('routeDestinationLabel'); if(destEl) destEl.textContent = destinationLabel || 'Nenhum';
+  }
+
+  function renderRadarList(items){
+    const list = document.getElementById('routeRadarList');
+    const pill = document.getElementById('routeRadarPill');
+    const countEl = document.getElementById('routeRadarCount');
+    const speedEl = document.getElementById('routeRadarSpeed');
+    const arr = Array.isArray(items) ? items : [];
+    if(countEl) countEl.textContent = String(arr.length);
+    const speeds = arr.map(x=>Number(x.maxspeed)).filter(n=>Number.isFinite(n));
+    if(speedEl) speedEl.textContent = speeds.length ? `${Math.round(speeds.reduce((a,b)=>a+b,0)/speeds.length)} km/h` : '—';
+    if(pill) pill.textContent = `${arr.length} encontrado${arr.length===1?'':'s'}`;
+    if(!list) return;
+    if(!arr.length){
+      list.innerHTML = '<div class="hint" style="padding:8px 0">Nenhum radar/câmera encontrado na área visível.</div>';
+      return;
+    }
+    list.innerHTML = arr.slice(0,8).map(it => `
+      <div class="route-item">
+        <div class="route-item-icon"><i data-lucide="shield-alert"></i></div>
+        <div class="route-item-body">
+          <div class="route-item-title">${escapeHtml(it.label || 'Radar/câmera')}</div>
+          <div class="route-item-sub">${escapeHtml(it.maxspeed ? `Limite: ${it.maxspeed} km/h` : 'Limite não informado no OSM')} ${it.distanceKm!=null ? `• ${it.distanceKm.toFixed(1).replace('.',',')} km` : ''}</div>
+        </div>
+        <span class="pill ${it.maxspeed ? 'amber':'gray'}">${escapeHtml(it.maxspeed ? it.maxspeed+' km/h':'OSM')}</span>
+      </div>`).join('');
+    refreshIcons();
   }
   async function geocodeAddress(query){
     const q = (query||'').trim();
@@ -3446,13 +3529,13 @@ const initials = (name='') => {
     const o = document.getElementById('routeOrigin');
     if(base && o && !o.value) o.value = base;
     if(lastRouteData){
-      const d = document.getElementById('routeDistance'); if(d) d.textContent = fmtKmMeters(lastRouteData.distance);
-      const t = document.getElementById('routeDuration'); if(t) t.textContent = fmtDurationSec(lastRouteData.duration);
+      updateRouteKpis({ distance:lastRouteData.distance, duration:lastRouteData.duration, coords:lastRouteData.coords, destinationLabel:lastRouteData.destination?.label || 'Destino' });
       setRouteStatus(`Rota: ${fmtKmMeters(lastRouteData.distance)} • ${fmtDurationSec(lastRouteData.duration)}`, true);
+    } else {
+      updateRouteKpis({ destinationLabel: document.getElementById('routeDestinationManual')?.value || (document.getElementById('routeDestinationSelect')?.value ? 'Selecionado' : 'Nenhum') });
     }
     // force size after layout
     [50,150,300,700,1200].forEach(ms => setTimeout(()=>{ try{ if(map) map.resize(); }catch(e){} }, ms));
-    // if map failed to init, retry once
     setTimeout(()=>{ if(!map) ensureMap(); }, 200);
   }
 
