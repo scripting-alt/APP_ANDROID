@@ -44,6 +44,8 @@ public class MainActivity extends AppCompatActivity {
     private long downloadId = -1L;
     private String downloadApkName = null;
     private BroadcastReceiver downloadReceiver;
+    private boolean updateCheckRunning = false;
+    private String lastPromptedTag = null;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -143,6 +145,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void checkForUpdate() {
+        if (updateCheckRunning) return;
+        updateCheckRunning = true;
         new Thread(() -> {
             HttpURLConnection conn = null;
             try {
@@ -191,11 +195,14 @@ public class MainActivity extends AppCompatActivity {
                 final String finalTag = latestTag;
                 final String finalBody = body;
                 runOnUiThread(() -> {
+                    if (finalTag.equals(lastPromptedTag)) return;
+                    lastPromptedTag = finalTag;
                     Toast.makeText(MainActivity.this, "Nova versão " + finalTag + " encontrada. Baixando...", Toast.LENGTH_LONG).show();
                     startApkDownload(finalApkUrl, finalTag);
                 });
             } catch (Exception ignored) {
             } finally {
+                updateCheckRunning = false;
                 if (conn != null) conn.disconnect();
             }
         }).start();

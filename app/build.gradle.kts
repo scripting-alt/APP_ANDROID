@@ -19,6 +19,18 @@ android {
         buildConfigField("String", "REPO_NAME", "\"APP_ANDROID\"")
     }
 
+    signingConfigs {
+        create("release") {
+            val ks = file("climapro.keystore")
+            if (ks.exists()) {
+                storeFile = ks
+                storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "climapro123"
+                keyAlias = System.getenv("KEY_ALIAS") ?: "climapro"
+                keyPassword = System.getenv("KEY_PASSWORD") ?: "climapro123"
+            }
+        }
+    }
+
     buildFeatures {
         buildConfig = true
     }
@@ -26,6 +38,10 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            val ks = file("climapro.keystore")
+            if (ks.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -33,6 +49,10 @@ android {
         }
         debug {
             isMinifyEnabled = false
+            val ks = file("climapro.keystore")
+            if (ks.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
