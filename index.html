@@ -429,14 +429,15 @@
     .route-stat .value{font-size:16px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .map-mini{margin-top:12px}
     .gps-note{font-size:12px;color:var(--text-muted);line-height:1.6}
-    .stop-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-    .stop-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #1d2a38}
-    .stop-item:last-child{border-bottom:none;padding-bottom:0}
-    .stop-badge{width:30px;height:30px;border-radius:10px;background:rgba(57,184,255,.12);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}
-    .stop-badge svg{width:15px;height:15px}
-    .stop-body{min-width:0;flex:1}
-    .stop-title{font-size:13px;font-weight:700}
-    .stop-sub{font-size:12px;color:var(--text-muted);margin-top:3px;line-height:1.5}
+    .stop-list,.route-items{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .route-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+    .route-item,.stop-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #1d2a38}
+    .route-item:last-child,.stop-item:last-child{border-bottom:none;padding-bottom:0}
+    .route-item-icon,.stop-badge{width:30px;height:30px;border-radius:10px;background:rgba(57,184,255,.12);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}
+    .route-item-icon svg,.stop-badge svg{width:15px;height:15px}
+    .route-item-body,.stop-body{min-width:0;flex:1}
+    .route-item-title,.stop-title{font-size:13px;font-weight:700}
+    .route-item-sub,.stop-sub{font-size:12px;color:var(--text-muted);margin-top:3px;line-height:1.5}
     .stop-actions{flex-shrink:0}
     .leaflet-container{font-family:inherit;background:#0d141d}
     .route-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr);gap:16px}
