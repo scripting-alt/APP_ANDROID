@@ -403,16 +403,16 @@
     /* route / gps */
     .route-shell{display:flex;flex-direction:column;gap:14px}
     .route-map-card{padding:14px;overflow:hidden}
-    .route-top-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start}
-    .map-square-wrap{min-width:0;width:100%;max-width:320px;position:relative;overflow:hidden}
-    #routeMap{width:100% !important;height:auto !important;aspect-ratio:1 / 1;max-width:320px;min-height:0;display:block !important;border-radius:16px;overflow:hidden !important;background:linear-gradient(180deg,#101a24,#0d141d);border:1px solid #223247;position:relative !important;inset:auto !important;margin:0 !important;isolation:isolate}
+    .route-top-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+    .map-square-wrap{min-width:0;width:min(100%,340px);max-width:340px;position:relative;overflow:hidden;margin:0 auto}
+    #routeMap{width:100% !important;height:auto !important;aspect-ratio:1 / 1;max-width:340px;min-height:0;display:block !important;border-radius:16px;overflow:hidden !important;background:linear-gradient(180deg,#101a24,#0d141d);border:1px solid #223247;position:relative !important;inset:auto !important;margin:0 !important;isolation:isolate}
     #routeMap .map-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb0c2;font-size:13px;padding:20px;text-align:center;z-index:2;pointer-events:none}
     #routeMap .maplibregl-map,#routeMap .maplibregl-canvas-container,#routeMap .maplibregl-canvas{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:100% !important}
     #routeMap .maplibregl-canvas{display:block}
     .maplibregl-ctrl-top-right,.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{z-index:3}
-    .map-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;width:100%;max-width:320px}
+    .map-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px;width:100%;max-width:340px;margin-left:auto;margin-right:auto}
     .map-controls .btn{padding:9px 10px}
-    .route-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0;align-content:start}
+    .route-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0;align-content:start;width:100%}
     .kpi-mini{background:#111a24;border:1px solid #223247;border-radius:14px;padding:12px;min-width:0}
     .kpi-mini .k{font-size:11px;color:var(--text-muted);margin-bottom:6px}
     .kpi-mini .v{font-size:20px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
