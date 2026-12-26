@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a1017">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>ClimaPro — Gestão Profissional para Técnicos de Ar-Condicionado</title>
+  <title>ClimaPro - Gestão Profissional para Técnicos de Ar-Condicionado</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1517,7 +1517,11 @@ const initials = (name='') => {
       case 'more': /* static */ break;
     }
   }
-  function render(){ renderScreen(currentScreen); updateHeader(); refreshIcons(); }
+  function render(){ 
+    try { renderScreen(currentScreen); } catch(e){ console.error('renderScreen error', e); }
+    try { updateHeader(); } catch(e){ console.error('updateHeader error', e); }
+    try { refreshIcons(); } catch(e){ console.error('refreshIcons error', e); }
+  }
 
   /* ---------- Helpers ---------- */
   function getClient(id){ return db.clients.find(c => c.id === id) || null; }
@@ -1586,6 +1590,9 @@ const initials = (name='') => {
     wrap.appendChild(el);
     setTimeout(()=>{ el.remove(); }, 3000);
   }
+
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
 
   const ICON_PATHS = {
     wind:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
@@ -4496,8 +4503,8 @@ const initials = (name='') => {
     refreshIcons();
   };
 
-  function init(){
-    bindEvents();
+    function init(){
+    try { bindEvents(); } catch(e){ console.error('bindEvents error', e); }
     try {
       const name = (db.settings && db.settings.userName) ? db.settings.userName.split(' ')[0] : 'Técnico';
       const g = document.getElementById('greetingText'); if(g && !g.textContent.includes(name)) g.textContent = `Olá, ${name}`;
@@ -4506,14 +4513,12 @@ const initials = (name='') => {
       const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
       const ro = document.getElementById('routeOrigin'); if(base && ro && !ro.value) ro.value = base;
     } catch(e){}
-    render();
-    showScreen('home');
-    refreshIcons();
+    try { render(); } catch(e){ console.error('render error', e); }
+    try { showScreen('home'); } catch(e){ console.error('showScreen error', e); }
+    try { refreshIcons(); } catch(e){ console.error('refreshIcons error', e); }
   }
 
   document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
-</html>
-body>
 </html>
