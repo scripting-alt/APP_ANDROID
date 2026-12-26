@@ -1060,7 +1060,24 @@
               <span class="chip"><i data-lucide="smartphone"></i>Mobile-first</span>
               <span class="chip"><i data-lucide="wifi-off"></i>Dados offline</span>
               <span class="chip"><i data-lucide="map"></i>GPS + Rotas</span>
-              <span class="chip"><i data-lucide="hard-drive"></i>Backup JSON</span>
+              <span class="chip"><i data-lucide="hard-drive"></i>
+        <div class="section-title" style="margin-top:18px">Versão & atualização</div>
+        <div class="card">
+          <div class="list-item" style="align-items:flex-start">
+            <div class="list-icon cyan"><i data-lucide="smartphone"></i></div>
+            <div style="flex:1;min-width:0">
+              <div class="li-title" id="appVersionLabel">ClimaPro</div>
+              <div class="li-sub" id="appVersionSub">Verificando versão...</div>
+              <div id="updateStatus" style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.45">Ao abrir o app, ele verifica automaticamente se existe versão nova no GitHub.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn-primary" id="btnCheckUpdate" style="min-height:44px"><i data-lucide="download"></i>Verificar atualização</button>
+            <button class="btn btn-ghost" id="btnOpenRelease" style="min-height:44px;display:none"><i data-lucide="external-link"></i>Abrir download</button>
+          </div>
+        </div>
+
+Backup JSON</span>
             </div>
           </div>
         </section>
@@ -1496,7 +1513,7 @@ const initials = (name='') => {
       case 'notes': renderNotes(); break;
       case 'agenda': renderAgenda(); break;
       case 'finance': renderFinance(); break;
-      case 'settings': renderSettings(); break;
+      case 'settings': renderSettings(); checkForAppUpdate(false); break;
       case 'more': /* static */ break;
     }
   }
@@ -4168,7 +4185,49 @@ const initials = (name='') => {
   }
 
   /* ---------- Events / Init ---------- */
+
+  const APP_REPO = { owner: 'scripting-alt', repo: 'APP_ANDROID' };
+  const APP_RELEASES_URL = `https://github.com/${APP_REPO.owner}/${APP_REPO.repo}/releases/latest`;
+  function getAppVersionInfo(){
+    if(window.AndroidApp && typeof window.AndroidApp.getAppVersion === 'function'){
+      try { return { version: window.AndroidApp.getAppVersion(), versionCode: Number(window.AndroidApp.getVersionCode ? window.AndroidApp.getVersionCode() : 0), android:true }; } catch(e){}
+    }
+    return { version: 'web', versionCode: 0, android:false };
+  }
+  function setUpdateStatus(msg, color){ const el=$('#updateStatus'); if(el){ el.textContent=msg; el.style.color=color||'var(--tx2)'; } }
+  function openReleasePage(url){ window.open(url || APP_RELEASES_URL, '_blank'); }
+  async function checkForAppUpdate(manual){
+    const info = getAppVersionInfo();
+    const label = $('#appVersionLabel');
+    const sub = $('#appVersionSub');
+    const btn = $('#btnOpenRelease');
+    if(label) label.textContent = info.android ? `ClimaPro Android v${info.version}` : 'ClimaPro Web';
+    if(sub) sub.textContent = info.android ? `Versão instalada: ${info.version} (code ${info.versionCode})` : 'No navegador não há APK para atualizar.';
+    if(btn){ btn.style.display='inline-flex'; btn.onclick=()=>openReleasePage(); }
+    if(!info.android){ setUpdateStatus('Atualização automática disponível apenas no app Android instalado.', 'var(--tx2)'); return; }
+    try{
+      if(manual) setUpdateStatus('Verificando atualização no GitHub...', 'var(--warn)');
+      const res = await fetch(`https://api.github.com/repos/${APP_REPO.owner}/${APP_REPO.repo}/releases/latest`, { headers: { 'Accept':'application/vnd.github+json' }});
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const rel = await res.json();
+      const tag = (rel.tag_name||'').trim();
+      const latest = Number(String(tag).replace(/[^0-9]/g,'')||0);
+      const apk = (rel.assets||[]).find(a=>/\.apk$/i.test(a.name||'') && a.browser_download_url);
+      if(btn) btn.onclick = ()=>openReleasePage(apk ? apk.browser_download_url : rel.html_url || APP_RELEASES_URL);
+      if(latest && latest > info.versionCode){
+        setUpdateStatus(`Nova versão ${tag} disponível. No Android o app baixa automaticamente ao abrir (ou toque em "Verificar atualização").`, 'var(--warn)');
+        if(manual && window.AndroidApp && window.AndroidApp.checkUpdate) window.AndroidApp.checkUpdate();
+      } else {
+        setUpdateStatus(`Você já está na versão mais recente (${tag || info.version}).`, 'var(--success)');
+      }
+    }catch(e){
+      setUpdateStatus('Não foi possível verificar agora. Verifique a internet e tente de novo.', 'var(--danger)');
+    }
+  }
   function bindEvents(){
+    $('#btnCheckUpdate')?.addEventListener('click', ()=>checkForAppUpdate(true));
+    $('#btnOpenRelease')?.addEventListener('click', ()=>openReleasePage());
+
     // navigation
     document.querySelectorAll('[data-screen]').forEach(el => {
       el.addEventListener('click', (e) => {

@@ -2,6 +2,9 @@
     id("com.android.application")
 }
 
+val buildVersionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
+val buildVersionName = System.getenv("VERSION_NAME") ?: "1.0.$buildVersionCode"
+
 android {
     namespace = "com.climapro.app"
     compileSdk = 34
@@ -10,8 +13,14 @@ android {
         applicationId = "com.climapro.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = buildVersionCode
+        versionName = buildVersionName
+        buildConfigField("String", "REPO_OWNER", "\"scripting-alt\"")
+        buildConfigField("String", "REPO_NAME", "\"APP_ANDROID\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {
