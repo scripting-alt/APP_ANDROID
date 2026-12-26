@@ -3171,25 +3171,39 @@ const initials = (name='') => {
     try{
       const b = map.getBounds();
       const south = b.getSouth(), west = b.getWest(), north = b.getNorth(), east = b.getEast();
-      if (Math.abs(north-south) > 1.2 || Math.abs(east-west) > 1.2) {
-        clearRadarMarkers();
-        renderRadarList([]);
-        setRouteStatus('Aproxime o mapa para carregar radares (área grande).', null);
+      const areaOk = Math.abs(north-south) <= 1.2 && Math.abs(east-west) <= 1.2;
+      const zoom = map.getZoom();
+      if (!areaOk) {
+        clearRadarMarkers(); renderRadarList([]);
+        setRouteStatus('Aproxime o mapa para ver radares (area muito grande).', null);
+        showToast('Aproxime o mapa para carregar radares.', 'warning');
         return;
       }
-      if (map.getZoom() < 10) {
-        clearRadarMarkers();
-        renderRadarList([]);
+      if (zoom < 10) {
+        clearRadarMarkers(); renderRadarList([]);
         setRouteStatus('Dê mais zoom para carregar radares.', null);
+        showToast('Aproxime mais o mapa (zoom mínimo 10) para carregar radares.', 'warning');
         return;
       }
-      const q = `[out:json][timeout:25];(node["highway"="speed_camera"](${south},${west},${north},${east});way["highway"="speed_camera"](${south},${west},${north},${east});node["enforcement"="maxspeed"](${south},${west},${north},${east});node["device"="speed_camera"](${south},${west},${north},${east}););out center 120;`;
-      const res = await fetch('https://overpass-api.de/api/interpreter', { method:'POST', body: q, headers:{'Content-Type':'text/plain;charset=UTF-8'} });
-      if(!res.ok) throw new Error('Falha ao consultar radares (Overpass).');
-      const data = await res.json();
+      setRouteStatus('Carregando radares...', null);
+      const q = `[out:json][timeout:25];(node["highway"="speed_camera"](${south},${west},${north},${east});way["highway"="speed_camera"](${south},${west},${north},${east});node["enforcement"="maxspeed"](${south},${west},${north},${east});node["device"="speed_camera"](${south},${west},${north},${east}););out center 150;`;
+      const endpoints = [
+        'https://overpass-api.de/api/interpreter',
+        'https://overpass.kumi.systems/api/interpreter'
+      ];
+      let data = null; let lastErr = null;
+      for (const url of endpoints){
+        try{
+          const res = await fetch(url, { method:'POST', body: q, headers:{'Content-Type':'text/plain;charset=UTF-8'} });
+          if(!res.ok) throw new Error('HTTP '+res.status);
+          data = await res.json();
+          break;
+        }catch(e){ lastErr = e; }
+      }
+      if(!data) throw lastErr || new Error('Falha ao consultar radares.');
       if(reqId !== _radarReq) return;
       clearRadarMarkers();
-      const els = (data.elements||[]).slice(0,120);
+      const els = (data.elements||[]).slice(0,150);
       const center = map.getCenter();
       const toRad = d=>d*Math.PI/180;
       const distKm = (lat1,lng1,lat2,lng2)=>{
@@ -3221,18 +3235,19 @@ const initials = (name='') => {
       items.sort((a,b)=> (a.distanceKm??999) - (b.distanceKm??999));
       renderRadarList(items);
       if(!items.length){
-        showToast('Nenhum radar cadastrado no OSM nesta área.', 'warning');
-        setRouteStatus('Sem radares OSM nesta área', null);
+        showToast('Nenhum radar cadastrado no OSM nesta area.', 'warning');
+        setRouteStatus('Sem radares OSM nesta area', null);
       } else {
         showToast(`${items.length} radar(es) carregado(s).`);
-        setRouteStatus(`${items.length} radar(es) na área`, true);
+        setRouteStatus(`${items.length} radar(es) na area`, true);
       }
     }catch(err){
       console.warn(err);
       if(reqId === _radarReq){
         clearRadarMarkers();
         renderRadarList([]);
-        showToast('Não foi possível carregar radares agora (Overpass/OSM).', 'error');
+        showToast('Nao foi possivel carregar radares (Overpass/OSM).', 'error');
+        setRouteStatus('Falha ao carregar radares', false);
       }
     }
   }
@@ -3240,7 +3255,7 @@ const initials = (name='') => {
   function toggleRadar(){
     radarLayerOn = !radarLayerOn;
     const btn = document.getElementById('btnMapRadar'); if(btn){ btn.classList.toggle('active', radarLayerOn); }
-    if(radarLayerOn){ showToast('Carregando radares/câmeras (OSM)...'); loadRadarCameras(); }
+    if(radarLayerOn){ showToast('Carregando radares (OSM)...'); loadRadarCameras(); }
     else { clearRadarMarkers(); renderRadarList([]); showToast('Camada de radares desativada.'); }
   }
 
