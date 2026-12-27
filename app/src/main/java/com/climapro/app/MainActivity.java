@@ -34,6 +34,8 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -46,6 +48,8 @@ public class MainActivity extends AppCompatActivity {
     private BroadcastReceiver downloadReceiver;
     private boolean updateCheckRunning = false;
     private String lastPromptedTag = null;
+    private String pendingLocationPayload = null;
+    private boolean pageLoaded = false;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -83,12 +87,27 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                if (uri != null) {
+                    String scheme = uri.getScheme();
+                    // Keep app asset URLs inside webview
+                    if ("https".equalsIgnoreCase(scheme) && "appassets.androidplatform.net".equalsIgnoreCase(uri.getHost())) {
+                        return false;
+                    }
+                    // Let geo: / external map links open in matching apps (Maps, Waze etc.)
+                    if ("geo".equalsIgnoreCase(scheme) || "tel".equalsIgnoreCase(scheme) || "mailto".equalsIgnoreCase(scheme)) {
+                        openExternalUri(uri);
+                        return true;
+                    }
+                }
                 return false; // keep navigation inside WebView
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
+                pageLoaded = true;
+                dispatchPendingLocationToWeb();
                 checkForUpdate();
             }
         });
@@ -125,7 +144,150 @@ public class MainActivity extends AppCompatActivity {
             registerReceiver(downloadReceiver, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
         }
 
+        handleIncomingIntent(getIntent());
         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html");
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIncomingIntent(intent);
+        dispatchPendingLocationToWeb();
+    }
+
+    private void handleIncomingIntent(Intent intent) {
+        if (intent == null) return;
+        String action = intent.getAction();
+        String raw = null;
+        String label = null;
+
+        if (Intent.ACTION_VIEW.equals(action)) {
+            Uri data = intent.getData();
+            if (data != null) {
+                raw = data.toString();
+            }
+        } else if (Intent.ACTION_SEND.equals(action)) {
+            String sharedText = intent.getStringExtra(Intent.EXTRA_TEXT);
+            String subject = intent.getStringExtra(Intent.EXTRA_SUBJECT);
+            if (sharedText != null && !sharedText.trim().isEmpty()) {
+                raw = sharedText.trim();
+            }
+            if ((raw == null || raw.isEmpty()) && subject != null && !subject.trim().isEmpty()) {
+                raw = subject.trim();
+            }
+            if (label == null) label = subject;
+        }
+
+        if (raw == null || raw.trim().isEmpty()) return;
+        String payload = buildLocationPayloadJson(raw, label);
+        if (payload != null) {
+            pendingLocationPayload = payload;
+            // Move to route screen intent marker
+            intent.putExtra("location_handled", true);
+        }
+    }
+
+    private String buildLocationPayloadJson(String raw, String label) {
+        try {
+            JSONObject obj = new JSONObject();
+            obj.put("raw", raw);
+            if (label != null) obj.put("label", label);
+
+            // Try to extract coordinates directly (geo:, q=, @lat,lng, !3d!4d, plain)
+            double[] coords = extractLatLng(raw);
+            if (coords != null) {
+                obj.put("lat", coords[0]);
+                obj.put("lng", coords[1]);
+            } else {
+                // If it's a plain "lat,lng" with spaces
+                double[] coords2 = extractLatLng(raw.replace("%2C", ",").replace("%20", " "));
+                if (coords2 != null) {
+                    obj.put("lat", coords2[0]);
+                    obj.put("lng", coords2[1]);
+                }
+            }
+
+            // Try to extract a label from geo:0,0?q=lat,lng(Label)
+            if (label == null) {
+                Matcher m = Pattern.compile("[?&]q=[^()]*\\(([^)]+)\\)").matcher(raw);
+                if (m.find()) {
+                    String l = Uri.decode(m.group(1));
+                    if (l != null && !l.trim().isEmpty()) obj.put("label", l.trim());
+                }
+            }
+
+            obj.put("source", "android_intent");
+            return obj.toString();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private double[] extractLatLng(String raw) {
+        if (raw == null) return null;
+        String s = raw.trim();
+
+        // geo:lat,lng
+        Matcher m = Pattern.compile("geo\\s*:\\s*(-?\\d+(?:\\.\\d+)?)\\s*,\\s*(-?\\d+(?:\\.\\d+)?)", Pattern.CASE_INSENSITIVE).matcher(s);
+        if (m.find()) return validLatLng(m.group(1), m.group(2));
+
+        // @lat,lng
+        m = Pattern.compile("@(-?\\d+(?:\\.\\d+)?)\\s*,\\s*(-?\\d+(?:\\.\\d+)?)").matcher(s);
+        if (m.find()) return validLatLng(m.group(1), m.group(2));
+
+        // !3dLAT!4dLNG
+        m = Pattern.compile("!3d(-?\\d+(?:\\.\\d+)?)!4d(-?\\d+(?:\\.\\d+)?)", Pattern.CASE_INSENSITIVE).matcher(s);
+        if (m.find()) return validLatLng(m.group(1), m.group(2));
+
+        // q=lat,lng or query=lat,lng or ll=lat,lng (also encoded)
+        m = Pattern.compile("[?&](?:q|query|ll|center|destination|saddr|daddr)=(-?\\d+(?:\\.\\d+)?)%2C\\s*(-?\\d+(?:\\.\\d+)?)", Pattern.CASE_INSENSITIVE).matcher(s);
+        if (m.find()) return validLatLng(m.group(1), m.group(2));
+        m = Pattern.compile("[?&](?:q|query|ll|center|destination|saddr|daddr)=(-?\\d+(?:\\.\\d+)?)\\s*,\\s*(-?\\d+(?:\\.\\d+)?)", Pattern.CASE_INSENSITIVE).matcher(s);
+        if (m.find()) return validLatLng(m.group(1), m.group(2));
+
+        // plain lat,lng
+        m = Pattern.compile("^\\s*(-?\\d{1,2}\\.\\d+)\\s*[,;\\s]+\\s*(-?\\d{1,3}\\.\\d+)\\s*$").matcher(s);
+        if (m.find()) return validLatLng(m.group(1), m.group(2));
+
+        // any coords in text
+        m = Pattern.compile("(-?\\d{1,2}\\.\\d{4,})\\s*[, ]\\s*(-?\\d{1,3}\\.\\d{4,})").matcher(s);
+        if (m.find()) return validLatLng(m.group(1), m.group(2));
+
+        return null;
+    }
+
+    private double[] validLatLng(String latS, String lngS) {
+        try {
+            double lat = Double.parseDouble(latS);
+            double lng = Double.parseDouble(lngS);
+            if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) return new double[]{lat, lng};
+        } catch (Exception ignored) {}
+        return null;
+    }
+
+    private void dispatchPendingLocationToWeb() {
+        if (!pageLoaded || webView == null || pendingLocationPayload == null) return;
+        final String payload = pendingLocationPayload;
+        pendingLocationPayload = null;
+        webView.post(() -> {
+            try {
+                String js = "window.handleIncomingLocation && window.handleIncomingLocation(" + JSONObject.quote(payload) + ");";
+                webView.evaluateJavascript(js, null);
+                Toast.makeText(MainActivity.this, "Localização recebida - abrindo no GPS...", Toast.LENGTH_SHORT).show();
+            } catch (Exception ignored) {
+                pendingLocationPayload = payload; // retry later
+            }
+        });
+    }
+
+    private void openExternalUri(Uri uri) {
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, uri);
+            startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(this, "Não foi possível abrir o link.", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private boolean hasLocationPermission() {
@@ -154,7 +316,7 @@ public class MainActivity extends AppCompatActivity {
                 conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("GET");
                 conn.setRequestProperty("Accept", "application/vnd.github+json");
-                conn.setRequestProperty("User-Agent", "ClimaPro-Android");
+                conn.setRequestProperty("User-Agent", "VictorRefrigeracoes-Android");
                 conn.setConnectTimeout(8000);
                 conn.setReadTimeout(8000);
 
@@ -191,14 +353,14 @@ public class MainActivity extends AppCompatActivity {
                 }
                 if (apkUrl.isEmpty()) return;
 
-                final String finalApkUrl = apkUrl;
+                                final String finalApkUrl = apkUrl;
                 final String finalTag = latestTag;
                 final String finalBody = body;
                 runOnUiThread(() -> {
                     if (finalTag.equals(lastPromptedTag)) return;
                     lastPromptedTag = finalTag;
-                    Toast.makeText(MainActivity.this, "Nova versão " + finalTag + " encontrada. Baixando...", Toast.LENGTH_LONG).show();
-                    startApkDownload(finalApkUrl, finalTag);
+                    Toast.makeText(MainActivity.this, "Nova vers?o " + finalTag + " dispon?vel.", Toast.LENGTH_LONG).show();
+                    showUpdatePrompt(finalTag, finalBody, finalApkUrl);
                 });
             } catch (Exception ignored) {
             } finally {
@@ -218,13 +380,13 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void showUpdatePrompt(String tag, String body, String apkUrl) {
+        private void showUpdatePrompt(String tag, String body, String apkUrl) {
         if (isFinishing() || webView == null) return;
-        String msg = "Nova versão disponível (" + tag + ").\\n\\nDeseja baixar e instalar agora?";
+        String msg = "Nova vers?o dispon?vel (" + tag + ").\n\nVers?o atual: " + BuildConfig.VERSION_NAME + ".\nDeseja baixar e instalar agora?";
         new androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Atualização disponível")
+                .setTitle("Atualiza??o dispon?vel")
                 .setMessage(msg)
-                .setPositiveButton("Atualizar", (d, w) -> startApkDownload(apkUrl, tag))
+                .setPositiveButton("Baixar atualiza??o", (d, w) -> startApkDownload(apkUrl, tag))
                 .setNegativeButton("Depois", null)
                 .show();
     }
@@ -232,9 +394,9 @@ public class MainActivity extends AppCompatActivity {
     private void startApkDownload(String apkUrl, String tag) {
         try {
             String safeTag = tag.replaceAll("[^a-zA-Z0-9._-]", "_");
-            String fileName = "ClimaPro-" + safeTag + ".apk";
+            String fileName = "VictorRefrigeracoes-" + safeTag + ".apk";
             DownloadManager.Request req = new DownloadManager.Request(Uri.parse(apkUrl));
-            req.setTitle("Atualizando ClimaPro " + tag);
+            req.setTitle("Atualizando Victor Refrigera??es " + tag);
             req.setDescription("Baixando nova versão...");
             req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
@@ -298,7 +460,23 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public void checkUpdate() {
-            runOnUiThread(MainActivity.this::checkForUpdate);
+            runOnUiThread(() -> {
+                // Permite que o toque manual no bot?o dispare o download mesmo que a checagem autom?tica j? tenha rodado nesta sess?o.
+                lastPromptedTag = "";
+                checkForUpdate();
+            });
+        }
+
+        @JavascriptInterface
+        public String getPendingLocationPayload() {
+            String p = pendingLocationPayload;
+            pendingLocationPayload = null;
+            return p;
+        }
+
+        @JavascriptInterface
+        public boolean isNativeApp() {
+            return true;
         }
     }
 }

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a1017">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>ClimaPro - Gestão Profissional para Técnicos de Ar-Condicionado</title>
+  <title>Victor Refrigera??es - Gest?o Profissional para T?cnicos de Ar-Condicionado</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -75,10 +75,12 @@
     .topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
     .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.2px;min-width:0;cursor:pointer}
     .brand-mark{
-      width:38px;height:38px;border-radius:12px;flex:0 0 38px;background:linear-gradient(135deg,#44c2ff 0%,#1688d8 100%);
-      display:flex;align-items:center;justify-content:center;color:#062133;box-shadow:0 8px 20px rgba(57,184,255,.28);
+      width:40px;height:40px;border-radius:12px;flex:0 0 40px;background:linear-gradient(135deg,#44c2ff 0%,#1688d8 100%);
+      display:flex;align-items:center;justify-content:center;color:#062133;box-shadow:0 8px 20px rgba(57,184,255,.28);overflow:hidden;
     }
     .brand-mark svg{width:20px;height:20px}
+    .brand-mark.brand-logo{background:#fff;padding:0}
+    .brand-mark.brand-logo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
     .lucide-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle;flex:0 0 auto}
     .lucide-icon svg{width:20px;height:20px;display:block}
     .stat-icon .lucide-icon svg,.stat-icon svg{width:24px;height:24px}
@@ -365,6 +367,23 @@
     .manual-hero-top{display:flex;gap:18px;align-items:flex-start}
     @media (max-width:700px){.manual-hero-top{flex-direction:column}}
     .manual-visual{width:160px;min-height:160px;border-radius:20px;background:linear-gradient(180deg,#1f3144,#162333);border:1px solid #2a3f56;display:flex;align-items:center;justify-content:center;color:#7fd2ff;flex:0 0 160px;position:relative;overflow:hidden;padding:10px}
+    .manual-visual.viewer-3d{width:100%;min-height:320px;flex:1 1 auto;padding:0;background:radial-gradient(circle at 30% 20%, #1f3952, #0f1722 70%);overflow:hidden}
+    .viewer3d-wrap{position:relative;width:100%;height:340px;touch-action:none;cursor:grab;user-select:none}
+    .viewer3d-wrap.dragging{cursor:grabbing}
+    .viewer3d-stage{position:absolute;inset:0;perspective:900px;display:flex;align-items:center;justify-content:center}
+    .viewer3d-world{position:relative;width:220px;height:220px;transform-style:preserve-3d;transition:transform .08s linear}
+    .viewer3d-part{position:absolute;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#eaf6ff;font-size:10px;font-weight:800;text-align:center;padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.28);backdrop-filter:blur(2px)}
+    .viewer3d-part small{display:block;font-size:9px;font-weight:700;opacity:.85}
+    .viewer3d-part.active{outline:2px solid #57e2ad;box-shadow:0 0 0 2px rgba(87,226,173,.25), 0 10px 24px rgba(0,0,0,.28)}
+    .viewer3d-label{position:absolute;left:10px;bottom:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;z-index:4}
+    .viewer3d-label .chip{background:rgba(10,16,23,.75)}
+    .viewer3d-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .viewer3d-toolbar .btn{min-height:40px;padding:8px 12px}
+    .viewer3d-parts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .part-btn{padding:8px 10px;border-radius:999px;border:1px solid #2b3f56;background:#111a24;color:#d7e6f5;font-size:12px;font-weight:700}
+    .part-btn.active{background:rgba(57,184,255,.16);border-color:rgba(57,184,255,.35);color:#9fd7ff}
+    .viewer3d-note{margin-top:10px;padding:12px;border-radius:14px;background:#101925;border:1px solid #223247;color:#d3deea;font-size:12px;line-height:1.7}
+    @media (max-width:700px){ .viewer3d-wrap{height:300px} .manual-visual.viewer-3d{min-height:300px} }
     .manual-visual .manual-svg{width:100%;height:100%;position:relative;z-index:2}
     .manual-visual::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%, rgba(57,184,255,.22), transparent 60%)}
     .manual-cat{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.45px;margin-bottom:10px}
@@ -425,6 +444,15 @@
     #screen-route .map-chip.active{background:rgba(57,184,255,.18);color:#9fd7ff;border-color:rgba(57,184,255,.35)}
     #screen-route .map-fab-locate{position:absolute;right:12px;bottom:16px;width:48px;height:48px;border-radius:16px;background:#111a24;border:1px solid #2a3c52;color:#9fd7ff;display:flex;align-items:center;justify-content:center;z-index:6;box-shadow:0 10px 24px rgba(0,0,0,.35)}
     #screen-route .map-fab-locate svg{width:22px;height:22px}
+    #screen-route .map-fab-locate.active{background:rgba(57,184,255,.18);border-color:rgba(57,184,255,.45);color:#dff6ff}
+    .speed-badge{position:absolute;left:12px;bottom:16px;min-width:86px;padding:10px 12px 8px;border-radius:18px;background:rgba(10,16,23,.88);border:1px solid rgba(255,255,255,.10);color:#f4fbff;z-index:6;box-shadow:0 10px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px);text-align:center}
+    .speed-badge-value{font-size:30px;font-weight:900;line-height:1;letter-spacing:-.02em}
+    .speed-badge-unit{font-size:11px;font-weight:800;color:#9fd7ff;margin-top:4px;letter-spacing:.06em;text-transform:uppercase}
+    .speed-badge small{display:block;font-size:10px;color:#9db0c2;margin-top:4px}
+    .speed-badge.over{border-color:rgba(255,111,111,.7);box-shadow:0 0 0 2px rgba(255,111,111,.15),0 10px 24px rgba(0,0,0,.35)}
+    .speed-badge.over .speed-badge-value{color:#ff8e8e}
+    .gps-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#57e2ad;box-shadow:0 0 0 4px rgba(87,226,173,.15);margin-right:6px;vertical-align:middle}
+    @media (max-width:700px){ .speed-badge{min-width:78px;padding:8px 10px 7px} .speed-badge-value{font-size:26px} }
     #screen-route .route-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
     #screen-route .kpi-mini{background:#111a24;border:1px solid #223247;border-radius:14px;padding:12px;min-width:0}
     #screen-route .kpi-mini .k{font-size:11px;color:var(--text-muted);margin-bottom:6px}
@@ -463,12 +491,13 @@
   <div class="app" id="app">
     <header class="topbar">
       <div class="topbar-left">
-        <div class="brand" id="brandHome" title="Ir para o início">
-          <div class="brand-mark"><i data-lucide="wind"></i></div>
+                <div class="brand" id="brandHome" title="Ir para o in?cio">
+          <div class="brand-mark brand-logo"><img src="logo.png" alt="Victor Refrigera??es" style="width:100%;height:100%;object-fit:cover;border-radius:12px;display:block"></div>
           <div>
-            <span>Clima<em>Pro</em></span>
-            <div class="brand-sub">Gestão técnica</div>
+            <span>Victor <em>Refrigera??es</em></span>
+            <div class="brand-sub">Climatiza??o e refrigera??o</div>
           </div>
+        </div></div>
         </div>
         <div class="page-title-wrap" id="pageTitleWrap" style="display:none">
           <div class="page-title" id="pageTitle">Início</div>
@@ -713,51 +742,61 @@
           <div class="section-head">
             <div>
               <div class="section-title">Rotas & GPS</div>
-              <div class="section-sub">Mapa, distância, curvas e radares</div>
+              <div class="section-sub">GPS offline + cole link do WhatsApp / coordenadas</div>
             </div>
             <button class="btn btn-primary btn-sm" id="btnUseGps"><i data-lucide="locate-fixed"></i><span>Minha localização</span></button>
           </div>
 
-          <div class="route-shell">
+                    <div class="route-shell">
             <div class="route-card route-map-card">
               <div class="route-search">
                 <span class="route-search-icon"><i data-lucide="search"></i></span>
-                <input type="text" id="routeDestinationManual" class="route-search-input" placeholder="Para onde? Digite um endereço...">
-                <button class="route-icon-btn" id="btnSetOriginGps" title="Usar minha localização"><i data-lucide="crosshair"></i></button>
+                <input type="text" id="routeDestinationManual" class="route-search-input" placeholder="Cole endereço, coordenadas ou link do WhatsApp...">
+                <button class="route-icon-btn" id="btnPasteLocation" title="Colar localização/link"><i data-lucide="clipboard-paste"></i></button>
+                <button class="route-icon-btn" id="btnSetOriginGps" title="Usar minha localização GPS"><i data-lucide="crosshair"></i></button>
               </div>
               <div class="route-meta">
-                <span class="pill blue" id="routeStatusPill">Mapa pronto</span>
-                <span class="route-subtle" id="routeMapSubtitle">Toque no mapa ou use GPS/IP para localizar</span>
+                <span class="pill blue" id="routeStatusPill">GPS pronto</span>
+                <span class="route-subtle" id="routeMapSubtitle">Funciona com GPS mesmo sem internet (coordenadas)</span>
               </div>
 
-              <div class="map-frame">
-                <div id="routeMap"><div class="map-fallback" id="mapFallback">Carregando mapa...</div></div>
+              <div class="map-frame" id="routeMapFrame">
+                <div id="routeMap">
+                  <div class="map-fallback" id="mapFallback">Carregando mapa...</div>
+                </div>
                 <div class="map-overlay-controls">
                   <button class="map-chip active" id="btnMapStreets" data-map-style="streets"><i data-lucide="map"></i><span>Mapa</span></button>
-                  <button class="map-chip" id="btnMapSatellite" data-map-style="satellite"><i data-lucide="satellite"></i><span>Satélite</span></button>
+                  <button class="map-chip" id="btnMapSatellite" data-map-style="satellite"><i data-lucide="satellite"></i><span>Sat?lite</span></button>
                   <button class="map-chip" id="btnMap3D"><i data-lucide="box"></i><span>3D</span></button>
                   <button class="map-chip" id="btnMapRadar"><i data-lucide="shield-alert"></i><span>Radares</span></button>
                 </div>
-                <button class="map-fab-locate" id="btnUseGpsTop" title="Minha localização"><i data-lucide="locate-fixed"></i></button>
+                <button class="map-fab-locate" id="btnUseGpsTop" title="Minha localização ao vivo"><i data-lucide="locate-fixed"></i></button>
+                <div class="speed-badge" id="speedBadge" aria-live="polite">
+                  <div class="speed-badge-value" id="speedValue">0</div>
+                  <div class="speed-badge-unit">km/h</div>
+                </div>
               </div>
 
               <div class="route-stats-grid">
-                <div class="kpi-mini"><div class="k">Distância</div><div class="v" id="routeDistance">—</div><div class="s">km</div></div>
-                <div class="kpi-mini"><div class="k">Tempo</div><div class="v" id="routeDuration">—</div><div class="s">estimado</div></div>
-                <div class="kpi-mini"><div class="k">Curvas</div><div class="v" id="routeCurves">—</div><div class="s">na rota</div></div>
-                <div class="kpi-mini"><div class="k">Radares</div><div class="v" id="routeRadarCount">0</div><div class="s">na área</div></div>
-                <div class="kpi-mini"><div class="k">Vel. radar</div><div class="v" id="routeRadarSpeed">—</div><div class="s">limite</div></div>
+                <div class="kpi-mini"><div class="k">Dist?ncia</div><div class="v" id="routeDistance">-</div><div class="s">km / linha reta offline</div></div>
+                <div class="kpi-mini"><div class="k">Tempo</div><div class="v" id="routeDuration">-</div><div class="s">estimado (online)</div></div>
                 <div class="kpi-mini"><div class="k">Destino</div><div class="v" id="routeDestinationLabel" style="font-size:12px;line-height:1.3">Nenhum</div><div class="s">selecionado</div></div>
               </div>
-              <div class="route-subtle" id="routeMapHint" style="margin-top:10px;padding:0 2px">Radares/câmeras via OpenStreetMap (onde disponível). Ative "Radares" para carregar.</div>
+              <div id="routeOfflineInfo" style="display:none;margin-top:10px;padding:12px;border:1px solid #314355;border-radius:14px;background:#111a24;font-size:12px;line-height:1.6;color:#d7e3ef"></div>
+              <div class="route-actions" style="margin-top:10px">
+                <button class="btn btn-ghost" id="btnCopyCoords"><i data-lucide="copy"></i>Copiar coords</button>
+                <button class="btn btn-ghost" id="btnSavePlace"><i data-lucide="bookmark-plus"></i>Salvar local</button>
+                <button class="btn btn-ghost" id="btnShareLocation"><i data-lucide="share-2"></i>Compartilhar</button>
+              </div>
+              <div class="route-subtle" id="routeMapHint" style="margin-top:10px;padding:0 2px">Dica: cole um link do WhatsApp/Google Maps ou coordenadas (lat,lng). Sem internet, o GPS ainda captura sua posi??o.</div>
             </div>
 
             <div class="route-form-grid">
               <div class="route-card route-card-pad">
                 <div class="field" style="margin-bottom:10px">
                   <label>Origem</label>
-                  <input type="text" id="routeOrigin" placeholder="Minha localização atual (GPS/IP)">
-                  <div class="hint" id="originHint">Se o GPS falhar, o app usa localização aproximada por IP.</div>
+                  <input type="text" id="routeOrigin" placeholder="Minha localização atual (GPS) ou coordenadas">
+                  <div class="hint" id="originHint">Sem internet: o GPS do aparelho funciona. Você também pode colar coordenadas (lat,lng).</div>
                 </div>
                 <div class="field" style="margin-bottom:10px">
                   <label>Destino rápido (cliente / agenda)</label>
@@ -778,9 +817,13 @@
               <div class="route-card route-card-pad">
                 <div class="route-list-head">
                   <h3 style="margin:0;font-size:15px">Radares / alertas</h3>
-                  <span class="pill gray" id="routeRadarPill">0 encontrados</span>
+                  <span class="pill gray" id="routeRadarPill">Desativado</span>
                 </div>
-                <div class="route-items" id="routeRadarList"><div class="hint" style="padding:8px 0">Ative "Radares" para carregar alertas na área do mapa.</div></div>
+                <div class="hint" id="routeRadarStatus" style="padding:0 0 8px 0;line-height:1.6">Toque em <b>Radares</b> no mapa para carregar radares reais da ?rea (OpenStreetMap).</div>
+                <div class="route-items" id="routeRadarList"><div class="hint" style="padding:8px 0">Os radares aparecem no mapa quando voc? ativa a camada. Nem toda ?rea tem radar cadastrado no OSM.</div></div>
+                <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-ghost btn-sm" id="btnRetryRadar" style="min-height:40px"><i data-lucide="refresh-cw"></i>Atualizar radares</button>
+                </div>
                 <div class="route-list-head" style="margin-top:14px">
                   <h3 style="margin:0;font-size:15px">Paradas do dia</h3>
                   <button class="link-btn" id="btnRouteToday">Traçar dia</button>
@@ -846,7 +889,7 @@
               <div style="display:flex;align-items:center;gap:14px;">
                 <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#44c2ff,#1688d8);display:flex;align-items:center;justify-content:center;color:#062133;flex:0 0 52px"><i data-lucide="wind"></i></div>
                 <div style="min-width:0">
-                  <div style="font-weight:900;font-size:16px">ClimaPro</div>
+                  <div style="font-weight:900;font-size:16px">Victor Refrigera??es</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.6">Sistema profissional para técnicos de ar-condicionado. Clientes, OS, agenda, biblioteca visual, rotas GPS e financeiro em um só lugar.</div>
                 </div>
               </div>
@@ -1055,7 +1098,7 @@
 
           <div class="panel panel-pad">
             <div class="section-title" style="font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--primary)"></i>Sobre o aplicativo</div>
-            <p class="subtle" style="line-height:1.75">O <strong style="color:#e8f1f8">ClimaPro</strong> salva os dados localmente no seu navegador/dispositivo (LocalStorage). As funções de mapa usam OpenStreetMap/Leaflet e, para cálculo de rota e geocodificação, consultam serviços públicos (OSRM/Nominatim) quando há internet. A localização GPS é usada somente com sua permissão, no próprio dispositivo.</p>
+            <p class="subtle" style="line-height:1.75">O <strong style="color:#e8f1f8">Victor Refrigera??es</strong> salva os dados localmente no seu navegador/dispositivo (LocalStorage). As funções de mapa usam OpenStreetMap/Leaflet e, para cálculo de rota e geocodificação, consultam serviços públicos (OSRM/Nominatim) quando há internet. A localização GPS é usada somente com sua permissão, no próprio dispositivo.</p>
             <div class="chips" style="margin-top:12px">
               <span class="chip"><i data-lucide="smartphone"></i>Mobile-first</span>
               <span class="chip"><i data-lucide="wifi-off"></i>Dados offline</span>
@@ -1066,7 +1109,7 @@
           <div class="list-item" style="align-items:flex-start">
             <div class="list-icon cyan"><i data-lucide="smartphone"></i></div>
             <div style="flex:1;min-width:0">
-              <div class="li-title" id="appVersionLabel">ClimaPro</div>
+              <div class="li-title" id="appVersionLabel">Victor Refrigera??es</div>
               <div class="li-sub" id="appVersionSub">Verificando versão...</div>
               <div id="updateStatus" style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.45">Ao abrir o app, ele verifica automaticamente se existe versão nova no GitHub.</div>
             </div>
@@ -1155,7 +1198,7 @@ Backup JSON</span>
 
   <script>
   /* ==========================================================
-     ClimaPro - Gestão Profissional para Técnicos de Ar-Condicionado
+     Victor Refrigera??es - Gestão Profissional para Técnicos de Ar-Condicionado
      SPA + LocalStorage + MapLibre/OSRM/Nominatim
      ========================================================== */
   const STORAGE_KEY = 'climapro_v2';
@@ -1699,7 +1742,18 @@ const initials = (name='') => {
     "layout-dashboard":'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
     "receipt-text":'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/>',
     building:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
-    "file-plus":'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/>'
+    "file-plus":'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/>',
+    "clipboard-paste":'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14h6"/><path d="M12 17v-6"/>',
+    "bookmark-plus":'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="12" x2="12" y1="7" y2="13"/><line x1="15" x2="9" y1="10" y2="10"/>',
+    "share-2":'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+    "move-3d":'<path d="M5 3v16h16"/><path d="m5 19 6-6"/><path d="m2 6 3-3 3 3"/><path d="m18 16 3 3-3 3"/>',
+    "rotate-ccw":'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    "maximize-2":'<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/>',
+    "minimize-2":'<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" x2="21" y1="10" y2="3"/><line x1="3" x2="10" y1="21" y2="14"/>',
+    "box":'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+    "hand":'<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V5a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 9.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+    "crosshair":'<circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/>',
+    "navigation":'<polygon points="3 11 22 2 13 22 11 13 3 11"/>'
   };
   function refreshIcons(root=document){
     try{
@@ -2342,6 +2396,161 @@ const initials = (name='') => {
     return manualSVG(kind).replace('viewBox="0 0 240 180"', 'viewBox="0 0 240 180"');
   }
 
+
+  function build3DManual(kind){
+    // Simple offline 3D "exploded" model made with CSS3D (no CDN / works in WebView)
+    const k = String(kind||'').toLowerCase();
+    const common = {
+      title: 'Modelo 3D interativo',
+      parts: [
+        {id:'estrutura', label:'Estrutura / carca?a', color:'#2a4a66', w:180,h:120,d:80,x:0,y:20,z:0,rx:0,ry:0,info:'Vis?o geral da estrutura. Gire o modelo para ver frente, lados e parte interna.'},
+        {id:'valvula', label:'V?lvula / registro', color:'#ffbf47', w:48,h:34,d:34,x:95,y:-25,z:25,rx:0,ry:0,info:'V?lvula/registro: controla passagem de fluido/g?s. Abra/feche conforme procedimento.'},
+        {id:'canos', label:'Canos / tubula??o', color:'#57e2ad', w:150,h:14,d:14,x:0,y:80,z:15,rx:0,ry:0,info:'Canos/tubula??o: verifique veda??o, vibra??o, dobras e vazamentos.'},
+        {id:'conectores', label:'Conectores', color:'#3a7ca5', w:90,h:26,d:30,x:-10,y:-50,z:35,rx:0,ry:0,info:'Conectores: confira travas, polaridade e oxida??o antes de encaixar.'},
+        {id:'parafusos', label:'Parafusos / fixa??o', color:'#9fb3c8', w:70,h:18,d:18,x:70,y:-10,z:30,rx:0,ry:0,info:'Parafusos/fixa??o: aperto firme sem exagero para n?o espanar rosca/pl?stico.'},
+        {id:'cabos', label:'Cabos', color:'#43c1ff', w:120,h:14,d:14,x:-20,y:60,z:45,rx:0,ry:0,info:'Cabos: verifique continuidade, isolamento e conectores bem firmes.'},
+        {id:'fonte', label:'Fonte / placa', color:'#fbbf24', w:100,h:55,d:20,x:10,y:10,z:45,rx:0,ry:0,info:'Fonte/placa: antes de medir, desligue energia e descarregue capacitores quando aplic?vel.'},
+        {id:'pinos', label:'Pinos / terminais', color:'#ff8e72', w:80,h:18,d:18,x:-35,y:5,z:70,rx:0,ry:0,info:'Pinos/terminais: procure folga, aquecimento, carbono e mau contato.'}
+      ]
+    };
+
+    const maps = {
+      drain: [
+        {id:'carcaca', label:'Corpo da bomba', color:'#2e5d86', w:180,h:70,d:90,x:0,y:25,z:0,info:'Corpo da bomba: base onde ficam motor e reservat?rio.'},
+        {id:'entrada', label:'Entrada de dreno', color:'#57e2ad', w:80,h:20,d:20,x:-110,y:15,z:20,info:'Entrada: mangueira do dreno da evaporadora. Mantenha sem sujeira.'},
+        {id:'saida', label:'Sa?da/descarga', color:'#43c1ff', w:90,h:20,d:20,x:120,y:-10,z:10,info:'Sa?da/descarga: tubo para fora. Evite sif?o e dobras.'},
+        {id:'sensor', label:'Sensor/boia', color:'#fbbf24', w:70,h:18,d:30,x:-20,y:-35,z:35,info:'Sensor/boia: detecta n?vel de ?gua e aciona/desliga a bomba.'},
+        {id:'conectores', label:'Conectores', color:'#ffbf47', w:70,h:24,d:24,x:60,y:-45,z:35,info:'Conectores el?tricos: liga??o alimenta??o/alarme conforme manual.'},
+        {id:'parafusos', label:'Parafusos/tampa', color:'#b7c7d8', w:90,h:12,d:50,x:0,y:-70,z:0,info:'Parafusos/tampa: retire com cuidado para limpeza do reservat?rio.'}
+      ],
+      vacuometro: [
+        {id:'visor', label:'Visor digital', color:'#1f6aa1', w:150,h:70,d:30,x:0,y:-10,z:20,info:'Visor: mostra v?cuo (microns). Proteja contra ?leo/umidade.'},
+        {id:'sensor', label:'Sensor de v?cuo', color:'#57e2ad', w:50,h:28,d:28,x:95,y:25,z:20,info:'Sensor: parte sens?vel; mantenha limpo e tampado quando guardar.'},
+        {id:'conector', label:'Conector de entrada', color:'#9fd7ff', w:45,h:30,d:30,x:130,y:25,z:0,info:'Conector: rosquear corretamente para evitar entrada de ar falso.'},
+        {id:'placa', label:'Placa eletr?nica', color:'#fbbf24', w:120,h:55,d:12,x:0,y:0,z:-10,info:'Placa/fonte interna: respons?vel pela leitura e alimenta??o.'},
+        {id:'pilhas', label:'Compartimento bateria', color:'#ff8e72', w:80,h:30,d:40,x:-70,y:45,z:0,info:'Bateria/fonte: verifique contato dos pinos e polaridade.'},
+        {id:'parafusos', label:'Parafusos traseiros', color:'#b7c7d8', w:90,h:12,d:60,x:0,y:75,z:-10,info:'Parafusos: s? abrir se necess?rio e com equipamento desligado.'}
+      ],
+      placa: [
+        {id:'placa', label:'Placa eletr?nica', color:'#1f7a5c', w:180,h:120,d:10,x:0,y:0,z:0,info:'Placa: componentes eletr?nicos de comando.'},
+        {id:'conectores', label:'Conectores', color:'#43c1ff', w:140,h:18,d:20,x:0,y:-45,z:20,info:'Conectores: encaixes de chicote/sensores. Confira trava e posi??o.'},
+        {id:'pinos', label:'Pinos/terminais', color:'#ffbf47', w:120,h:12,d:12,x:0,y:-20,z:28,info:'Pinos/terminais: pontos de contato e medi??o.'},
+        {id:'capacitor', label:'Capacitor', color:'#2f6ea3', w:34,h:60,d:34,x:-70,y:20,z:20,info:'Capacitor: descarregar antes de tocar/medir.'},
+        {id:'fusivel', label:'Fus?vel/prote??o', color:'#ff8e72', w:40,h:16,d:16,x:70,y:35,z:20,info:'Fus?vel/prote??o: verifica curto/sobrecarga.'},
+        {id:'parafusos', label:'Parafusos de fixa??o', color:'#b7c7d8', w:160,h:12,d:80,x:0,y:75,z:-5,info:'Fixa??o: mantenha placa isolada e bem presa.'}
+      ],
+      manifold: [
+        {id:'bloco', label:'Bloco/manifold', color:'#355f86', w:160,h:50,d:60,x:0,y:25,z:0,info:'Corpo do manifold: distribui press?o para as mangueiras.'},
+        {id:'valvula_alta', label:'V?lvula alta', color:'#ff6b6b', w:34,h:60,d:34,x:-55,y:-15,z:30,info:'V?lvula de alta: controla lado de alta press?o.'},
+        {id:'valvula_baixa', label:'V?lvula baixa', color:'#57e2ad', w:34,h:60,d:34,x:55,y:-15,z:30,info:'V?lvula de baixa: controla lado de baixa/suc??o.'},
+        {id:'manometro_alta', label:'Man?metro alta', color:'#ff9d7a', w:55,h:55,d:10,x:-70,y:-70,z:15,info:'Man?metro de alta press?o.'},
+        {id:'manometro_baixa', label:'Man?metro baixa', color:'#7fd2ff', w:55,h:55,d:10,x:70,y:-70,z:15,info:'Man?metro de baixa press?o.'},
+        {id:'mangueiras', label:'Mangueiras/conectores', color:'#fbbf24', w:160,h:14,d:14,x:0,y:75,z:30,info:'Mangueiras/conectores: verifique O-rings, engates e vazamentos.'}
+      ]
+    };
+
+    let parts = common.parts;
+    if(k.includes('pump') || k.includes('dreno') || k.includes('mini') || k.includes('maxi') || k.includes('bomba')) parts = maps.drain;
+    else if(k.includes('vacuo') || k.includes('vacuometro')) parts = maps.vacuometro;
+    else if(k.includes('placa') || k.includes('controle') || k.includes('eletric') || k.includes('inv')) parts = maps.placa;
+    else if(k.includes('manifold') || k.includes('manometro') || k.includes('gas') || k.includes('refriger')) parts = maps.manifold;
+    else if(k.includes('split') || k.includes('ar') || k.includes('evap') || k.includes('cond')) {
+      parts = [
+        {id:'gabinete', label:'Gabinete', color:'#2a4a66', w:210,h:90,d:70,x:0,y:30,z:0,info:'Gabinete/estrutura da unidade.'},
+        {id:'serpentina', label:'Serpentina/trocador', color:'#43c1ff', w:170,h:55,d:35,x:0,y:10,z:-10,info:'Serpentina: troca de calor. Mantenha limpa.'},
+        {id:'valvula', label:'V?lvula de servi?o', color:'#ffbf47', w:40,h:28,d:28,x:95,y:50,z:35,info:'V?lvula de servi?o: acesso para manifold/v?cuo/carga.'},
+        {id:'canos', label:'Tubos/canos', color:'#57e2ad', w:120,h:12,d:12,x:110,y:20,z:10,info:'Tubos de cobre: suc??o/descarga e interliga??o.'},
+        {id:'conector', label:'Conectores el?tricos', color:'#9fd7ff', w:70,h:20,d:20,x:-80,y:-10,z:40,info:'Conectores el?tricos: borne/plug com trava.'},
+        {id:'cabo', label:'Cabo/fia??o', color:'#fbbf24', w:120,h:10,d:10,x:-110,y:15,z:35,info:'Cabo de alimenta??o/comando: se??o correta e bem fixado.'},
+        {id:'placa', label:'Placa/fonte', color:'#ff8e72', w:80,h:45,d:10,x:-55,y:-5,z:15,info:'Placa eletr?nica/fonte de comando.'},
+        {id:'parafusos', label:'Parafusos/fixa??o', color:'#b7c7d8', w:140,h:10,d:50,x:0,y:85,z:0,info:'Parafusos de fixa??o da tampa/suportes.'}
+      ];
+    }
+
+    return { title: 'Modelo 3D interativo (offline)', parts };
+  }
+
+  function mount3DManual(containerId, kind){
+    const root = document.getElementById(containerId);
+    if(!root) return;
+    const model = build3DManual(kind);
+    root.innerHTML = `
+      <div class="viewer3d-wrap" id="${containerId}_wrap">
+        <div class="viewer3d-stage">
+          <div class="viewer3d-world" id="${containerId}_world"></div>
+        </div>
+        <div class="viewer3d-label">
+          <span class="chip"><i data-lucide="move-3d"></i>Arraste para girar</span>
+          <span class="chip">Pin?a/scroll: zoom</span>
+          <span class="chip">Toque nas pe?as</span>
+        </div>
+      </div>
+      <div class="viewer3d-toolbar">
+        <button class="btn btn-ghost" id="${containerId}_reset"><i data-lucide="rotate-ccw"></i>Resetar</button>
+        <button class="btn btn-ghost" id="${containerId}_explode"><i data-lucide="maximize-2"></i>Explodir</button>
+        <button class="btn btn-ghost" id="${containerId}_assemble"><i data-lucide="minimize-2"></i>Montar</button>
+      </div>
+      <div class="viewer3d-parts" id="${containerId}_parts"></div>
+      <div class="viewer3d-note" id="${containerId}_note">Selecione uma pe?a para ver detalhes de posi??o/fun??o.</div>
+    `;
+    const world = document.getElementById(containerId + '_world');
+    const partsWrap = document.getElementById(containerId + '_parts');
+    const note = document.getElementById(containerId + '_note');
+    const wrap = document.getElementById(containerId + '_wrap');
+    let rotX = -18, rotY = 28, zoom = 1, exploded = 0.35;
+    let active = null;
+
+    function render(){
+      world.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${zoom})`;
+      world.innerHTML = '';
+      model.parts.forEach((p, idx) => {
+        const el = document.createElement('div');
+        el.className = 'viewer3d-part' + (active===p.id?' active':'');
+        el.style.width = p.w+'px';
+        el.style.height = p.h+'px';
+        el.style.background = `linear-gradient(180deg, ${p.color}, rgba(10,16,23,.65))`;
+        const ex = (p.x||0) * (1+exploded);
+        const ey = (p.y||0) * (1+exploded);
+        const ez = (p.z||0) * (1+exploded);
+        el.style.transform = `translate3d(${ex}px, ${ey}px, ${ez}px) rotateX(${p.rx||0}deg) rotateY(${p.ry||0}deg)`;
+        el.style.left = `calc(50% - ${p.w/2}px)`;
+        el.style.top = `calc(50% - ${p.h/2}px)`;
+        el.innerHTML = `<div>${escapeHtml(p.label)}</div>`;
+        el.onclick = (ev)=>{ ev.stopPropagation(); active = p.id; note.innerHTML = `<b>${escapeHtml(p.label)}</b><br>${escapeHtml(p.info||'')}`; render(); renderParts(); };
+        world.appendChild(el);
+      });
+    }
+    function renderParts(){
+      partsWrap.innerHTML = model.parts.map(p=>`<button class="part-btn ${active===p.id?'active':''}" data-part="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`).join('');
+      partsWrap.querySelectorAll('[data-part]').forEach(btn=>{
+        btn.onclick = ()=>{
+          active = btn.getAttribute('data-part');
+          const part = model.parts.find(x=>x.id===active);
+          if(part) note.innerHTML = `<b>${escapeHtml(part.label)}</b><br>${escapeHtml(part.info||'')}`;
+          render(); renderParts();
+        };
+      });
+    }
+    render(); renderParts();
+    refreshIcons(root);
+
+    // drag rotate
+    let dragging=false, lastX=0, lastY=0;
+    const onDown = (x,y)=>{ dragging=true; lastX=x; lastY=y; wrap.classList.add('dragging'); };
+    const onMove = (x,y)=>{ if(!dragging) return; const dx=x-lastX, dy=y-lastY; lastX=x; lastY=y; rotY += dx*0.5; rotX -= dy*0.5; rotX=Math.max(-80,Math.min(80,rotX)); render(); };
+    const onUp = ()=>{ dragging=false; wrap.classList.remove('dragging'); };
+    wrap.addEventListener('mousedown', e=>onDown(e.clientX,e.clientY));
+    window.addEventListener('mousemove', e=>onMove(e.clientX,e.clientY));
+    window.addEventListener('mouseup', onUp);
+    wrap.addEventListener('touchstart', e=>{ if(e.touches[0]) onDown(e.touches[0].clientX,e.touches[0].clientY); }, {passive:true});
+    wrap.addEventListener('touchmove', e=>{ if(e.touches[0]) onMove(e.touches[0].clientX,e.touches[0].clientY); }, {passive:true});
+    wrap.addEventListener('touchend', onUp);
+    wrap.addEventListener('wheel', e=>{ e.preventDefault(); zoom += (e.deltaY<0?0.08:-0.08); zoom=Math.max(0.5,Math.min(1.8,zoom)); render(); }, {passive:false});
+
+    document.getElementById(containerId+'_reset').onclick = ()=>{ rotX=-18; rotY=28; zoom=1; exploded=0.35; active=null; note.textContent='Selecione uma pe?a para ver detalhes de posi??o/fun??o.'; render(); renderParts(); };
+    document.getElementById(containerId+'_explode').onclick = ()=>{ exploded=Math.min(1.4, exploded+0.2); render(); };
+    document.getElementById(containerId+'_assemble').onclick = ()=>{ exploded=Math.max(0, exploded-0.2); render(); };
+  }
   function renderLibraryDetail(){
     const it = LIBRARY.find(x => x.id === currentLibraryItemId);
     const el = document.getElementById('libraryDetailContent');
@@ -2355,18 +2564,17 @@ const initials = (name='') => {
       <div class="manual-layout">
         <div>
           <div class="manual-hero">
-            <div class="manual-hero-top">
-              <div class="manual-visual">${manualSVG(it.imageKind || it.diagramKind || 'generic')}</div>
-              <div style="flex:1;min-width:0">
-                <div class="manual-cat"><i data-lucide="${iconForCategory(it.category)}" style="width:14px;height:14px"></i>${escapeHtml(it.category)}</div>
-                <div class="manual-title">${escapeHtml(it.name)}</div>
-                <p class="manual-desc">${escapeHtml(it.description)}</p>
-                <div class="chips" style="margin-top:14px">
-                  <span class="chip"><i data-lucide="image"></i>Guia visual</span>
-                  <span class="chip"><i data-lucide="shield-check"></i>Seguir manual do fabricante</span>
-                  <span class="chip"><i data-lucide="list-checks"></i>Checklist de campo</span>
-                </div>
+            <div class="manual-hero-top" style="display:block">
+              <div class="manual-cat"><i data-lucide="${iconForCategory(it.category)}" style="width:14px;height:14px"></i>${escapeHtml(it.category)}</div>
+              <div class="manual-title">${escapeHtml(it.name)}</div>
+              <p class="manual-desc">${escapeHtml(it.description)}</p>
+              <div class="chips" style="margin-top:14px;margin-bottom:14px">
+                <span class="chip"><i data-lucide="box"></i>Modelo 3D interativo</span>
+                <span class="chip"><i data-lucide="hand"></i>Arraste para girar</span>
+                <span class="chip"><i data-lucide="shield-check"></i>Seguir manual do fabricante</span>
               </div>
+              <div class="manual-visual viewer-3d" id="manual3DContainer"></div>
+              <div style="margin-top:10px;font-size:12px;color:#9db0c2;line-height:1.6">Dica: toque/arraste para girar. Use <b>Explodir</b> para ver posi??o de v?lvula, canos, parafusos, conectores, cabo, fonte e pinos. Modelo 3D ilustrativo offline para apoio t?cnico.</div>
             </div>
           </div>
 
@@ -2489,6 +2697,7 @@ const initials = (name='') => {
         </div>
       </div>
     `;
+    try { mount3DManual('manual3DContainer', it.imageKind || it.diagramKind || it.category || 'generic'); } catch(e){ console.warn('3D manual', e); const c=document.getElementById('manual3DContainer'); if(c) c.innerHTML = manualSVG(it.imageKind || it.diagramKind || 'generic'); }
     refreshIcons();
   }
 
@@ -2906,7 +3115,7 @@ const initials = (name='') => {
     const blob = new Blob([data], {type:'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `climapro-backup-${todayISO()}.json`;
+    a.download = `victor-refrigeracoes-backup-${todayISO()}.json`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href), 500);
     showToast('Backup exportado.', 'success');
@@ -2932,7 +3141,7 @@ const initials = (name='') => {
     reader.readAsText(file);
   }
   function clearAllData(){
-    if(!confirmDialog('Apagar todos os dados do ClimaPro neste navegador? Esta ação não pode ser desfeita.')) return;
+    if(!confirmDialog('Apagar todos os dados do Victor Refrigera??es neste navegador? Esta a??o n?o pode ser desfeita.')) return;
     db = normalizeDB(defaultDB());
     db.clients = [];
     db.services = [];
@@ -3031,6 +3240,13 @@ const initials = (name='') => {
   let mapStyleMode = 'streets'; // streets | satellite
   let radarLayerOn = false;
   let radarMarkers = [];
+  let gpsWatchId = null;
+  let gpsFollowMode = true;
+  let lastGpsPosition = null;
+  let lastRadarAlertAt = 0;
+  let userLocationMarker = null;
+  let userAccuracyCircle = null;
+  let lastGpsSaveAt = 0;
 
   const MAP_STYLES = {
     // OpenFreeMap liberty: ruas com nomes (estilo Google Maps/Waze), uso público
@@ -3052,15 +3268,27 @@ const initials = (name='') => {
     }
   };
 
-  function ensureMap(){
+    function ensureMap(){
     const el = document.getElementById('routeMap');
     if(!el) return;
     if(map){ setTimeout(()=>{ try{ map.resize(); }catch(e){} }, 80); return; }
     const fb = document.getElementById('mapFallback');
+    const showFb = (msg) => { if(fb){ fb.style.display='flex'; fb.textContent = msg; } };
     if(typeof maplibregl === 'undefined'){
-      if(fb) fb.textContent = 'Mapa não carregou (CDN bloqueado/sem internet). Verifique a conexão e recarregue.';
-      setRouteStatus('Mapa indisponível (MapLibre não carregou).', false);
+      showFb('Mapa indispon?vel (sem internet/biblioteca). O GPS do aparelho continua funcionando: toque em "Minha localiza??o" para ver sua posi??o e velocidade.');
+      const last = getLastKnownLocation();
+      if(last && !routeOrigin) { routeOrigin = {lat:last.lat,lng:last.lng,label:last.label||'?ltima localiza??o salva'}; }
+      showOfflineRouteInfo(routeOrigin, routeDestination);
+      setRouteStatus(isOnline() ? 'Mapa indispon?vel (biblioteca n?o carregou).' : 'Modo GPS offline: sem mapa, mas coordenadas funcionam.', false);
+      // Mesmo sem mapa, tenta capturar GPS automaticamente
+      if(!gpsWatchId){
+        autoCenterOnUser().catch(()=>{});
+      }
       return;
+    }
+    if(!isOnline()){
+      // Try to load anyway if browser has cache; but prepare helpful fallback.
+      showFb('Sem internet: tentando carregar mapa em cache. Se n?o aparecer, use o GPS por coordenadas e o bot?o Abrir no Maps/Waze.');
     }
     try{
       map = new maplibregl.Map({
@@ -3189,9 +3417,18 @@ const initials = (name='') => {
   }
 
   let _radarReq = 0;
-  async function loadRadarCameras(){
+    async function loadRadarCameras(){
     if(!map || typeof fetch === 'undefined') return;
     const reqId = ++_radarReq;
+    const radarStatus = (msg, type) => {
+      const el = document.getElementById('routeRadarStatus');
+      if(el){ el.textContent = msg; el.style.color = type==='error' ? '#ff8e72' : (type==='ok' ? '#57e2ad' : '#9db0c2'); }
+      const pill = document.getElementById('routeRadarPill');
+      if(pill){
+        pill.textContent = msg.length > 28 ? (type==='loading' ? 'Carregando...' : msg) : msg;
+        pill.className = 'pill ' + (type==='ok' ? 'green' : type==='error' ? 'red' : type==='loading' ? 'blue' : 'gray');
+      }
+    };
     try{
       const b = map.getBounds();
       const south = b.getSouth(), west = b.getWest(), north = b.getNorth(), east = b.getEast();
@@ -3199,26 +3436,33 @@ const initials = (name='') => {
       const zoom = map.getZoom();
       if (!areaOk) {
         clearRadarMarkers(); renderRadarList([]);
-        setRouteStatus('Aproxime o mapa para ver radares (area muito grande).', null);
+        radarStatus('Aproxime o mapa', 'warn');
+        setRouteStatus('Aproxime o mapa para ver radares (?rea muito grande).', null);
         showToast('Aproxime o mapa para carregar radares.', 'warning');
         return;
       }
       if (zoom < 10) {
         clearRadarMarkers(); renderRadarList([]);
-        setRouteStatus('Dê mais zoom para carregar radares.', null);
-        showToast('Aproxime mais o mapa (zoom mínimo 10) para carregar radares.', 'warning');
+        radarStatus('D? mais zoom', 'warn');
+        setRouteStatus('D? mais zoom para carregar radares (m?nimo 10).', null);
+        showToast('Aproxime mais o mapa (zoom m?nimo 10) para carregar radares.', 'warning');
         return;
       }
-      setRouteStatus('Carregando radares...', null);
+      radarStatus('Carregando radares...', 'loading');
+      // N?o usar setRouteStatus global para n?o travar "Carregando radares..." no status principal
       const q = `[out:json][timeout:25];(node["highway"="speed_camera"](${south},${west},${north},${east});way["highway"="speed_camera"](${south},${west},${north},${east});node["enforcement"="maxspeed"](${south},${west},${north},${east});node["device"="speed_camera"](${south},${west},${north},${east}););out center 150;`;
       const endpoints = [
         'https://overpass-api.de/api/interpreter',
-        'https://overpass.kumi.systems/api/interpreter'
+        'https://overpass.kumi.systems/api/interpreter',
+        'https://overpass.private.coffee/api/interpreter'
       ];
       let data = null; let lastErr = null;
       for (const url of endpoints){
         try{
-          const res = await fetch(url, { method:'POST', body: q, headers:{'Content-Type':'text/plain;charset=UTF-8'} });
+          const controller = new AbortController();
+          const timer = setTimeout(()=>controller.abort(), 12000);
+          const res = await fetch(url, { method:'POST', body: q, headers:{'Content-Type':'text/plain;charset=UTF-8'}, signal: controller.signal });
+          clearTimeout(timer);
           if(!res.ok) throw new Error('HTTP '+res.status);
           data = await res.json();
           break;
@@ -3259,28 +3503,59 @@ const initials = (name='') => {
       items.sort((a,b)=> (a.distanceKm??999) - (b.distanceKm??999));
       renderRadarList(items);
       if(!items.length){
-        showToast('Nenhum radar cadastrado no OSM nesta area.', 'warning');
-        setRouteStatus('Sem radares OSM nesta area', null);
+        radarStatus('0 radares nesta ?rea', 'warn');
+        showToast('Nenhum radar cadastrado no OpenStreetMap nesta ?rea.', 'warning');
       } else {
-        showToast(`${items.length} radar(es) carregado(s).`);
-        setRouteStatus(`${items.length} radar(es) na area`, true);
+        radarStatus(`${items.length} radar(es)`, 'ok');
+        showToast(`${items.length} radar(es) carregado(s) no mapa.`, 'success');
+      }
+      // Atualiza status principal sem "carregando"
+      const gpsPill = document.getElementById('routeStatusPill');
+      if(gpsPill && /Carregando radares/i.test(gpsPill.textContent||'')){
+        setRouteStatus('GPS pronto', null);
       }
     }catch(err){
-      console.warn(err);
+      console.warn('Erro radares:', err);
       if(reqId === _radarReq){
         clearRadarMarkers();
         renderRadarList([]);
-        showToast('Nao foi possivel carregar radares (Overpass/OSM).', 'error');
-        setRouteStatus('Falha ao carregar radares', false);
+        const msg = (err && err.name === 'AbortError') ? 'Tempo esgotado ao consultar radares.' : 'N?o foi poss?vel carregar radares.';
+        radarStatus('Falha ao carregar', 'error');
+        const list = document.getElementById('routeRadarList');
+        if(list){
+          list.innerHTML = `<div class="hint" style="padding:8px 0;line-height:1.7;color:#ffcfbf">
+            <b>${escapeHtml(msg)}</b><br>
+            Verifique sua internet e toque em <b>Radares</b> para tentar de novo.
+            <div style="margin-top:8px"><button class="btn btn-ghost btn-sm" id="btnRetryRadar" style="min-height:40px">Tentar de novo</button></div>
+          </div>`;
+          const retry = document.getElementById('btnRetryRadar');
+          if(retry) retry.onclick = ()=>{ if(!radarLayerOn){ toggleRadar(); } else { loadRadarCameras(); } };
+        }
+        showToast(msg + ' Toque em "Radares" para tentar de novo.', 'error');
+        const gpsPill = document.getElementById('routeStatusPill');
+        if(gpsPill && /Carregando radares/i.test(gpsPill.textContent||'')){
+          setRouteStatus('GPS pronto', null);
+        }
       }
     }
   }
+
   function clearRadarMarkers(){ radarMarkers.forEach(m=>{try{m.remove();}catch(e){}}); radarMarkers=[]; }
   function toggleRadar(){
     radarLayerOn = !radarLayerOn;
     const btn = document.getElementById('btnMapRadar'); if(btn){ btn.classList.toggle('active', radarLayerOn); }
-    if(radarLayerOn){ showToast('Carregando radares (OSM)...'); loadRadarCameras(); }
-    else { clearRadarMarkers(); renderRadarList([]); showToast('Camada de radares desativada.'); }
+    if(radarLayerOn){
+      const st = document.getElementById('routeRadarStatus');
+      if(st){ st.textContent = 'Carregando radares...'; st.style.color = '#9fd7ff'; }
+      const pill = document.getElementById('routeRadarPill'); if(pill){ pill.textContent = 'Carregando...'; pill.className = 'pill blue'; }
+      showToast('Carregando radares (OpenStreetMap)...');
+      loadRadarCameras();
+    } else {
+      clearRadarMarkers(); renderRadarList([]);
+      const el = document.getElementById('routeRadarStatus'); if(el){ el.textContent = 'Radares desativados.'; el.style.color = '#9db0c2'; }
+      const pill = document.getElementById('routeRadarPill'); if(pill){ pill.textContent = 'Desativado'; pill.className = 'pill gray'; }
+      showToast('Camada de radares desativada.');
+    }
   }
 
   function fmtKmMeters(meters){ if(!Number.isFinite(meters)) return '-'; return (meters/1000).toFixed(1).replace('.',',') + ' km'; }
@@ -3317,9 +3592,9 @@ const initials = (name='') => {
   }
 
   function updateRouteKpis({distance, duration, coords, destinationLabel} = {}){
-    const dEl = document.getElementById('routeDistance'); if(dEl) dEl.textContent = fmtKmMeters(distance);
-    const tEl = document.getElementById('routeDuration'); if(tEl) tEl.textContent = fmtDurationSec(duration);
-    const cEl = document.getElementById('routeCurves'); if(cEl) cEl.textContent = (coords && coords.length) ? String(countRouteCurves(coords)) : '—';
+    const dEl = document.getElementById('routeDistance'); if(dEl) dEl.textContent = (distance==null && !coords) ? '-' : fmtKmMeters(distance);
+    const tEl = document.getElementById('routeDuration'); if(tEl) tEl.textContent = duration==null ? '-' : fmtDurationSec(duration);
+    const cEl = document.getElementById('routeCurves'); if(cEl) cEl.textContent = (coords && coords.length) ? String(countRouteCurves(coords)) : '-';
     const destEl = document.getElementById('routeDestinationLabel'); if(destEl) destEl.textContent = destinationLabel || 'Nenhum';
   }
 
@@ -3329,26 +3604,30 @@ const initials = (name='') => {
     const countEl = document.getElementById('routeRadarCount');
     const speedEl = document.getElementById('routeRadarSpeed');
     const arr = Array.isArray(items) ? items : [];
+    window.__lastRadarItems = arr;
     if(countEl) countEl.textContent = String(arr.length);
     const speeds = arr.map(x=>Number(x.maxspeed)).filter(n=>Number.isFinite(n));
-    if(speedEl) speedEl.textContent = speeds.length ? `${Math.round(speeds.reduce((a,b)=>a+b,0)/speeds.length)} km/h` : '—';
-    if(pill) pill.textContent = `${arr.length} encontrado${arr.length===1?'':'s'}`;
+    if(speedEl) speedEl.textContent = speeds.length ? `${Math.round(speeds.reduce((a,b)=>a+b,0)/speeds.length)} km/h` : '-';
+    if(pill) pill.textContent = arr.length ? `${arr.length} radar(es)` : (radarLayerOn ? '0 radar(es)' : 'Desativado');
     if(!list) return;
     if(!arr.length){
-      list.innerHTML = '<div class="hint" style="padding:8px 0">Nenhum radar/câmera encontrado na área visível.</div>';
+      list.innerHTML = '<div class="hint" style="padding:8px 0">Nenhum radar encontrado nesta área do mapa. Aproxime o mapa e toque em <b>Radares</b> para tentar de novo.</div>';
+      refreshIcons();
       return;
     }
-    list.innerHTML = arr.slice(0,8).map(it => `
+    list.innerHTML = arr.slice(0,12).map(it => `
       <div class="route-item">
         <div class="route-item-icon"><i data-lucide="shield-alert"></i></div>
         <div class="route-item-body">
           <div class="route-item-title">${escapeHtml(it.label || 'Radar/câmera')}</div>
-          <div class="route-item-sub">${escapeHtml(it.maxspeed ? `Limite: ${it.maxspeed} km/h` : 'Limite não informado no OSM')} ${it.distanceKm!=null ? `• ${it.distanceKm.toFixed(1).replace('.',',')} km` : ''}</div>
+          <div class="route-item-sub">${escapeHtml(it.maxspeed ? `Limite ${it.maxspeed} km/h` : 'Limite não informado no OSM')} • ${Number.isFinite(it.distanceKm) ? (it.distanceKm < 1 ? Math.round(it.distanceKm*1000)+' m' : it.distanceKm.toFixed(1)+' km') : ''} do centro do mapa</div>
         </div>
-        <span class="pill ${it.maxspeed ? 'amber':'gray'}">${escapeHtml(it.maxspeed ? it.maxspeed+' km/h':'OSM')}</span>
-      </div>`).join('');
+        <div class="route-item-meta">${it.maxspeed ? `${escapeHtml(String(it.maxspeed))} km/h` : '—'}</div>
+      </div>
+    `).join('');
     refreshIcons();
   }
+
   async function geocodeAddress(query){
     const q = (query||'').trim();
     if(!q) throw new Error('Endereço vazio.');
@@ -3359,21 +3638,375 @@ const initials = (name='') => {
     if(!data || !data.length) throw new Error('Endereço não encontrado. Tente incluir cidade/UF.');
     return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon), label: data[0].display_name };
   }
-  async function getCurrentPosition(){
+  function isOnline(){ return navigator.onLine !== false; }
+  function saveLastKnownLocation(pos){
+    if(!pos || !Number.isFinite(pos.lat) || !Number.isFinite(pos.lng)) return;
+    db.settings = db.settings || {};
+    db.settings.lastKnownLat = pos.lat;
+    db.settings.lastKnownLng = pos.lng;
+    db.settings.lastKnownAccuracy = pos.accuracy || null;
+    db.settings.lastKnownLabel = pos.label || '';
+    db.settings.lastKnownSource = pos.source || 'gps';
+    db.settings.lastKnownAt = new Date().toISOString();
+    saveDB();
+  }
+  function getLastKnownLocation(){
+    const lat = Number(db.settings?.lastKnownLat);
+    const lng = Number(db.settings?.lastKnownLng);
+    if(!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    return { lat, lng, accuracy: Number(db.settings?.lastKnownAccuracy)||null, label: db.settings?.lastKnownLabel||'Última localização salva', source: db.settings?.lastKnownSource||'saved', at: db.settings?.lastKnownAt||null };
+  }
+  function formatCoords(lat,lng,precision=6){ return `${Number(lat).toFixed(precision)}, ${Number(lng).toFixed(precision)}`; }
+  function haversineKm(a,b){
+    if(!a||!b||!Number.isFinite(a.lat)||!Number.isFinite(a.lng)||!Number.isFinite(b.lat)||!Number.isFinite(b.lng)) return null;
+    const R=6371; const toRad=x=>x*Math.PI/180;
+    const dLat=toRad(b.lat-a.lat), dLng=toRad(b.lng-a.lng);
+    const s1=Math.sin(dLat/2), s2=Math.sin(dLng/2);
+    const aa=s1*s1 + Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*s2*s2;
+    return 2*R*Math.atan2(Math.sqrt(aa), Math.sqrt(1-aa));
+  }
+  function bearingDeg(a,b){
+    if(!a||!b) return null;
+    const toRad=x=>x*Math.PI/180, toDeg=x=>x*180/Math.PI;
+    const dLng=toRad(b.lng-a.lng); const lat1=toRad(a.lat), lat2=toRad(b.lat);
+    const y=Math.sin(dLng)*Math.cos(lat2);
+    const x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLng);
+    return (toDeg(Math.atan2(y,x))+360)%360;
+  }
+  function parseLocationInput(raw){
+    const text = String(raw||'').trim();
+    if(!text) return null;
+    const geo = text.match(/geo:\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/i);
+    if(geo){ const lat=Number(geo[1]), lng=Number(geo[2]); if(Math.abs(lat)<=90 && Math.abs(lng)<=180) return {lat,lng,label:'Localiza??o compartilhada (geo)', source:'coords'}; }
+    const at = text.match(/@(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+    if(at){ const lat=Number(at[1]), lng=Number(at[2]); if(Math.abs(lat)<=90 && Math.abs(lng)<=180) return {lat,lng,label:'Localiza??o compartilhada (Maps)', source:'coords'}; }
+    const bang = text.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+    if(bang){ const lat=Number(bang[1]), lng=Number(bang[2]); if(Math.abs(lat)<=90 && Math.abs(lng)<=180) return {lat,lng,label:'Localiza??o compartilhada (Maps)', source:'coords'}; }
+    const q = text.match(/[?&](?:q|query|ll|center|destination|saddr|daddr)=(-?\d+(?:\.\d+)?)%2C\s*(-?\d+(?:\.\d+)?)/i) || text.match(/[?&](?:q|query|ll|center|destination|saddr|daddr)=(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/i);
+    if(q){ const lat=Number(q[1]), lng=Number(q[2]); if(Math.abs(lat)<=90 && Math.abs(lng)<=180) return {lat,lng,label:'Localiza??o compartilhada (link)', source:'coords'}; }
+    // Google Maps place links sometimes embed !2d<lng>!3d<lat> or just 3d/4d in different order
+    const bang2 = text.match(/!2d(-?\d+(?:\.\d+)?)!3d(-?\d+(?:\.\d+)?)/);
+    if(bang2){ const lng=Number(bang2[1]), lat=Number(bang2[2]); if(Math.abs(lat)<=90 && Math.abs(lng)<=180) return {lat,lng,label:'Localiza??o compartilhada (Maps)', source:'coords'}; }
+    const plain = text.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/);
+    if(plain){ const lat=Number(plain[1]), lng=Number(plain[2]); if(Math.abs(lat)<=90 && Math.abs(lng)<=180) return {lat,lng,label:'Coordenadas', source:'coords'}; }
+    const any = text.match(/(-?\d{1,2}\.\d{4,})\s*[, ]\s*(-?\d{1,3}\.\d{4,})/);
+    if(any){ const lat=Number(any[1]), lng=Number(any[2]); if(Math.abs(lat)<=90 && Math.abs(lng)<=180) return {lat,lng,label:'Localiza??o encontrada no texto', source:'coords'}; }
+    // URL without coords (short link) - keep as address/url for manual/online resolution
+    const urlMatch = text.match(/https?:\/\/\S+/i);
+    if(urlMatch) return { url:urlMatch[0], label:'Link de localiza??o', source:'url', address:urlMatch[0] };
+    // Fallback: treat as address text (can be geocoded online)
+    if(text.length >= 4) return { address:text, label:text.slice(0,60), source:'text' };
+    return null;
+  }
+  function showOfflineRouteInfo(origin, destination){
+    const box = document.getElementById('routeOfflineInfo');
+    if(!box) return;
+    const parts = [];
+    if(origin && Number.isFinite(origin.lat)) parts.push(`<b>Origem:</b> ${escapeHtml(origin.label||'Minha localização')} <span style="color:#8ea6ba">(${formatCoords(origin.lat,origin.lng,5)})</span>`);
+    if(destination && Number.isFinite(destination.lat)) parts.push(`<b>Destino:</b> ${escapeHtml(destination.label||'Destino')} <span style="color:#8ea6ba">(${formatCoords(destination.lat,destination.lng,5)})</span>`);
+    if(origin && destination && Number.isFinite(origin.lat) && Number.isFinite(destination.lat)){
+      const km = haversineKm(origin,destination);
+      const br = bearingDeg(origin,destination);
+      if(km!=null) parts.push(`<b>Distância em linha reta:</b> ${km < 1 ? Math.round(km*1000)+' m' : km.toFixed(km<10?2:1)+' km'}`);
+      if(br!=null) parts.push(`<b>Direção aproximada:</b> ${Math.round(br)}°`);
+      parts.push(`<span style="color:#fbbf24">Sem internet/rota por ruas: use "Abrir no Maps/Waze" para navegação.</span>`);
+    }
+    const last = getLastKnownLocation();
+    if(!origin && last) parts.push(`<b>Última localização salva:</b> ${escapeHtml(last.label||'GPS')} (${formatCoords(last.lat,last.lng,5)})`);
+    if(!parts.length){ box.style.display='none'; box.innerHTML=''; return; }
+    box.style.display='block';
+    box.innerHTML = parts.map(p=>`<div style="margin:4px 0">${p}</div>`).join('');
+  }
+  async function copyCurrentCoords(){
+    const pos = (routeOrigin && Number.isFinite(routeOrigin.lat)) ? routeOrigin : getLastKnownLocation();
+    if(!pos){ showToast('Nenhuma localiza??o GPS dispon?vel ainda.', 'error'); return; }
+    const text = formatCoords(pos.lat,pos.lng,6);
+    try{ await navigator.clipboard.writeText(text); showToast('Coordenadas copiadas: ' + text, 'success'); }
+    catch(e){ try { prompt('Copie as coordenadas:', text); } catch(_){} }
+  }
+  function saveCurrentLocationAsFavorite(){
+    const pos = (routeOrigin && Number.isFinite(routeOrigin.lat)) ? routeOrigin : getLastKnownLocation();
+    if(!pos){ showToast('Nenhuma localização GPS disponível ainda.', 'error'); return; }
+    const label = prompt('Nome para salvar este local:', pos.label || 'Minha localização');
+    if(label===null) return;
+    db.settings = db.settings || {};
+    db.settings.savedPlaces = Array.isArray(db.settings.savedPlaces) ? db.settings.savedPlaces : [];
+    db.settings.savedPlaces.unshift({ id: uid(), label: (label||'Local salvo').trim(), lat: pos.lat, lng: pos.lng, at: new Date().toISOString() });
+    db.settings.savedPlaces = db.settings.savedPlaces.slice(0,20);
+    saveDB();
+    syncRouteUI();
+    showToast('Local salvo com GPS.', 'success');
+  }
+  function applyLocationToRoute(loc, asOrigin=false){
+    if(!loc || !Number.isFinite(loc.lat) || !Number.isFinite(loc.lng)) return false;
+    const point = { lat: Number(loc.lat), lng: Number(loc.lng), label: loc.label || formatCoords(loc.lat, loc.lng, 5) };
+    if(asOrigin){
+      routeOrigin = point;
+      const o = document.getElementById('routeOrigin'); if(o) o.value = point.label;
+      showToast('Origem definida pelo GPS.', 'success');
+    } else {
+      routeDestination = point;
+      const m = document.getElementById('routeDestinationManual'); if(m) m.value = formatCoords(point.lat, point.lng, 6);
+      const lbl = document.getElementById('routeDestinationLabel'); if(lbl) lbl.textContent = point.label;
+      showToast('Destino definido pela localiza??o.', 'success');
+    }
+    try{
+      ensureMap();
+      clearMapOverlays();
+      if(routeOrigin && Number.isFinite(routeOrigin.lat)) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label || 'Origem', '#57e2ad');
+      if(routeDestination && Number.isFinite(routeDestination.lat)) addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff');
+      if(map){
+        const pts = [routeOrigin, routeDestination].filter(p=>p && Number.isFinite(p.lat));
+        if(pts.length >= 2) fitMapToPoints(pts);
+        else map.easeTo({center:[point.lng,point.lat], zoom: 16});
+      }
+    }catch(e){}
+    showOfflineRouteInfo(routeOrigin, routeDestination);
+    return true;
+  }
+  window.handleIncomingLocation = function(payloadJson){
+    try{
+      const payload = typeof payloadJson === 'string' ? JSON.parse(payloadJson) : (payloadJson || {});
+      const raw = payload.raw || payload.url || payload.text || (payload.lat!=null && payload.lng!=null ? `${payload.lat},${payload.lng}` : '') || '';
+      const parsed = (Number.isFinite(Number(payload.lat)) && Number.isFinite(Number(payload.lng)))
+        ? {lat:Number(payload.lat), lng:Number(payload.lng), label: payload.label || payload.address || 'Local compartilhado', source:'deeplink'}
+        : parseLocationInput(raw);
+      if(!parsed){ showToast('Não foi possível ler a localização recebida.', 'error'); return; }
+      showScreen('route');
+      setTimeout(()=>{
+        if(Number.isFinite(parsed.lat) && Number.isFinite(parsed.lng)){
+          applyLocationToRoute({lat:parsed.lat,lng:parsed.lng,label:parsed.label||'Local compartilhado'}, false);
+          setRouteStatus('Localização recebida. Toque em Calcular rota.', true);
+          if(routeOrigin && Number.isFinite(routeOrigin.lat)) showOfflineRouteInfo(routeOrigin, {lat:parsed.lat,lng:parsed.lng,label:parsed.label});
+        } else if(parsed.address || parsed.url){
+          const m = document.getElementById('routeDestinationManual'); if(m) m.value = parsed.address || parsed.url || '';
+          setRouteStatus('Link/texto recebido. Confirme o destino e calcule a rota.', null);
+          showToast('Local recebido. Se tiver internet, calcule a rota; se não, cole as coordenadas.', 'warning');
+        }
+      }, 150);
+    }catch(e){ console.error('handleIncomingLocation', e); }
+  };
+
+    async function getCurrentPosition(){
     return new Promise((resolve, reject) => {
-      if(!navigator.geolocation){ reject(new Error('Geolocalização não suportada neste navegador.')); return; }
+      if(!navigator.geolocation){ reject(new Error('Geolocaliza??o n?o suportada neste aparelho/navegador.')); return; }
       navigator.geolocation.getCurrentPosition(
-        pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy, source:'gps' }),
+        pos => {
+          const out = normalizeGpsPosition(pos);
+          saveLastKnownLocation(out);
+          resolve(out);
+        },
         err => {
-          const msg = err.code === 1 ? 'Permissão de localização negada.' : err.code === 2 ? 'Localização indisponível.' : 'Tempo esgotado ao obter localização.';
+          const msg = err.code === 1 ? 'Permiss?o de localiza??o negada.' : err.code === 2 ? 'Localiza??o indispon?vel (ative o GPS).' : 'Tempo esgotado ao obter localiza??o.';
           const e = new Error(msg); e.code = err.code; reject(e);
         },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 120000 }
       );
     });
   }
 
-  async function getApproxLocationByIP(){
+  function normalizeGpsPosition(pos){
+    const c = pos && pos.coords ? pos.coords : pos || {};
+    const lat = Number(c.latitude ?? c.lat);
+    const lng = Number(c.longitude ?? c.lng);
+    const speedMs = Number(c.speed);
+    const heading = Number(c.heading);
+    const accuracy = Number(c.accuracy);
+    return {
+      lat, lng,
+      accuracy: Number.isFinite(accuracy) ? accuracy : null,
+      speedMs: Number.isFinite(speedMs) && speedMs >= 0 ? speedMs : null,
+      heading: Number.isFinite(heading) ? heading : null,
+      source:'gps',
+      label:'Minha localiza??o (GPS)',
+      timestamp: pos && pos.timestamp ? pos.timestamp : Date.now()
+    };
+  }
+
+  function speedKmhFromPosition(pos){
+    if(!pos) return null;
+    if(Number.isFinite(pos.speedMs)) return Math.max(0, pos.speedMs * 3.6);
+    // Fallback: estimate from last position
+    if(lastGpsPosition && Number.isFinite(lastGpsPosition.lat) && Number.isFinite(pos.lat) && lastGpsPosition.timestamp && pos.timestamp){
+      const dt = (pos.timestamp - lastGpsPosition.timestamp) / 1000;
+      if(dt > 0.5 && dt < 20){
+        const meters = haversineKm(lastGpsPosition, pos) * 1000;
+        const kmh = (meters / dt) * 3.6;
+        if(Number.isFinite(kmh) && kmh >= 0 && kmh < 250) return kmh;
+      }
+    }
+    return null;
+  }
+
+  function setSpeedDisplay(kmh){
+    const val = document.getElementById('speedValue');
+    const badge = document.getElementById('speedBadge');
+    if(!val || !badge) return;
+    if(!Number.isFinite(kmh)){
+      val.textContent = '0';
+      badge.title = 'Velocidade indispon?vel (em movimento o GPS informa a velocidade)';
+      badge.classList.remove('over');
+      return;
+    }
+    const shown = Math.round(kmh);
+    val.textContent = String(shown);
+    badge.title = `Velocidade atual: ${shown} km/h`;
+    badge.classList.toggle('over', shown >= 120);
+  }
+
+  function updateUserLocationOnMap(pos, opts={}){
+    if(!pos || !Number.isFinite(pos.lat) || !Number.isFinite(pos.lng)) return;
+    const latlng = [pos.lng, pos.lat];
+    if(map && typeof maplibregl !== 'undefined'){
+      if(!userLocationMarker){
+        const el = document.createElement('div');
+        el.style.cssText = 'width:20px;height:20px;border-radius:50%;background:#39b8ff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(57,184,255,.18),0 2px 10px rgba(0,0,0,.45);';
+        userLocationMarker = new maplibregl.Marker({element:el, anchor:'center'}).setLngLat(latlng).addTo(map);
+      } else {
+        try{ userLocationMarker.setLngLat(latlng); }catch(e){}
+      }
+      const acc = Number(pos.accuracy);
+      if(Number.isFinite(acc) && acc > 0 && acc < 2000){
+        const srcId = 'user-accuracy';
+        const circle = makeCircleGeoJSON(pos.lat, pos.lng, acc);
+        try{
+          if(map.getSource(srcId)){
+            map.getSource(srcId).setData(circle);
+          } else {
+            map.addSource(srcId, { type:'geojson', data: circle });
+            map.addLayer({
+              id:'user-accuracy-fill', type:'fill', source:srcId,
+              paint:{ 'fill-color':'#39b8ff', 'fill-opacity':0.10 }
+            });
+            map.addLayer({
+              id:'user-accuracy-line', type:'line', source:srcId,
+              paint:{ 'line-color':'#39b8ff', 'line-opacity':0.35, 'line-width':1.5 }
+            });
+          }
+        }catch(e){}
+      }
+      if(opts.follow){
+        try{
+          map.easeTo({ center: latlng, zoom: Math.max(map.getZoom() || 15, 15), duration: 700 });
+        }catch(e){}
+      }
+    }
+  }
+
+  function makeCircleGeoJSON(lat, lng, radiusMeters, points=48){
+    const coords = [];
+    const R = 6378137;
+    const toRad = v => v * Math.PI / 180;
+    const toDeg = v => v * 180 / Math.PI;
+    const latRad = toRad(lat);
+    const lngRad = toRad(lng);
+    const d = radiusMeters / R;
+    for(let i=0;i<=points;i++){
+      const brng = (i / points) * Math.PI * 2;
+      const lat2 = Math.asin(Math.sin(latRad)*Math.cos(d) + Math.cos(latRad)*Math.sin(d)*Math.cos(brng));
+      const lng2 = lngRad + Math.atan2(Math.sin(brng)*Math.sin(d)*Math.cos(latRad), Math.cos(d)-Math.sin(latRad)*Math.sin(lat2));
+      coords.push([toDeg(lng2), toDeg(lat2)]);
+    }
+    return { type:'Feature', geometry:{ type:'Polygon', coordinates:[coords] } };
+  }
+
+  function handleLiveGpsPosition(posRaw){
+    const pos = normalizeGpsPosition(posRaw);
+    if(!Number.isFinite(pos.lat) || !Number.isFinite(pos.lng)) return;
+    const kmh = speedKmhFromPosition(pos);
+    pos.speedKmh = kmh;
+    lastGpsPosition = pos;
+    routeOrigin = { lat: pos.lat, lng: pos.lng, label: pos.label, accuracy: pos.accuracy, speedKmh: kmh };
+
+    // Save occasionally
+    const now = Date.now();
+    if(!lastGpsSaveAt || (now - lastGpsSaveAt) > 10000){
+      saveLastKnownLocation(pos);
+      lastGpsSaveAt = now;
+    }
+
+    const originInput = document.getElementById('routeOrigin');
+    if(originInput && (!originInput.value || /minha localiza|localiza..o atual|?ltima localiza??o/i.test(originInput.value))){
+      originInput.value = 'Minha localiza??o atual';
+    }
+
+    setSpeedDisplay(kmh);
+    updateUserLocationOnMap(pos, { follow: gpsFollowMode });
+    showOfflineRouteInfo(routeOrigin, routeDestination);
+
+    const accTxt = Number.isFinite(pos.accuracy) ? ` ? precis?o ${Math.round(pos.accuracy)} m` : '';
+    const speedTxt = Number.isFinite(kmh) ? ` ? ${Math.round(kmh)} km/h` : '';
+    const pill = document.getElementById('routeStatusPill');
+    if(pill && !/Carregando radares/i.test(pill.textContent || '')){
+      setRouteStatus(`<span class="gps-live-dot"></span>GPS ao vivo${speedTxt}${accTxt}`, true);
+    }
+
+    // radar proximity alert (simple)
+    maybeAlertNearRadar(pos);
+  }
+
+  function startGpsWatch(forceCenter=false){
+    if(!navigator.geolocation){
+      showToast('Geolocaliza??o n?o suportada neste aparelho.', 'error');
+      return false;
+    }
+    gpsFollowMode = true;
+    const btn = document.getElementById('btnUseGpsTop');
+    if(btn) btn.classList.add('active');
+    if(forceCenter && lastGpsPosition && Number.isFinite(lastGpsPosition.lat)){
+      updateUserLocationOnMap(lastGpsPosition, {follow:true});
+    }
+    if(gpsWatchId != null) return true;
+    try{
+      gpsWatchId = navigator.geolocation.watchPosition(
+        (pos)=>{ handleLiveGpsPosition(pos); },
+        (err)=>{
+          console.warn('watchPosition erro', err);
+          const msg = err.code === 1 ? 'Permiss?o de localiza??o negada.' : err.code === 2 ? 'Localiza??o indispon?vel (ative o GPS).' : 'Tempo esgotado ao obter localiza??o.';
+          showToast(msg, 'error');
+          const pill = document.getElementById('routeStatusPill');
+          if(pill && !/Carregando radares/i.test(pill.textContent || '')) setRouteStatus('Sem sinal de GPS. Voc? pode colar coordenadas.', false);
+        },
+        { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
+      );
+      showToast('GPS ao vivo ligado. O mapa vai acompanhar sua posi??o.', 'success');
+      return true;
+    }catch(e){
+      console.warn(e);
+      return false;
+    }
+  }
+
+  function stopGpsWatch(){
+    if(gpsWatchId != null && navigator.geolocation){
+      try{ navigator.geolocation.clearWatch(gpsWatchId); }catch(e){}
+    }
+    gpsWatchId = null;
+    gpsFollowMode = false;
+    const btn = document.getElementById('btnUseGpsTop');
+    if(btn) btn.classList.remove('active');
+  }
+
+  function maybeAlertNearRadar(pos){
+    if(!radarLayerOn || !Array.isArray(radarMarkers) || !radarMarkers.length) return;
+    const now = Date.now();
+    if(now - lastRadarAlertAt < 25000) return; // avoid spam
+    // use cached radar items from last render if available
+    const items = window.__lastRadarItems || [];
+    for(const it of items){
+      if(!Number.isFinite(it.lat) || !Number.isFinite(it.lng)) continue;
+      const d = haversineKm(pos, it) * 1000;
+      if(d <= 350){
+        lastRadarAlertAt = now;
+        const limit = it.maxspeed ? `Limite ${it.maxspeed} km/h.` : 'Limite n?o informado.';
+        showToast(`?? Radar ? frente (${Math.round(d)} m). ${limit}`, 'warning');
+        try { navigator.vibrate && navigator.vibrate([120,60,120]); } catch(e){}
+        break;
+      }
+    }
+  }
+
+async function getApproxLocationByIP(){
     // Fallback when GPS is denied/unavailable (approximate city-level)
     const endpoints = [
       'https://ipwho.is/',
@@ -3403,72 +4036,144 @@ const initials = (name='') => {
     try{
       return await getCurrentPosition();
     }catch(err){
-      return await getApproxLocationByIP();
+      // Offline-first: never block on IP lookup when offline; use last saved GPS.
+      if(!isOnline()){
+        const last = getLastKnownLocation();
+        if(last) return { ...last, source: last.source || 'saved', label: (last.label || 'Última localização salva') + ' (sem internet)' };
+        throw err;
+      }
+      try { return await getApproxLocationByIP(); } catch(e) {
+        const last = getLastKnownLocation();
+        if(last) return { ...last, source: last.source || 'saved', label: last.label || 'Última localização salva' };
+        throw err;
+      }
     }
   }
 
-  async function autoCenterOnUser(){
+    async function autoCenterOnUser(){
     try{
       const pos = await getBestLocation();
-      if(!map || !Number.isFinite(pos.lat)) return;
-      const isIp = pos.source === 'ip' || pos.source === 'default';
-      routeOrigin = { lat: pos.lat, lng: pos.lng, label: isIp ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização' };
+      if(!Number.isFinite(pos.lat)) return;
+      const isIp = pos.source === 'ip' || pos.source === 'default' || pos.source === 'saved';
+      routeOrigin = { lat: pos.lat, lng: pos.lng, label: isIp ? (pos.label || 'Localiza??o aproximada') : (pos.label || 'Minha localiza??o') };
       const originInput = document.getElementById('routeOrigin');
-      if(originInput && !originInput.value) originInput.value = isIp ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização atual';
-      addMarker(pos.lat, pos.lng, isIp ? 'Localização aproximada (IP)' : 'Minha localização', '#57e2ad');
-      map.easeTo({ center:[pos.lng, pos.lat], zoom: isIp ? 12 : 15 });
-      setRouteStatus(isIp ? 'Localização aproximada por IP' : 'GPS pronto', true);
-    }catch(e){
-      // try IP directly
-      try{
-        const pos = await getApproxLocationByIP();
-        if(map && pos && Number.isFinite(pos.lat)){
-          const isIp = pos.source !== 'gps';
-          routeOrigin = { lat: pos.lat, lng: pos.lng, label: pos.label || 'Localização aproximada (IP)' };
-          addMarker(pos.lat, pos.lng, routeOrigin.label, '#57e2ad');
-          map.easeTo({ center:[pos.lng,pos.lat], zoom: 12 });
-          setRouteStatus('Localização aproximada por IP', true);
-          return;
+      if(originInput && !originInput.value) originInput.value = isIp ? (pos.label || 'Localiza??o aproximada') : 'Minha localiza??o atual';
+      if(map){
+        try{ updateUserLocationOnMap(pos, {follow: !(routeDestination && Number.isFinite(routeDestination.lat))}); }catch(e){}
+        if(routeDestination && Number.isFinite(routeDestination.lat)){
+          addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff');
+          fitMapToPoints([routeOrigin, routeDestination]);
+        } else {
+          map.easeTo({ center:[pos.lng, pos.lat], zoom: isIp ? 12 : 15 });
         }
-      }catch(_){}
-      setRouteStatus('Mapa pronto (sem GPS)', null);
+      }
+      saveLastKnownLocation(routeOrigin);
+      showOfflineRouteInfo(routeOrigin, routeDestination);
+      if(!isIp){
+        startGpsWatch(true);
+        setRouteStatus('<span class="gps-live-dot"></span>GPS ao vivo ligado', true);
+      } else {
+        setRouteStatus(isIp ? (pos.source === 'saved' ? 'Usando ?ltima localiza??o salva' : 'Localiza??o aproximada por IP') : 'GPS pronto', isIp ? null : true);
+      }
+    }catch(e){
+      // try IP only when online
+      if(isOnline()){
+        try{
+          const pos = await getApproxLocationByIP();
+          if(pos && Number.isFinite(pos.lat)){
+            routeOrigin = { lat: pos.lat, lng: pos.lng, label: pos.label || 'Localiza??o aproximada (IP)' };
+            if(map){ updateUserLocationOnMap(pos, {follow:true}); map.easeTo({ center:[pos.lng,pos.lat], zoom: 12 }); }
+            saveLastKnownLocation(routeOrigin);
+            showOfflineRouteInfo(routeOrigin, routeDestination);
+            setRouteStatus('Localiza??o aproximada por IP', null);
+            return;
+          }
+        }catch(_){}
+      }
+      const last = getLastKnownLocation();
+      if(last){
+        routeOrigin = {lat:last.lat,lng:last.lng,label:last.label||'?ltima localiza??o salva'};
+        if(map){ updateUserLocationOnMap(last, {follow:true}); map.easeTo({center:[last.lng,last.lat], zoom: 14}); }
+        showOfflineRouteInfo(routeOrigin, routeDestination);
+        setRouteStatus('Usando ?ltima localiza??o salva (sem GPS/internet).', null);
+      } else {
+        showOfflineRouteInfo(routeOrigin, routeDestination);
+        setRouteStatus(isOnline() ? 'Mapa pronto (sem GPS)' : 'Sem internet/GPS: informe coordenadas ou link.', false);
+      }
     }
   }
+
 
   function setRouteStatus(text, ok=null){
     const pill = document.getElementById('routeStatusPill');
-    if(pill){ pill.textContent = text; pill.className = 'pill ' + (ok===true?'green':ok===false?'red':'blue'); }
+    if(pill){
+      if(String(text).includes('<')) pill.innerHTML = text; else pill.textContent = text;
+      pill.className = 'pill ' + (ok===true?'green':ok===false?'red':'blue');
+    }
   }
 
   function syncRouteUI(){
     const sel = document.getElementById('routeDestinationSelect');
-    if(sel && sel.options.length <= 1){
+    if(sel){
+      const prev = sel.value;
       const opts = ['<option value="">Selecionar destino...</option>'];
-      db.clients.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR')).forEach(c=>{
-        const addr = [c.address,c.city].filter(Boolean).join(', ');
-        opts.push(`<option value="client:${c.id}">${escapeHtml(c.name)}${addr ? ' — ' + escapeHtml(addr) : ''}${hasCoords(c) ? ' • GPS' : ''}</option>`);
-      });
-      const upcoming = sortByDateAsc(db.agenda.filter(a=>a.status!=='Concluído')).slice(0,10);
-      upcoming.forEach(a=>{
-        const c = getClient(a.clientId);
-        const label = a.title || a.type || 'Compromisso';
-        const addr = a.location || [c?.address,c?.city].filter(Boolean).join(', ');
-        if(addr || c){
-          opts.push(`<option value="agenda:${a.id}">${escapeHtml(fmtDate(a.date))} ${escapeHtml(a.time||'')} - ${escapeHtml(label)}${addr?' — '+escapeHtml(addr):''}</option>`);
-        }
-      });
+      const saved = Array.isArray(db.settings?.savedPlaces) ? db.settings.savedPlaces : [];
+      if(saved.length){
+        opts.push('<optgroup label="Locais salvos (GPS offline)">');
+        saved.forEach(p=>{
+          opts.push(`<option value="saved:${p.id}">${escapeHtml(p.label||'Local salvo')} - ${escapeHtml(formatCoords(p.lat,p.lng,4))}</option>`);
+        });
+        opts.push('</optgroup>');
+      }
+      const clients = db.clients.slice().sort((a,b)=>(a.name||'').localeCompare(b.name||'','pt-BR'));
+      if(clients.length){
+        opts.push('<optgroup label="Clientes">');
+        clients.forEach(c=>{
+          const addr = [c.address,c.city].filter(Boolean).join(', ');
+          opts.push(`<option value="client:${c.id}">${escapeHtml(c.name)}${addr ? ' - ' + escapeHtml(addr) : ''}${hasCoords(c) ? ' (GPS)' : ''}</option>`);
+        });
+        opts.push('</optgroup>');
+      }
+      const upcoming = sortByDateAsc(db.agenda.filter(a=>a.status!=='Concluido' && a.status!=='Conclu?do')).slice(0,10);
+      if(upcoming.length){
+        opts.push('<optgroup label="Agenda / Servicos">');
+        upcoming.forEach(a=>{
+          const c = getClient(a.clientId);
+          const label = a.title || a.type || 'Compromisso';
+          const addr = a.location || [c?.address,c?.city].filter(Boolean).join(', ');
+          if(addr || c || hasCoords(c)){
+            opts.push(`<option value="agenda:${a.id}">${escapeHtml(fmtDate(a.date))} ${escapeHtml(a.time||'')} - ${escapeHtml(label)}${addr?' - '+escapeHtml(addr):''}</option>`);
+          }
+        });
+        opts.push('</optgroup>');
+      }
       sel.innerHTML = opts.join('');
+      if(prev && [...sel.options].some(o=>o.value===prev)) sel.value = prev;
     }
     const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
     const originInput = document.getElementById('routeOrigin');
     if(originInput && !originInput.value) originInput.value = base || '';
+    const hint = document.getElementById('routeMapHint');
+    if(hint){
+      const last = getLastKnownLocation();
+      const online = isOnline();
+      hint.innerHTML = online
+        ? `Mapa online ativo. ${last ? `Ultima localizacao salva: <b>${escapeHtml(formatCoords(last.lat,last.lng,5))}</b>.` : ''} Cole coordenadas ou link do WhatsApp.`
+        : `<b>Modo offline:</b> GPS do aparelho funciona sem internet. Cole coordenadas (lat,lng) ou use local salvo. Mapa/rota por ruas precisa de internet.`;
+    }
   }
 
   function getSelectedRouteDestination(){
     const sel = document.getElementById('routeDestinationSelect');
     const manual = document.getElementById('routeDestinationManual');
     const manualVal = manual ? manual.value.trim() : '';
-    if(manualVal) return { type:'manual', value: manualVal, label: manualVal, address: manualVal };
+    if(manualVal) {
+      const parsed = parseLocationInput(manualVal);
+      if(parsed && Number.isFinite(parsed.lat) && Number.isFinite(parsed.lng)){
+        return { type:'coords', value: manualVal, label: parsed.label || manualVal, address: manualVal, lat: parsed.lat, lng: parsed.lng };
+      }
+      return { type:'manual', value: manualVal, label: manualVal, address: manualVal, url: parsed?.url };
+    }
     const v = sel ? sel.value : '';
     if(!v) return null;
     const [kind,id] = v.split(':');
@@ -3485,6 +4190,10 @@ const initials = (name='') => {
       const label = a.location || [c?.address,c?.city].filter(Boolean).join(', ') || a.title || '';
       return { type:'agenda', agenda:a, client:c, label, address: label, lat: (c && hasCoords(c))?Number(c.lat):null, lng: (c && hasCoords(c))?Number(c.lng):null };
     }
+    if(kind==='saved'){
+      const p = (db.settings?.savedPlaces||[]).find(x=>x.id===id);
+      if(p) return { type:'saved', label: p.label || 'Local salvo', address: `${p.lat},${p.lng}`, lat: Number(p.lat), lng: Number(p.lng) };
+    }
     return null;
   }
 
@@ -3494,34 +4203,70 @@ const initials = (name='') => {
       const originInput = document.getElementById('routeOrigin');
       const originText = originInput ? originInput.value.trim() : '';
       const dest = getSelectedRouteDestination();
-      if(!dest){ showToast('Selecione um destino ou digite um endereço.', 'error'); return; }
+      if(!dest){ showToast('Selecione um destino ou digite um endereço/coordenadas.', 'error'); return; }
       setRouteStatus('Calculando rota...');
       const btn = document.getElementById('btnCalcRoute'); if(btn) btn.disabled = true;
 
       let origin = null;
+      const originParsed = parseLocationInput(originText);
       if(routeOrigin && Number.isFinite(routeOrigin.lat) && (!originText || /minha localiza/i.test(originText))){
         origin = routeOrigin;
+      } else if(originParsed && Number.isFinite(originParsed.lat)){
+        origin = {lat:originParsed.lat, lng:originParsed.lng, label: originParsed.label || originText};
+        routeOrigin = origin;
+        saveLastKnownLocation(origin);
       } else if(originText){
         if(/minha localiza/i.test(originText) && routeOrigin && Number.isFinite(routeOrigin.lat)) origin = routeOrigin;
-        else { const g = await geocodeAddress(originText); origin = {lat:g.lat,lng:g.lng,label:originText}; routeOrigin = origin; }
+        else {
+          if(!isOnline()) throw new Error('Sem internet: informe a origem como coordenadas (lat,lng) ou use GPS.');
+          const g = await geocodeAddress(originText); origin = {lat:g.lat,lng:g.lng,label:originText}; routeOrigin = origin;
+        }
       } else {
-        const pos = await getCurrentPosition();
-        origin = {lat:pos.lat,lng:pos.lng,label:'Minha localização atual'};
+        const pos = await getBestLocation();
+        origin = {lat:pos.lat,lng:pos.lng,label:pos.label || 'Minha localização atual'};
         routeOrigin = origin;
-        if(originInput) originInput.value = 'Minha localização atual';
+        if(originInput) originInput.value = (pos.source==='ip' || pos.source==='saved') ? (pos.label || 'Minha localização') : 'Minha localização atual';
       }
 
       let destination = null;
       if(dest.lat != null && dest.lng != null){
-        destination = {lat:dest.lat, lng:dest.lng, label: dest.label || dest.address};
+        destination = {lat:Number(dest.lat), lng:Number(dest.lng), label: dest.label || dest.address};
       } else {
-        const g = await geocodeAddress(dest.address || dest.value || dest.label);
-        destination = {lat:g.lat,lng:g.lng,label:dest.label || dest.address || dest.value};
-        if(dest.type==='client' && dest.client && confirm('Salvar coordenadas encontradas no cadastro deste cliente?')){
-          dest.client.lat = g.lat; dest.client.lng = g.lng; saveDB();
+        const rawDest = dest.address || dest.value || dest.label || '';
+        const parsedDest = parseLocationInput(rawDest);
+        if(parsedDest && Number.isFinite(parsedDest.lat)){
+          destination = {lat:parsedDest.lat, lng:parsedDest.lng, label: parsedDest.label || dest.label || rawDest};
+        } else {
+          if(!isOnline()) throw new Error('Sem internet: use coordenadas/link do Google Maps (lat,lng) ou um cliente com GPS salvo.');
+          const g = await geocodeAddress(rawDest);
+          destination = {lat:g.lat,lng:g.lng,label:dest.label || rawDest};
+          if(dest.type==='client' && dest.client && confirm('Salvar coordenadas encontradas no cadastro deste cliente?')){
+            dest.client.lat = g.lat; dest.client.lng = g.lng; saveDB();
+          }
         }
       }
       routeDestination = destination;
+      saveLastKnownLocation(origin);
+
+      if(!isOnline()){
+        // Offline mode: no OSRM/tiles routing. Show markers + straight-line distance.
+        try{ clearMapOverlays(); }catch(e){}
+        try{ addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label||'Origem'), '#57e2ad'); }catch(e){}
+        try{ addMarker(destination.lat, destination.lng, 'Destino: ' + (destination.label||'Destino'), '#39b8ff'); }catch(e){}
+        try{ fitMapToPoints([origin,destination]); }catch(e){}
+        const km = haversineKm(origin,destination);
+        const distMeters = km!=null ? km*1000 : null;
+        lastRouteData = { origin, destination, distance: distMeters, duration: null, coords: [[origin.lng,origin.lat],[destination.lng,destination.lat]], offline:true };
+        const distEl = document.getElementById('routeDistance');
+        const durEl = document.getElementById('routeDuration');
+        if(distEl) distEl.textContent = km!=null ? (km < 1 ? Math.round(km*1000)+' m' : km.toFixed(km<10?2:1)+' km') : '-';
+        if(durEl) durEl.textContent = 'Sem internet';
+        const dLbl = document.getElementById('routeDestinationLabel'); if(dLbl) dLbl.textContent = destination.label || 'Destino';
+        showOfflineRouteInfo(origin, destination);
+        setRouteStatus('GPS offline: distância em linha reta (sem rota por ruas).', true);
+        renderRouteStops();
+        return;
+      }
 
       const url = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${destination.lng},${destination.lat}?overview=full&geometries=geojson`;
       const res = await fetch(url);
@@ -3534,19 +4279,25 @@ const initials = (name='') => {
       addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label||'Origem'), '#57e2ad');
       addMarker(destination.lat, destination.lng, 'Destino: ' + (destination.label||'Destino'), '#39b8ff');
       setRouteLine(coords);
-      const b = new maplibregl.LngLatBounds();
-      coords.forEach(c => b.extend(c));
-      map.fitBounds(b, { padding: 60, maxZoom: 17, pitch: map3D ? 55 : 0 });
+      try {
+        const b = new maplibregl.LngLatBounds();
+        coords.forEach(c => b.extend(c));
+        map.fitBounds(b, { padding: 60, maxZoom: 17, pitch: map3D ? 55 : 0 });
+      } catch(e){ fitMapToPoints([origin,destination]); }
 
       lastRouteData = { origin, destination, distance: route.distance, duration: route.duration, coords };
+      try{ db._cache = db._cache || {}; db._cache.lastRoute = { ...lastRouteData, ts: new Date().toISOString() }; saveDB(); }catch(e){}
       const distEl = document.getElementById('routeDistance');
       const durEl = document.getElementById('routeDuration');
       if(distEl) distEl.textContent = fmtKmMeters(route.distance);
       if(durEl) durEl.textContent = fmtDurationSec(route.duration);
+      const dLbl = document.getElementById('routeDestinationLabel'); if(dLbl) dLbl.textContent = destination.label || 'Destino';
+      showOfflineRouteInfo(origin, destination);
       setRouteStatus(`Rota: ${fmtKmMeters(route.distance)} • ${fmtDurationSec(route.duration)}`, true);
       renderRouteStops();
     }catch(err){
       console.error(err);
+      showOfflineRouteInfo(routeOrigin, routeDestination);
       setRouteStatus(err.message || 'Erro ao calcular rota.', false);
       showToast(err.message || 'Erro ao calcular rota.', 'error');
     }finally{
@@ -3562,6 +4313,8 @@ const initials = (name='') => {
     const t = document.getElementById('routeDuration'); if(t) t.textContent='-';
     const sel = document.getElementById('routeDestinationSelect'); if(sel) sel.value='';
     const man = document.getElementById('routeDestinationManual'); if(man) man.value='';
+    const box = document.getElementById('routeOfflineInfo'); if(box){ box.style.display='none'; box.innerHTML=''; }
+    const lbl = document.getElementById('routeDestinationLabel'); if(lbl) lbl.textContent='Nenhum';
     setRouteStatus('GPS pronto', null);
     renderRouteStops();
   }
@@ -3588,7 +4341,7 @@ const initials = (name='') => {
     refreshIcons();
   }
 
-  function renderRoutePage(){
+    function renderRoutePage(){
     ensureMap();
     syncRouteUI();
     renderRouteStops();
@@ -3597,70 +4350,132 @@ const initials = (name='') => {
     if(base && o && !o.value) o.value = base;
     if(lastRouteData){
       updateRouteKpis({ distance:lastRouteData.distance, duration:lastRouteData.duration, coords:lastRouteData.coords, destinationLabel:lastRouteData.destination?.label || 'Destino' });
-      setRouteStatus(`Rota: ${fmtKmMeters(lastRouteData.distance)} • ${fmtDurationSec(lastRouteData.duration)}`, true);
+      setRouteStatus(`Rota: ${fmtKmMeters(lastRouteData.distance)} ? ${fmtDurationSec(lastRouteData.duration)}`, true);
     } else {
       updateRouteKpis({ destinationLabel: document.getElementById('routeDestinationManual')?.value || (document.getElementById('routeDestinationSelect')?.value ? 'Selecionado' : 'Nenhum') });
+      // Se j? tem GPS ao vivo, mant?m status
+      if(gpsWatchId != null && lastGpsPosition){
+        const kmh = Number.isFinite(lastGpsPosition.speedKmh) ? Math.round(lastGpsPosition.speedKmh) : null;
+        setRouteStatus(`<span class="gps-live-dot"></span>GPS ao vivo${kmh!=null ? ' ? '+kmh+' km/h' : ''}`, true);
+      }
     }
+    // Mostrar ?ltima velocidade conhecida
+    try{
+      if(lastGpsPosition && Number.isFinite(lastGpsPosition.speedKmh)) setSpeedDisplay(lastGpsPosition.speedKmh);
+      else setSpeedDisplay(null);
+    }catch(e){}
     // force size after layout
     [50,150,300,700,1200].forEach(ms => setTimeout(()=>{ try{ if(map) map.resize(); }catch(e){} }, ms));
     setTimeout(()=>{ if(!map) ensureMap(); }, 200);
+    // Se o mapa j? existe mas o GPS ainda n?o foi iniciado, tenta iniciar automaticamente (sem incomodar se j? negado antes)
+    setTimeout(()=>{ try{ if(!gpsWatchId && (!lastGpsPosition || (Date.now() - (lastGpsPosition.timestamp||0) > 60000))) autoCenterOnUser().catch(()=>{}); }catch(e){} }, 700);
   }
 
-  async function useCurrentLocationAsOrigin(){
+
+      async function useCurrentLocationAsOrigin(){
     ensureMap();
+    // If already watching, just recenter on last known position
+    if(gpsWatchId != null && lastGpsPosition && Number.isFinite(lastGpsPosition.lat)){
+      gpsFollowMode = true;
+      updateUserLocationOnMap(lastGpsPosition, {follow:true});
+      setRouteStatus('<span class="gps-live-dot"></span>GPS ao vivo ligado', true);
+      showToast('Centralizando no seu GPS ao vivo.', 'success');
+      return;
+    }
     try{
-      setRouteStatus('Obtendo localização...');
+      setRouteStatus('Obtendo localiza??o GPS...');
       let pos = null;
       try {
         pos = await getCurrentPosition();
       } catch (gpsErr) {
-        console.warn('GPS falhou, tentando IP', gpsErr);
-        setRouteStatus('GPS indisponível, usando localização por IP...', null);
-        pos = await getApproxLocationByIP();
-        showToast('GPS indisponível/negado. Usando localização aproximada por IP.', 'warning');
+        console.warn('GPS falhou', gpsErr);
+        if(isOnline()){
+          setRouteStatus('GPS indispon?vel, usando localiza??o por IP...', null);
+          try {
+            pos = await getApproxLocationByIP();
+            showToast('GPS indispon?vel/negado. Usando localiza??o aproximada por IP.', 'warning');
+          } catch(_ipErr) {
+            const last = getLastKnownLocation();
+            if(last){ pos = { ...last, source: last.source||'saved' }; showToast('Sem GPS. Usando ?ltima localiza??o salva.', 'warning'); }
+            else throw gpsErr;
+          }
+        } else {
+          const last = getLastKnownLocation();
+          if(last){ pos = { ...last, source: last.source||'saved' }; showToast('Sem internet/GPS. Usando ?ltima localiza??o salva.', 'warning'); }
+          else throw gpsErr;
+        }
       }
       const isIp = pos.source === 'ip' || pos.source === 'default';
-      routeOrigin = { lat: pos.lat, lng: pos.lng, label: isIp ? (pos.label || 'Localização aproximada (IP)') : `Minha localização (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})` };
+      const isSaved = pos.source === 'saved';
+      routeOrigin = { lat: pos.lat, lng: pos.lng, label: isIp ? (pos.label || 'Localiza??o aproximada (IP)') : isSaved ? (pos.label || '?ltima localiza??o salva') : `Minha localiza??o (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})` };
+      saveLastKnownLocation(routeOrigin);
       const originInput = document.getElementById('routeOrigin');
-      if(originInput) originInput.value = isIp ? (pos.label || 'Localização aproximada (IP)') : 'Minha localização atual';
-      clearMapOverlays();
-      addMarker(pos.lat, pos.lng, isIp ? 'Localização aproximada (IP)' : 'Minha localização', '#57e2ad');
-      if(routeDestination && Number.isFinite(routeDestination.lat)){
-        addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff');
-        fitMapToPoints([routeOrigin, routeDestination]);
-      } else if(map) {
-        map.easeTo({ center:[pos.lng, pos.lat], zoom: isIp ? 12 : 16, pitch: map3D ? 50 : 0 });
+      if(originInput) originInput.value = isIp ? (pos.label || 'Localiza??o aproximada (IP)') : isSaved ? (pos.label || '?ltima localiza??o salva') : 'Minha localiza??o atual';
+      try{ clearMapOverlays(); }catch(e){}
+      try{
+        if(routeDestination && Number.isFinite(routeDestination.lat)){
+          addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff');
+        }
+      }catch(e){}
+      try{ updateUserLocationOnMap(pos, {follow:true}); }catch(e){}
+      if(!(routeDestination && Number.isFinite(routeDestination.lat)) && map){
+        try{ map.easeTo({ center:[pos.lng, pos.lat], zoom: isIp ? 12 : 16, pitch: map3D ? 50 : 0 }); }catch(e){}
       }
-      setRouteStatus(isIp ? 'Origem aproximada por IP' : 'Localização atual definida.', true);
+      showOfflineRouteInfo(routeOrigin, routeDestination);
+      if(!isIp && !isSaved){
+        startGpsWatch(true); // ativa acompanhamento ao vivo
+        setRouteStatus('<span class="gps-live-dot"></span>GPS ao vivo ligado', true);
+        setSpeedDisplay(null);
+        showToast('Localiza??o atual definida. Acompanhamento ao vivo ligado.', 'success');
+      } else {
+        setRouteStatus(isIp ? 'Origem aproximada por IP' : 'Usando ?ltima localiza??o salva.', isIp ? null : true);
+        showToast(isSaved ? '?ltima localiza??o salva carregada.' : 'Localiza??o aproximada por IP definida.', 'warning');
+      }
     }catch(err){
       console.error(err);
-      // final fallback: at least show map at SP
+      const last = getLastKnownLocation();
+      if(last){
+        routeOrigin = {lat:last.lat,lng:last.lng,label:last.label||'?ltima localiza??o salva'};
+        const originInput = document.getElementById('routeOrigin'); if(originInput) originInput.value = routeOrigin.label;
+        try{ updateUserLocationOnMap(routeOrigin, {follow:true}); }catch(e){}
+        showOfflineRouteInfo(routeOrigin, routeDestination);
+        setRouteStatus('Sem GPS. Usando ?ltima localiza??o salva.', null);
+        showToast('Sem GPS. Usei a ?ltima localiza??o salva.', 'warning');
+        return;
+      }
       if(map){ try{ map.easeTo({center:[-46.6333,-23.5505], zoom:11}); }catch(e){} }
-      setRouteStatus('Sem GPS. Mostrando localização padrão.', false);
-      showToast('Não foi possível obter GPS/IP. Mostrando mapa padrão.', 'error');
+      showOfflineRouteInfo(routeOrigin, routeDestination);
+      setRouteStatus('Sem GPS. Voc? pode colar coordenadas (lat,lng).', false);
+      showToast('N?o foi poss?vel obter GPS. Sem internet, cole coordenadas ou um link com lat/lng.', 'error');
     }
   }
 
   function openInMaps(provider){
     const destSel = getSelectedRouteDestination();
-    let dest = routeDestination;
+    let dest = (routeDestination && Number.isFinite(routeDestination.lat)) ? routeDestination : null;
     let destText = '';
     if(!dest && destSel){
-      if(destSel.lat!=null && destSel.lng!=null) dest = {lat:destSel.lat,lng:destSel.lng};
+      if(destSel.lat!=null && destSel.lng!=null && Number.isFinite(Number(destSel.lat))) dest = {lat:Number(destSel.lat),lng:Number(destSel.lng), label: destSel.label};
       destText = destSel.address || destSel.value || destSel.label || '';
     }
     const manual = document.getElementById('routeDestinationManual');
-    if(!dest && manual && manual.value.trim()) destText = manual.value.trim();
-    if(!dest && !destText){ showToast('Defina um destino primeiro.', 'error'); return; }
-    const origin = routeOrigin;
+    if(!dest && manual && manual.value.trim()){
+      const parsed = parseLocationInput(manual.value.trim());
+      if(parsed && Number.isFinite(parsed.lat)) dest = {lat:parsed.lat,lng:parsed.lng,label:parsed.label||manual.value.trim()};
+      else destText = manual.value.trim();
+    }
+    if(!dest && !destText){ showToast('Defina um destino primeiro (endere?o, coordenadas ou link).', 'error'); return; }
+    const origin = (routeOrigin && Number.isFinite(routeOrigin.lat)) ? routeOrigin : getLastKnownLocation();
     let url = '';
     if(provider === 'google'){
       const originPart = origin && Number.isFinite(origin.lat) ? `${origin.lat},${origin.lng}` : '';
-      const destPart = dest && Number.isFinite(dest.lat) ? `${dest.lat},${dest.lng}` : encodeURIComponent(destText || dest.label || '');
-      url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originPart)}&destination=${destPart}&travelmode=driving`;
+      const destPart = dest && Number.isFinite(dest.lat) ? `${dest.lat},${dest.lng}` : encodeURIComponent(destText || (dest && dest.label) || '');
+      url = originPart
+        ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originPart)}&destination=${encodeURIComponent(destPart)}&travelmode=driving`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destPart)}`;
     } else {
       if(dest && Number.isFinite(dest.lat)) url = `https://waze.com/ul?ll=${dest.lat},${dest.lng}&navigate=yes`;
-      else url = `https://waze.com/ul?q=${encodeURIComponent(destText || dest.label || '')}&navigate=yes`;
+      else url = `https://waze.com/ul?q=${encodeURIComponent(destText || (dest && dest.label) || '')}&navigate=yes`;
     }
     window.open(url, '_blank');
   }
@@ -4203,34 +5018,66 @@ const initials = (name='') => {
   }
   function setUpdateStatus(msg, color){ const el=$('#updateStatus'); if(el){ el.textContent=msg; el.style.color=color||'var(--tx2)'; } }
   function openReleasePage(url){ window.open(url || APP_RELEASES_URL, '_blank'); }
-  async function checkForAppUpdate(manual){
+    async function checkForAppUpdate(manual){
     const info = getAppVersionInfo();
     const label = $('#appVersionLabel');
     const sub = $('#appVersionSub');
     const btn = $('#btnOpenRelease');
-    if(label) label.textContent = info.android ? `ClimaPro Android v${info.version}` : 'ClimaPro Web';
-    if(sub) sub.textContent = info.android ? `Versão instalada: ${info.version} (code ${info.versionCode})` : 'No navegador não há APK para atualizar.';
-    if(btn){ btn.style.display='inline-flex'; btn.onclick=()=>openReleasePage(); }
-    if(!info.android){ setUpdateStatus('Atualização automática disponível apenas no app Android instalado.', 'var(--tx2)'); return; }
+    if(label) label.textContent = info.android ? `Victor Refrigera??es v${info.version}` : 'Victor Refrigera??es (Web)';
+    if(sub) sub.textContent = info.android ? `Vers?o instalada: ${info.version} (code ${info.versionCode})` : 'No navegador n?o h? APK para atualizar.';
+    if(btn){ btn.style.display='inline-flex'; btn.innerHTML = '<i data-lucide="external-link"></i>Abrir download'; btn.onclick=()=>openReleasePage(); refreshIcons(); }
+    if(!info.android){ setUpdateStatus('Atualiza??o autom?tica dispon?vel apenas no app Android instalado.', 'var(--tx2)'); return; }
     try{
-      if(manual) setUpdateStatus('Verificando atualização no GitHub...', 'var(--warn)');
-      const res = await fetch(`https://api.github.com/repos/${APP_REPO.owner}/${APP_REPO.repo}/releases/latest`, { headers: { 'Accept':'application/vnd.github+json' }});
+      setUpdateStatus(manual ? 'Verificando atualiza??o no GitHub...' : 'Verificando se existe nova vers?o...', 'var(--warn)');
+      const res = await fetch(`https://api.github.com/repos/${APP_REPO.owner}/${APP_REPO.repo}/releases/latest`, { headers: { 'Accept':'application/vnd.github+json' }, cache: 'no-store' });
       if(!res.ok) throw new Error('HTTP '+res.status);
       const rel = await res.json();
       const tag = (rel.tag_name||'').trim();
       const latest = Number(String(tag).replace(/[^0-9]/g,'')||0);
       const apk = (rel.assets||[]).find(a=>/\.apk$/i.test(a.name||'') && a.browser_download_url);
-      if(btn) btn.onclick = ()=>openReleasePage(apk ? apk.browser_download_url : rel.html_url || APP_RELEASES_URL);
+      const downloadUrl = apk ? apk.browser_download_url : (rel.html_url || APP_RELEASES_URL);
+
       if(latest && latest > info.versionCode){
-        setUpdateStatus(`Nova versão ${tag} disponível. No Android o app baixa automaticamente ao abrir (ou toque em "Verificar atualização").`, 'var(--warn)');
-        if(manual && window.AndroidApp && window.AndroidApp.checkUpdate) window.AndroidApp.checkUpdate();
+        setUpdateStatus(`Nova vers?o ${tag} dispon?vel. Toque em "Baixar atualiza??o" para instalar.`, 'var(--warn)');
+        if(btn){
+          btn.style.display = 'inline-flex';
+          btn.innerHTML = '<i data-lucide="download"></i>Baixar atualiza??o';
+          btn.className = 'btn btn-primary';
+          btn.onclick = ()=> {
+            // No Android, preferir o fluxo nativo (download + instalador)
+            if(window.AndroidApp && window.AndroidApp.checkUpdate){
+              setUpdateStatus(`Baixando/abrindo atualiza??o ${tag}...`, 'var(--warn)');
+              try { window.AndroidApp.checkUpdate(); } catch(e){ openReleasePage(downloadUrl); }
+            } else {
+              openReleasePage(downloadUrl);
+            }
+          };
+          refreshIcons();
+        }
+        // Aviso vis?vel no app ao abrir/encontrar update
+        showToast(`Atualiza??o ${tag} dispon?vel. Abra Configura??es para baixar.`, 'warning');
+        // Se foi checagem manual, dispara o fluxo nativo tamb?m
+        if(manual && window.AndroidApp && window.AndroidApp.checkUpdate){
+          try { window.AndroidApp.checkUpdate(); } catch(e){}
+        }
       } else {
-        setUpdateStatus(`Você já está na versão mais recente (${tag || info.version}).`, 'var(--success)');
+        setUpdateStatus(`Voc? j? est? na vers?o mais recente (${tag || info.version}).`, 'var(--success)');
+        if(btn){
+          btn.style.display = 'inline-flex';
+          btn.innerHTML = '<i data-lucide="external-link"></i>Abrir p?gina de vers?es';
+          btn.className = 'btn btn-ghost';
+          btn.onclick = ()=>openReleasePage(rel.html_url || APP_RELEASES_URL);
+          refreshIcons();
+        }
+        if(manual) showToast('Seu app j? est? atualizado.', 'success');
       }
     }catch(e){
-      setUpdateStatus('Não foi possível verificar agora. Verifique a internet e tente de novo.', 'var(--danger)');
+      console.warn('checkForAppUpdate erro', e);
+      setUpdateStatus('N?o foi poss?vel verificar agora. Verifique a internet e tente de novo.', 'var(--danger)');
+      if(manual) showToast('N?o foi poss?vel verificar atualiza??o agora.', 'error');
     }
   }
+
   function bindEvents(){
     $('#btnCheckUpdate')?.addEventListener('click', ()=>checkForAppUpdate(true));
     $('#btnOpenRelease')?.addEventListener('click', ()=>openReleasePage());
@@ -4338,10 +5185,26 @@ const initials = (name='') => {
     on('btnClearAll','click', clearAllData);
 
     // routes
-    on('btnUseGps','click', useCurrentLocationAsOrigin);
-    on('btnSetOriginGps','click', useCurrentLocationAsOrigin);
-    on('btnUseGpsTop','click', useCurrentLocationAsOrigin);
+    on('btnUseGps','click', () => {
+      if(gpsWatchId != null && lastGpsPosition){ gpsFollowMode = true; updateUserLocationOnMap(lastGpsPosition, {follow:true}); showToast('Centralizando no GPS ao vivo.', 'success'); return; }
+      useCurrentLocationAsOrigin();
+    });
+    on('btnSetOriginGps','click', () => { if(gpsWatchId != null && lastGpsPosition){ gpsFollowMode = true; updateUserLocationOnMap(lastGpsPosition, {follow:true}); showToast('Usando GPS ao vivo como origem.', 'success'); } else { useCurrentLocationAsOrigin(); } });
+    on('btnUseGpsTop','click', () => {
+      // toggle follow / recenter
+      if(gpsWatchId == null){ useCurrentLocationAsOrigin(); return; }
+      gpsFollowMode = !gpsFollowMode;
+      const btn = document.getElementById('btnUseGpsTop');
+      if(btn) btn.classList.toggle('active', gpsFollowMode);
+      if(gpsFollowMode && lastGpsPosition) updateUserLocationOnMap(lastGpsPosition, {follow:true});
+      showToast(gpsFollowMode ? 'Mapa seguindo sua localiza??o ao vivo.' : 'Acompanhamento pausado. Toque de novo para seguir.', 'info');
+    });
+    on('btnRetryRadar','click', ()=>{ if(!radarLayerOn){ toggleRadar(); } else { loadRadarCameras(); } });
     on('btnCalcRoute','click', handleCalcRoute);
+    on('btnCopyCoords','click', copyCurrentCoords);
+    on('btnSavePlace','click', saveCurrentLocationAsFavorite);
+    on('btnShareLocation','click', async ()=>{ const pos=(routeOrigin&&Number.isFinite(routeOrigin.lat))?routeOrigin:getLastKnownLocation(); if(!pos){ showToast('Sem localiza??o para compartilhar.', 'error'); return; } const text=`Minha localiza??o: ${formatCoords(pos.lat,pos.lng,6)} https://www.google.com/maps?q=${pos.lat},${pos.lng}`; try{ if(navigator.share){ await navigator.share({title:'Minha localiza??o', text, url:`https://www.google.com/maps?q=${pos.lat},${pos.lng}`}); showToast('Localiza??o pronta para compartilhar.', 'success'); } else { await navigator.clipboard.writeText(text); showToast('Localiza??o copiada para compartilhar.', 'success'); } }catch(e){ try{ await navigator.clipboard.writeText(text); showToast('Localiza??o copiada.', 'success'); }catch(_){ prompt('Copie a localiza??o:', text); } } });
+    on('btnPasteLocation','click', async ()=>{ const inp=document.getElementById('routeDestinationManual'); try{ const t = await navigator.clipboard.readText(); if(!t){ showToast('?rea de transfer?ncia vazia. Copie o local no WhatsApp e toque aqui de novo.', 'warning'); if(inp){ inp.focus(); } return; } if(inp){ inp.value=t.trim(); inp.focus(); } const parsed=parseLocationInput(t); if(parsed && Number.isFinite(parsed.lat)){ applyLocationToRoute({lat:parsed.lat,lng:parsed.lng,label:parsed.label||'Local colado'}, false); setRouteStatus('Localiza??o colada. Pronto para calcular/abrir no Maps.', true); } else if(parsed && (parsed.url || parsed.address)) { setRouteStatus('Link/texto colado. Calcule a rota (online) ou abra no Maps.', null); showToast('Texto colado. Toque em Calcular rota ou Abrir no Maps.', 'success'); } else { showToast('Texto colado. Confira o destino.', 'warning'); } }catch(e){ if(inp){ inp.focus(); inp.select?.(); } showToast('N?o consegui ler a ?rea de transfer?ncia. Toque e segure no campo para colar.', 'warning'); } });
     on('btnOpenGoogleMaps','click', ()=>openInMaps('google'));
     on('btnOpenWaze','click', ()=>openInMaps('waze'));
     on('btnClearRoute','click', clearRoute);
@@ -4361,33 +5224,33 @@ const initials = (name='') => {
 
   function openQuickAdd(){
     openModal({
-      title: 'Ação rápida',
-      subtitle: 'Escolha o que deseja criar.',
+      title: 'A??o r?pida',
+      subtitle: 'Acesso r?pido ?s fun??es mais usadas.',
       content: `
         <div class="list">
+          <div class="list-item clickable" onclick="closeModal(); showScreen('route'); setTimeout(()=>useCurrentLocationAsOrigin(),150);">
+            <div class="li-icon cyan"><i data-lucide="crosshair"></i></div>
+            <div class="li-body"><div class="li-title">Capturar meu GPS</div><div class="li-sub">Funciona mesmo sem internet (salva coordenadas)</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
+          <div class="list-item clickable" onclick="closeModal(); showScreen('route'); setTimeout(async ()=>{ try{ const t=await navigator.clipboard.readText(); if(t){ const inp=document.getElementById('routeDestinationManual'); if(inp) inp.value=t.trim(); const p=parseLocationInput(t); if(p&&Number.isFinite(p.lat)){ applyLocationToRoute({lat:p.lat,lng:p.lng,label:p.label||'Local colado'}, false); showToast('Local do WhatsApp/link colado.', 'success'); } else { showToast('Texto colado. Confira o destino.', 'warning'); } } else { showToast('Copie a localiza??o no WhatsApp e tente de novo.', 'warning'); } }catch(e){ showToast('Cole manualmente o link no campo de destino.', 'error'); } },200);">
+            <div class="li-icon blue"><i data-lucide="clipboard-paste"></i></div>
+            <div class="li-body"><div class="li-title">Colar local do WhatsApp</div><div class="li-sub">Cole link/coordenadas e abra no GPS</div></div>
+            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
+          </div>
           <div class="list-item clickable" onclick="closeModal(); openClientModal()">
             <div class="li-icon"><i data-lucide="user-plus"></i></div>
-            <div class="li-body"><div class="li-title">Novo cliente</div><div class="li-sub">Cadastrar cliente e endereço</div></div>
+            <div class="li-body"><div class="li-title">Novo cliente</div><div class="li-sub">Cadastrar cliente e endere?o</div></div>
             <div class="li-meta"><i data-lucide="chevron-right"></i></div>
           </div>
           <div class="list-item clickable" onclick="closeModal(); openServiceModal()">
-            <div class="li-icon blue"><i data-lucide="clipboard-plus"></i></div>
-            <div class="li-body"><div class="li-title">Novo serviço</div><div class="li-sub">Registrar atendimento/OS</div></div>
-            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
-          </div>
-          <div class="list-item clickable" onclick="closeModal(); openNoteModal()">
-            <div class="li-icon amber"><i data-lucide="notebook-pen"></i></div>
-            <div class="li-body"><div class="li-title">Nova anotação</div><div class="li-sub">Salvar observação técnica</div></div>
+            <div class="li-icon green"><i data-lucide="clipboard-plus"></i></div>
+            <div class="li-body"><div class="li-title">Novo servi?o</div><div class="li-sub">Registrar atendimento/OS</div></div>
             <div class="li-meta"><i data-lucide="chevron-right"></i></div>
           </div>
           <div class="list-item clickable" onclick="closeModal(); openAgendaModal()">
-            <div class="li-icon cyan"><i data-lucide="calendar-plus"></i></div>
-            <div class="li-body"><div class="li-title">Novo compromisso</div><div class="li-sub">Agendar visita ou manutenção</div></div>
-            <div class="li-meta"><i data-lucide="chevron-right"></i></div>
-          </div>
-          <div class="list-item clickable" onclick="closeModal(); openBudgetModal()">
-            <div class="li-icon green"><i data-lucide="wallet"></i></div>
-            <div class="li-body"><div class="li-title">Novo orçamento</div><div class="li-sub">Registrar valores e pagamento</div></div>
+            <div class="li-icon amber"><i data-lucide="calendar-plus"></i></div>
+            <div class="li-body"><div class="li-title">Novo compromisso</div><div class="li-sub">Agendar visita ou manuten??o</div></div>
             <div class="li-meta"><i data-lucide="chevron-right"></i></div>
           </div>
         </div>`,
@@ -4506,16 +5369,28 @@ const initials = (name='') => {
     function init(){
     try { bindEvents(); } catch(e){ console.error('bindEvents error', e); }
     try {
-      const name = (db.settings && db.settings.userName) ? db.settings.userName.split(' ')[0] : 'Técnico';
-      const g = document.getElementById('greetingText'); if(g && !g.textContent.includes(name)) g.textContent = `Olá, ${name}`;
+      const name = (db.settings && db.settings.userName) ? db.settings.userName.split(' ')[0] : 'T?cnico';
+      const g = document.getElementById('greetingText'); if(g && !g.textContent.includes(name)) g.textContent = `Ol?, ${name}`;
       const sub = document.getElementById('heroSubtitle');
-      if(sub){ const comp = db.settings?.companyName ? ` • ${db.settings.companyName}` : ''; sub.textContent = `Seu painel de gestão de instalações, manutenções e clientes de ar-condicionado${comp}.`; }
+      if(sub){ const comp = db.settings?.companyName ? ` ? ${db.settings.companyName}` : ''; sub.textContent = `Seu painel de gest?o de instala??es, manuten??es e clientes de ar-condicionado${comp}.`; }
       const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
       const ro = document.getElementById('routeOrigin'); if(base && ro && !ro.value) ro.value = base;
     } catch(e){}
     try { render(); } catch(e){ console.error('render error', e); }
     try { showScreen('home'); } catch(e){ console.error('showScreen error', e); }
     try { refreshIcons(); } catch(e){ console.error('refreshIcons error', e); }
+    // Receber localiza??o compartilhada pelo Android (WhatsApp/Maps/geo:)
+    setTimeout(()=>{
+      try{
+        const pending = window.AndroidApp && window.AndroidApp.getPendingLocationPayload ? window.AndroidApp.getPendingLocationPayload() : null;
+        if(pending && window.handleIncomingLocation) window.handleIncomingLocation(pending);
+      }catch(e){ console.warn('pending location', e); }
+    }, 500);
+    window.addEventListener('online', ()=>{ try{ syncRouteUI(); setRouteStatus('Conex?o voltou. Mapa/rotas online dispon?veis.', true); }catch(e){} });
+    window.addEventListener('offline', ()=>{ try{ syncRouteUI(); setRouteStatus('Sem internet: GPS por coordenadas continua funcionando.', false); showOfflineRouteInfo(routeOrigin, routeDestination); }catch(e){} });
+
+    // Checagem de atualiza??o ao abrir (web/API). No Android nativo o MainActivity tamb?m verifica ao abrir.
+    setTimeout(()=>{ try{ checkForAppUpdate(false); }catch(e){ console.warn('update check init', e); } }, 1200);
   }
 
   document.addEventListener('DOMContentLoaded', init);
