@@ -2,8 +2,8 @@ plugins {
     id("com.android.application")
 }
 
-val buildVersionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
-val buildVersionName = System.getenv("VERSION_NAME") ?: "1.0.$buildVersionCode"
+val buildVersionCode = (System.getenv("VERSION_CODE") ?: "16").toInt()
+val buildVersionName = System.getenv("VERSION_NAME") ?: "1.0.16"
 
 android {
     namespace = "com.climapro.app"
@@ -59,6 +59,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    tasks.withType<JavaCompile>().configureEach {
+        options.encoding = "UTF-8"
     }
 
     packaging {

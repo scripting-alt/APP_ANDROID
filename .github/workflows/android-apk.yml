@@ -27,6 +27,14 @@ jobs:
           yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses || true
           "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Setup Node (JS checks)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check JS syntax and encoding
+        run: node scripts/check-js.js
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -57,6 +65,6 @@ jobs:
         run: |
           TAG="v${{ github.run_number }}"
           gh release create "$TAG" "dist/VictorRefrigeracoes-v${{ github.run_number }}.apk" \
-            --title "Victor Refrigera??es $TAG" \
+            --title "Victor Refrigerações $TAG" \
             --notes "Atualização automática do VictorRefrigeracoes (build ${{ github.run_number }})." \
             --latest

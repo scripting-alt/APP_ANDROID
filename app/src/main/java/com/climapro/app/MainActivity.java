@@ -359,7 +359,7 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     if (finalTag.equals(lastPromptedTag)) return;
                     lastPromptedTag = finalTag;
-                    Toast.makeText(MainActivity.this, "Nova vers?o " + finalTag + " dispon?vel.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, "Nova versão " + finalTag + " disponível.", Toast.LENGTH_LONG).show();
                     showUpdatePrompt(finalTag, finalBody, finalApkUrl);
                 });
             } catch (Exception ignored) {
@@ -382,11 +382,11 @@ public class MainActivity extends AppCompatActivity {
 
         private void showUpdatePrompt(String tag, String body, String apkUrl) {
         if (isFinishing() || webView == null) return;
-        String msg = "Nova vers?o dispon?vel (" + tag + ").\n\nVers?o atual: " + BuildConfig.VERSION_NAME + ".\nDeseja baixar e instalar agora?";
+        String msg = "Nova versão disponível (" + tag + ").\n\nVersão atual: " + BuildConfig.VERSION_NAME + ".\nDeseja baixar e instalar agora?";
         new androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Atualiza??o dispon?vel")
+                .setTitle("Atualização disponível")
                 .setMessage(msg)
-                .setPositiveButton("Baixar atualiza??o", (d, w) -> startApkDownload(apkUrl, tag))
+                .setPositiveButton("Baixar atualização", (d, w) -> startApkDownload(apkUrl, tag))
                 .setNegativeButton("Depois", null)
                 .show();
     }
@@ -396,7 +396,7 @@ public class MainActivity extends AppCompatActivity {
             String safeTag = tag.replaceAll("[^a-zA-Z0-9._-]", "_");
             String fileName = "VictorRefrigeracoes-" + safeTag + ".apk";
             DownloadManager.Request req = new DownloadManager.Request(Uri.parse(apkUrl));
-            req.setTitle("Atualizando Victor Refrigera??es " + tag);
+            req.setTitle("Atualizando Victor Refrigerações " + tag);
             req.setDescription("Baixando nova versão...");
             req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
@@ -461,7 +461,7 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void checkUpdate() {
             runOnUiThread(() -> {
-                // Permite que o toque manual no bot?o dispare o download mesmo que a checagem autom?tica j? tenha rodado nesta sess?o.
+                // Permite que o toque manual no botão dispare o download mesmo que a checagem automática já tenha rodado nesta sessão.
                 lastPromptedTag = "";
                 checkForUpdate();
             });
