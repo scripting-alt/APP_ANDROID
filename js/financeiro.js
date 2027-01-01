@@ -81,7 +81,7 @@
           <div class="li-sub">${escapeHtml(c?.name || d.clientName || 'Cliente')} • ${when}</div>
         </div>
         <div class="li-meta" style="gap:6px;display:flex;align-items:center">
-          ${d.dataUrl ? `<button class="mini-btn" onclick="downloadBudgetDoc('${d.id}')" title="Baixar/Abrir PDF"><i data-lucide="download"></i></button>` : ''}
+          ${(d.dataUrl || d.overlay) ? `<button class="mini-btn" onclick="downloadBudgetDoc('${d.id}')" title="Baixar/Abrir PDF"><i data-lucide="download"></i></button>` : ''}
           <button class="mini-btn" onclick="regenerateBudgetDoc('${d.id}')" title="Gerar novamente"><i data-lucide="refresh-cw"></i></button>
           <button class="mini-btn" onclick="deleteBudgetDoc('${d.id}')" title="Excluir registro"><i data-lucide="trash-2"></i></button>
         </div>
@@ -98,11 +98,21 @@
     showToast('Registro de PDF excluído.', 'success');
   }
 
-  function downloadBudgetDoc(id){
+  async function downloadBudgetDoc(id){
     const d = (db.budgetDocs||[]).find(x=>x.id===id);
-    if(!d || !d.dataUrl){ showToast('Arquivo não encontrado neste registro.', 'error'); return; }
+    if(!d || (!d.dataUrl && !d.overlay)){ showToast('Arquivo não encontrado neste registro.', 'error'); return; }
+    let href = d.dataUrl;
+    if(d.overlay){
+      try {
+        const templateBytes = await loadQuoteTemplatePdf();
+        href = pdfToDataUrl(mergeQuoteTemplatePdf(templateBytes, d.overlay));
+      } catch(e) {
+        console.warn('Falha ao remontar PDF do histórico.', e);
+        showToast('Não foi possível abrir o PDF deste registro.', 'error'); return;
+      }
+    }
     const a = document.createElement('a');
-    a.href = d.dataUrl;
+    a.href = href;
     a.download = d.fileName || 'orcamento.pdf';
     document.body.appendChild(a); a.click(); a.remove();
   }
@@ -111,13 +121,6 @@
     const d = (db.budgetDocs||[]).find(x=>x.id===id);
     if(!d || !d.budgetId){ showToast('Orçamento original não encontrado.', 'error'); return; }
     generateBudgetPDF(d.budgetId, d.id);
-  }
-
-  function fmtDateTime(iso){
-    if(!iso) return '-';
-    const d = new Date(iso);
-    if(isNaN(d.getTime())) return fmtDate(String(iso).slice(0,10));
-    return d.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
   }
 
   function escapePdfText(str){
@@ -241,14 +244,25 @@
     return 'data:application/pdf;base64,' + btoa(binary);
   }
 
-  function generateBudgetPDF(budgetId, existingDocId=null){
+  async function generateBudgetPDF(budgetId, existingDocId=null){
     const b = (db.budgets||[]).find(x=>x.id===budgetId);
     if(!b){ showToast('Orçamento não encontrado.', 'error'); return; }
     const c = getClient(b.clientId) || {};
     const company = (db.settings?.companyName || 'Victor Refrigerações').trim();
+    const phone = (db.settings?.businessPhone || '').trim();
     const tech = (typeof getProfile==='function' ? (getProfile().name || '') : (db.settings?.userName || '')).trim();
     try{
-      const pdf = buildSimpleBudgetPdf({company, tech, client:c, budget:b});
+      let pdf = null;
+      let overlay = null;
+      try{
+        const templateBytes = await loadQuoteTemplatePdf();
+        overlay = buildTemplateBudgetOverlay({company, phone, tech, client:c, budget:b});
+        pdf = mergeQuoteTemplatePdf(templateBytes, overlay);
+      }catch(tplErr){
+        console.warn('Template PDF indisponível, usando PDF simples.', tplErr);
+        overlay = null;
+        pdf = buildSimpleBudgetPdf({company, tech, client:c, budget:b});
+      }
       const dataUrl = pdfToDataUrl(pdf);
       const safeName = (c.name || 'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase() || 'cliente';
       const datePart = String(b.date || todayISO()).slice(0,10);
@@ -260,12 +274,15 @@
       if(doc){
         doc.updatedAt = now;
         doc.fileName = fileName;
-        doc.dataUrl = dataUrl;
+        // PDF do template: guarda só o overlay (leve); o arquivo completo é remontado do template no download
+        doc.dataUrl = overlay ? '' : dataUrl;
+        doc.overlay = overlay || '';
+        doc.templatePdf = !!overlay;
         doc.budgetId = b.id;
         doc.clientName = c.name || '';
         doc.total = Number(b.total||0);
       } else {
-        doc = { id: uid(), budgetId: b.id, clientName: c.name || '', fileName, createdAt: now, updatedAt: now, dataUrl, total: Number(b.total||0) };
+        doc = { id: uid(), budgetId: b.id, clientName: c.name || '', fileName, createdAt: now, updatedAt: now, dataUrl: overlay ? '' : dataUrl, overlay: overlay || '', templatePdf: !!overlay, total: Number(b.total||0) };
         db.budgetDocs.unshift(doc);
       }
       b.updatedAt = now;
@@ -283,7 +300,7 @@
     }catch(e){
       console.error('generateBudgetPDF', e);
       try{
-        const html = buildBudgetPrintableHtml({company, tech, client:c, budget:b});
+        const html = buildTemplatePrintableHtml({company, phone, tech, client:c, budget:b});
         const blob = new Blob([html], {type:'text/html;charset=utf-8'});
         const url = URL.createObjectURL(blob);
         window.open(url, '_blank');
