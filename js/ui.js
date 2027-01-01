@@ -723,24 +723,19 @@
   /* ---------- Home ---------- */
 
   function renderHome(){
-
     const today = new Date();
-
     const dateStr = today.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long', year:'numeric'});
-
     document.getElementById('homeDate').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
-
-    const name = (db.settings && db.settings.userName) ? db.settings.userName.trim() : 'Técnico';
-
+    const prof = (typeof getProfile === 'function') ? getProfile() : {name:(db.settings?.userName||''), color:'#39b8ff', photo:'', company:db.settings?.companyName||''};
+    const name = (prof.name || '').trim();
+    const first = (name.split(/\s+/)[0] || 'técnico');
     const hour = today.getHours();
-
     const greet = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
-
-    document.getElementById('greetingText').textContent = `${greet}, ${name.split(/\s+/)[0] || 'Técnico'}`;
-
-    const company = db.settings?.companyName ? ` • ${db.settings.companyName}` : '';
-
-    document.getElementById('heroSubtitle').textContent = `Seu painel de gestão de instalações, manutenções e clientes de ar-condicionado${company}.`;
+    document.getElementById('greetingText').textContent = `${greet}, ${name ? first : 'bem-vindo'}`;
+    const company = prof.company ? ` ? ${prof.company}` : '';
+    document.getElementById('heroSubtitle').textContent = name
+      ? `Seu painel de gestão de instalações, manutenções e clientes de ar-condicionado${company}.`
+      : `Toque em Configurações para colocar seu nome e foto. O app organiza clientes, serviços, rotas e orçamentos.`;
 
 
 

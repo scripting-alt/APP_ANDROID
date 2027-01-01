@@ -278,15 +278,27 @@
 
   }
 
-  function addMarker(lat,lng,label,color='#39b8ff'){
+  function addMarker(lat,lng,label,color='#39b8ff', opts={}){
 
     if(!map || typeof maplibregl === 'undefined') return null;
 
     const el = document.createElement('div');
 
-    el.style.cssText = `width:20px;height:20px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:pointer`;
+    const kind = opts.kind || 'dot';
+    const initialsTxt = (opts.initials || '').toString().slice(0,3);
+    const photo = opts.photo || '';
+    if(kind === 'person'){
+      const size = opts.size || 42;
+      el.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;background:${photo?`url(${photo}) center/cover no-repeat`:color};border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#08131d;font-weight:900;font-size:${Math.max(11, Math.round(size*0.34))}px;position:relative`;
+      el.textContent = photo ? '' : initialsTxt;
+      const tail = document.createElement('div');
+      tail.style.cssText = `position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(45deg);width:14px;height:14px;background:${photo? '#fff':color};border-right:2px solid rgba(255,255,255,.9);border-bottom:2px solid rgba(255,255,255,.9);box-shadow:3px 3px 6px rgba(0,0,0,.18)`;
+      el.appendChild(tail);
+    } else {
+      el.style.cssText = `width:20px;height:20px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:pointer`;
+    }
 
-    const m = new maplibregl.Marker({element:el, anchor:'center'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:12}).setText(label||'Ponto')).addTo(map);
+    const m = new maplibregl.Marker({element:el, anchor: kind==='person' ? 'bottom' : 'center'}).setLngLat([lng,lat]).setPopup(new maplibregl.Popup({offset:12}).setText(label||'Ponto')).addTo(map);
 
     mapMarkers.push(m);
 
@@ -502,9 +514,9 @@
 
       els.forEach(el => {
 
-        const lat = Number(el.lat ?? el.centerá.lat);
+        const lat = Number(el.lat ?? el.center?.lat);
 
-        const lng = Number(el.lon ?? el.centerá.lon);
+        const lng = Number(el.lon ?? el.center?.lon);
 
         if(!Number.isFinite(lat)||!Number.isFinite(lng)) return;
 
@@ -1044,9 +1056,8 @@
 
       clearMapOverlays();
 
-      if(routeOrigin && Number.isFinite(routeOrigin.lat)) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label || 'Origem', '#57e2ad');
-
-      if(routeDestination && Number.isFinite(routeDestination.lat)) addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff');
+      // origin is represented by live user marker; only show destination pin to avoid duplicates
+      if(routeDestination && Number.isFinite(routeDestination.lat)) addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff', {kind:'person', initials:'D'});
 
       if(map){
 
@@ -1066,7 +1077,7 @@
 
   }
 
-  window.handleIncomingLocation = function(payloadJson){
+    window.handleIncomingLocation = function(payloadJson){
 
     try{
 
@@ -1082,6 +1093,22 @@
 
       if(!parsed){ showToast('Não foi possível ler a localização recebida.', 'error'); return; }
 
+      try {
+        if(typeof addSharedLocation === 'function'){
+          addSharedLocation({
+            label: parsed.label || payload.label || 'Local compartilhado',
+            address: parsed.address || payload.address || raw || '',
+            lat: Number.isFinite(Number(parsed.lat)) ? Number(parsed.lat) : null,
+            lng: Number.isFinite(Number(parsed.lng)) ? Number(parsed.lng) : null,
+            source: payload.source || (payload.provider ? String(payload.provider) : 'share'),
+            from: payload.from || payload.sender || payload.contact || payload.name || '',
+            raw: raw || ''
+          });
+          if(typeof renderSharedLocationsPanel === 'function') try{ renderSharedLocationsPanel(); }catch(_e){}
+          try{ showToast('Localização recebida e salva por 48h.', 'success'); }catch(_e){}
+        }
+      } catch(e){ console.warn('save shared location', e); }
+
       showScreen('route');
 
       setTimeout(()=>{
@@ -1090,7 +1117,7 @@
 
           applyLocationToRoute({lat:parsed.lat,lng:parsed.lng,label:parsed.label||'Local compartilhado'}, false);
 
-          setRouteStatus('Localização recebida. Toque em Calcular rota.', true);
+          setRouteStatus('Localização recebida e salva por 48h. Toque em Calcular rota.', true);
 
           if(routeOrigin && Number.isFinite(routeOrigin.lat)) showOfflineRouteInfo(routeOrigin, {lat:parsed.lat,lng:parsed.lng,label:parsed.label});
 
@@ -1112,7 +1139,7 @@
 
 
 
-    async function getCurrentPosition(){
+  async function getCurrentPosition(){
 
     return new Promise((resolve, reject) => {
 
@@ -1660,12 +1687,14 @@ async function getApproxLocationByIP(){
 
         if(routeDestination && Number.isFinite(routeDestination.lat)){
 
-          addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff');
+          try{ clearMapOverlays(); }catch(e){}
+          addMarker(routeDestination.lat, routeDestination.lng, routeDestination.label || 'Destino', '#39b8ff', {kind:'person', initials:'📍'});
 
           fitMapToPoints([routeOrigin, routeDestination]);
 
         } else {
 
+          try{ clearMapOverlays(); }catch(e){}
           map.easeTo({ center:[pos.lng, pos.lat], zoom: isIp ? 12 : 15 });
 
         }
@@ -2040,9 +2069,10 @@ async function getApproxLocationByIP(){
 
         try{ clearMapOverlays(); }catch(e){}
 
-        try{ addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label||'Origem'), '#57e2ad'); }catch(e){}
+        // origem: marcador fixo so se nao houver GPS ao vivo (evita duplicar com o ponto azul)
+        try{ if(!(gpsWatchId != null && lastGpsPosition)) addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label||'Origem'), '#57e2ad'); }catch(e){}
 
-        try{ addMarker(destination.lat, destination.lng, 'Destino: ' + (destination.label||'Destino'), '#39b8ff'); }catch(e){}
+        try{ addMarker(destination.lat, destination.lng, 'Destino: ' + (destination.label||'Destino'), '#39b8ff', {kind:'person', initials:'??'}); }catch(e){}
 
         try{ fitMapToPoints([origin,destination]); }catch(e){}
 
@@ -2090,9 +2120,9 @@ async function getApproxLocationByIP(){
 
       clearMapOverlays();
 
-      addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label||'Origem'), '#57e2ad');
+      if(!(gpsWatchId != null && lastGpsPosition)) addMarker(origin.lat, origin.lng, 'Origem: ' + (origin.label||'Origem'), '#57e2ad');
 
-      addMarker(destination.lat, destination.lng, 'Destino: ' + (destination.label||'Destino'), '#39b8ff');
+      addMarker(destination.lat, destination.lng, 'Destino: ' + (destination.label||'Destino'), '#39b8ff', {kind:'person', initials:'??'});
 
       setRouteLine(coords);
 
@@ -2546,11 +2576,9 @@ async function getApproxLocationByIP(){
 
       clearMapOverlays();
 
-      if(routeOrigin && Number.isFinite(routeOrigin.lat)) addMarker(routeOrigin.lat, routeOrigin.lng, routeOrigin.label || 'Origem', '#57e2ad');
-
       if(hasCoords(c)){
-
-        addMarker(Number(c.lat), Number(c.lng), c.name, '#39b8ff');
+        routeDestination = { lat:Number(c.lat), lng:Number(c.lng), label:`${c.name} — ${label}` };
+        addMarker(Number(c.lat), Number(c.lng), c.name, '#39b8ff', {kind:'person', initials:(typeof getInitials==='function'?getInitials(c.name):'CL')});
 
         fitMapToPoints([routeOrigin, {lat:Number(c.lat),lng:Number(c.lng)}].filter(p=>p && Number.isFinite(p.lat)));
 
