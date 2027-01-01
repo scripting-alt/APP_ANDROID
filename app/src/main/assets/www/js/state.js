@@ -217,6 +217,50 @@ const initials = (name='') => {
 
 
 
+  /* ---------- Valores padrão do template de orçamento (PDF) ---------- */
+
+  function defaultQuoteTemplate(){
+    return {
+      validityDays: 15,
+      warranty: '',
+      executionDeadline: '',
+      servicePrices: {
+        instalacao: 0, montagem: 0, higienizacao: 0, pontoEnergia: 0,
+        cargaGas: 0, taxaVisita: 0, deslocamentoKm: 0
+      },
+      materialPrices: {
+        tubulacaoCobre: 0, isolamentoTermico: 0, caboPP: 0,
+        suporteCondensadora: 0, disjuntor: 0
+      },
+      procedures: [],
+      payments: []
+    };
+  }
+
+  function normalizeQuoteTemplate(raw){
+    const def = defaultQuoteTemplate();
+    const t = (raw && typeof raw === 'object') ? raw : {};
+    const num = (v) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : 0; };
+    const sp = (t.servicePrices && typeof t.servicePrices === 'object') ? t.servicePrices : {};
+    const mp = (t.materialPrices && typeof t.materialPrices === 'object') ? t.materialPrices : {};
+    const out = {
+      validityDays: t.validityDays === '' || t.validityDays === undefined || t.validityDays === null ? def.validityDays : Math.max(0, Math.round(num(t.validityDays))),
+      warranty: String(t.warranty || ''),
+      executionDeadline: String(t.executionDeadline || ''),
+      servicePrices: {},
+      materialPrices: {},
+      procedures: Array.isArray(t.procedures) ? t.procedures.slice(0,6) : [],
+      payments: Array.isArray(t.payments) ? t.payments.slice(0,4) : []
+    };
+    Object.keys(def.servicePrices).forEach(k => { out.servicePrices[k] = num(sp[k]); });
+    Object.keys(def.materialPrices).forEach(k => { out.materialPrices[k] = num(mp[k]); });
+    return out;
+  }
+
+  function getQuoteTemplate(){
+    return normalizeQuoteTemplate(db && db.settings && db.settings.quoteTemplate);
+  }
+
   function getDefaultData(){
 
     const today = new Date();
@@ -397,7 +441,7 @@ const initials = (name='') => {
 
       _seq: 1006,
 
-            settings: { userName: 'Técnico', companyName: '', businessPhone: '', baseCity: 'São Paulo - SP', baseAddress: '', userPhoto:'', userColor: pickProfileColor('Tecnico'), profileDone:false, supabaseUrl:'', supabaseAnonKey:'', supabaseEnabled:false, baileysApiUrl:'', baileysApiToken:'', baileysEnabled:false },
+            settings: { userName: 'Técnico', companyName: '', businessPhone: '', baseCity: 'São Paulo - SP', baseAddress: '', userPhoto:'', userColor: pickProfileColor('Tecnico'), profileDone:false, supabaseUrl:'', supabaseAnonKey:'', supabaseEnabled:false, baileysApiUrl:'', baileysApiToken:'', baileysEnabled:false, quoteTemplate: defaultQuoteTemplate() },
       technicians: [],
       sharedLocations: [],
       budgetDocs: [],
@@ -411,6 +455,13 @@ const initials = (name='') => {
 
 
   /* ---------- Storage / State ---------- */
+
+  let loadDBWarning = null;
+  let loadDBSource = 'local';
+  let storageReadOnlyReason = null;
+  const IDB_DB_NAME = 'climapro_db';
+  const IDB_STORE = 'kv';
+  const IDB_KEY = 'main';
 
   let db = loadDB();
 
@@ -438,7 +489,8 @@ const initials = (name='') => {
         supabaseEnabled: false,
         baileysApiUrl: '',
         baileysApiToken: '',
-        baileysEnabled: false
+        baileysEnabled: false,
+        quoteTemplate: defaultQuoteTemplate()
       },
       clients: [],
       services: [],
@@ -480,10 +532,6 @@ const initials = (name='') => {
   function notifyStorageIssue(message, type='warning', timeout=5200){
     try { showToast(message, type, timeout); } catch (e) { console.warn(message, e); }
   }
-
-  const IDB_DB_NAME = 'climapro_db';
-  const IDB_STORE = 'kv';
-  const IDB_KEY = 'main';
 
   function idbOpen(){
     return new Promise((resolve, reject) => {
@@ -572,10 +620,6 @@ const initials = (name='') => {
       return false;
     }
   }
-
-  let loadDBWarning = null;
-  let loadDBSource = 'local';
-  let storageReadOnlyReason = null;
 
   function loadDB(){
 
@@ -689,6 +733,7 @@ const initials = (name='') => {
     if(prevSettings.defaultCity && !data.settings.baseCity) data.settings.baseCity = prevSettings.defaultCity;
     data.settings.defaultCity = data.settings.baseCity || data.settings.defaultCity || '';
     data.settings.userColor = data.settings.userColor || pickProfileColor(data.settings.userName || 'Tecnico');
+    data.settings.quoteTemplate = normalizeQuoteTemplate(data.settings.quoteTemplate);
     const uname = String(data.settings.userName||'').trim();
     data.settings.profileDone = !!data.settings.profileDone || (!!uname && uname.toLowerCase() !== 'técnico' && uname.toLowerCase() !== 'tecnico');
     data.technicians = Array.isArray(data.technicians) ? data.technicians : [];

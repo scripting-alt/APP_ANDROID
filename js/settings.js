@@ -27,6 +27,53 @@
     const be = document.getElementById('baileysEnabled'); if(be) be.checked = !!s.baileysEnabled;
     renderTechniciansPanel();
     renderSharedLocationsPanel();
+    renderQuoteTemplatePanel();
+  }
+
+  function renderQuoteTemplatePanel(){
+    const tpl = typeof getQuoteTemplate === 'function' ? getQuoteTemplate() : defaultQuoteTemplate();
+    const setVal = (id, v) => { const el = document.getElementById(id); if(el) el.value = v == null ? '' : v; };
+    const setChk = (id, on) => { const el = document.getElementById(id); if(el) el.checked = !!on; };
+    setVal('qtValidity', tpl.validityDays);
+    setVal('qtWarranty', tpl.warranty);
+    setVal('qtDeadline', tpl.executionDeadline);
+    QUOTE_SERVICES.forEach(s => { if(s.priceKey) setVal('qtS_' + s.priceKey, tpl.servicePrices[s.priceKey]); });
+    QUOTE_MATERIALS.forEach(m => { if(m.priceKey) setVal('qtM_' + m.priceKey, tpl.materialPrices[m.priceKey]); });
+    QUOTE_PROCEDURES.forEach((_, i) => setChk('qtProc_' + i, tpl.procedures.includes(i)));
+    QUOTE_PAYMENTS.forEach(p => setChk('qtPay_' + p.key, tpl.payments.includes(p.key)));
+  }
+
+  function saveQuoteTemplateFromForm(){
+    const num = (id) => { const n = Number((document.getElementById(id)?.value || '').replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : 0; };
+    const sp = {};
+    const mp = {};
+    QUOTE_SERVICES.forEach(s => { if(s.priceKey) sp[s.priceKey] = num('qtS_' + s.priceKey); });
+    QUOTE_MATERIALS.forEach(m => { if(m.priceKey) mp[m.priceKey] = num('qtM_' + m.priceKey); });
+    const procedures = QUOTE_PROCEDURES.map((_, i) => i).filter(i => !!document.getElementById('qtProc_' + i)?.checked);
+    const payments = QUOTE_PAYMENTS.map(p => p.key).filter(k => !!document.getElementById('qtPay_' + k)?.checked);
+    db.settings.quoteTemplate = normalizeQuoteTemplate({
+      validityDays: document.getElementById('qtValidity')?.value,
+      warranty: document.getElementById('qtWarranty')?.value || '',
+      executionDeadline: document.getElementById('qtDeadline')?.value || '',
+      servicePrices: sp,
+      materialPrices: mp,
+      procedures,
+      payments
+    });
+    saveDB();
+    showToast('Valores do template salvos. Eles serão usados nos próximos orçamentos.', 'success');
+  }
+
+  function showSettingsTab(tab){
+    const isQuote = tab === 'quote';
+    document.querySelectorAll('[data-settings-tab]').forEach(btn => {
+      btn.classList.toggle('active', (btn.dataset.settingsTab === 'quote') === isQuote);
+    });
+    const general = document.getElementById('settingsGeneral');
+    const quote = document.getElementById('settingsQuoteTab');
+    if(general) general.classList.toggle('active', !isQuote);
+    if(quote) quote.classList.toggle('active', isQuote);
+    if(isQuote) renderQuoteTemplatePanel();
   }
 
   function saveSettingsFromForm(){

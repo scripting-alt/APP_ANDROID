@@ -110,7 +110,7 @@
 
         <button class="rail-btn" data-screen="services"><i data-lucide="wrench"></i><span>Serviços</span></button>
 
-        <button class="rail-btn" data-screen="finance"><i data-lucide="file-text"></i><span>Or?amentos</span></button>
+        <button class="rail-btn" data-screen="finance"><i data-lucide="file-text"></i><span>Orçamentos</span></button>
 
         <button class="rail-btn" data-screen="library"><i data-lucide="book-open"></i><span>Biblioteca</span></button>
 
@@ -820,9 +820,9 @@
 
               <div class="mc-body">
 
-                <div class="mc-title">Or?amentos</div>
+                <div class="mc-title">Orçamentos</div>
 
-                <div class="mc-sub">Criar or?amento, gerar PDF, controlar pagamentos e hist?rico</div>
+                <div class="mc-sub">Criar orçamento, gerar PDF, controlar pagamentos e histórico</div>
 
               </div>
 
@@ -1000,13 +1000,16 @@
 
             <div>
 
-              <div class="section-title">Or?amentos</div>
+              <div class="section-title">Orçamentos</div>
 
               <div class="section-sub">Orçamentos, recebimentos e pendências</div>
 
             </div>
 
-            <button class="btn btn-primary" id="btnAddBudget"><i data-lucide="plus"></i><span>Novo orçamento</span></button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-secondary" id="btnQuoteTemplateSettings"><i data-lucide="sliders-horizontal"></i><span>Valores do template</span></button>
+              <button class="btn btn-primary" id="btnAddBudget"><i data-lucide="plus"></i><span>Novo orçamento</span></button>
+            </div>
 
           </div>
 
@@ -1121,7 +1124,7 @@
             <div class="panel-head">
               <div>
                 <div class="panel-title">PDFs de orçamento (histórico)</div>
-                <div class="panel-sub">Cada gera??o salva registro com data de cria??o e modifica??o para contestação de preço.</div>
+                <div class="panel-sub">Cada geração salva registro com data de criação e modificação para contestação de preço.</div>
               </div>
             </div>
             <div id="budgetDocsList" class="list"></div>
@@ -1140,9 +1143,16 @@
           <div class="section-head">
             <div>
               <div class="section-title">Configurações</div>
-              <div class="section-sub">Perfil, equipe, integrações e backup</div>
+              <div class="section-sub">Perfil, valores do orçamento, equipe, integrações e backup</div>
             </div>
           </div>
+
+          <div class="tabs" id="settingsTabs">
+            <button class="tab-btn active" type="button" data-settings-tab="general">Geral</button>
+            <button class="tab-btn" type="button" data-settings-tab="quote"><i data-lucide="file-text" style="width:14px;height:14px;vertical-align:-2px;margin-right:6px"></i>Valores do orçamento</button>
+          </div>
+
+          <div id="settingsGeneral" class="tab-pane active">
 
           <div class="panel panel-pad" style="margin-bottom:14px">
             <div class="section-title" style="font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px"><i data-lucide="user-circle" style="width:18px;height:18px;color:var(--primary)"></i>Meu perfil</div>
@@ -1196,7 +1206,7 @@
             </div>
             <div class="field" style="margin-bottom:0">
               <label for="settingsAddress">Endereço base / ponto de partida</label>
-              <input type="text" id="settingsAddress" placeholder="Endereço de sa?da para c?lculo de rotas">
+              <input type="text" id="settingsAddress" placeholder="Endereço de saída para cálculo de rotas">
               <div class="hint">Usado como referência nas rotas quando o GPS não estiver disponível.</div>
             </div>
             <div style="margin-top:14px;display:flex;justify-content:flex-end">
@@ -1267,7 +1277,7 @@
             <div class="field-row">
               <div class="field">
                 <label for="sharedLocLabel">Nome / remetente</label>
-                <input type="text" id="sharedLocLabel" placeholder="Ex.: Cliente Jo?o / Técnico Felipe">
+                <input type="text" id="sharedLocLabel" placeholder="Ex.: Cliente João / Técnico Felipe">
               </div>
               <div class="field">
                 <label for="sharedLocInput">Link, coordenadas ou endereço</label>
@@ -1331,13 +1341,76 @@
                 <div class="list-icon cyan"><i data-lucide="smartphone"></i></div>
                 <div style="flex:1;min-width:0">
                   <div class="li-title" id="appVersionLabel">Victor Refrigerações</div>
-                  <div class="li-sub" id="appVersionSub">Verificando vers?o...</div>
-                  <div id="updateStatus" style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.45">Ao abrir o app, ele verifica automaticamente se existe vers?o nova no GitHub.</div>
+                  <div class="li-sub" id="appVersionSub">Verificando versão...</div>
+                  <div id="updateStatus" style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.45">Ao abrir o app, ele verifica automaticamente se existe versão nova no GitHub.</div>
                 </div>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
                 <button class="btn btn-primary" id="btnCheckUpdate" style="min-height:44px"><i data-lucide="download"></i>Verificar atualização</button>
                 <button class="btn btn-ghost" id="btnOpenRelease" style="min-height:44px;display:none"><i data-lucide="external-link"></i>Abrir download</button>
+              </div>
+            </div>
+          </div>
+
+          </div><!-- /settingsGeneral -->
+
+          <div id="settingsQuoteTab" class="tab-pane">
+            <div class="panel panel-pad" style="margin-bottom:14px">
+              <div class="section-title" style="font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px"><i data-lucide="receipt-text" style="width:18px;height:18px;color:var(--primary)"></i>Valores padrão do orçamento (PDF)</div>
+              <div class="setting-desc">Defina aqui o preço de cada serviço e material do modelo de orçamento. Ao criar um orçamento, os valores vêm preenchidos automaticamente; o que não for usado não aparece no PDF.</div>
+            </div>
+
+            <div class="panel panel-pad" style="margin-bottom:14px">
+              <div class="section-title" style="font-size:14px;margin-bottom:10px">SERVIÇOS — preço por unidade (R$)</div>
+              <div class="qt-grid">
+                <div class="qt-row"><label for="qtS_instalacao">Instalação de ar-condicionado <span>serv.</span></label><input type="number" class="input qt-price" id="qtS_instalacao" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtS_montagem">Montagem de ar-condicionado <span>serv.</span></label><input type="number" class="input qt-price" id="qtS_montagem" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtS_higienizacao">Higienização <span>serv.</span></label><input type="number" class="input qt-price" id="qtS_higienizacao" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtS_pontoEnergia">Ponto de energia (quando não houver) <span>un.</span></label><input type="number" class="input qt-price" id="qtS_pontoEnergia" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtS_cargaGas">Carga de gás <span>carga</span></label><input type="number" class="input qt-price" id="qtS_cargaGas" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtS_taxaVisita">Taxa de visita <span>visita</span></label><input type="number" class="input qt-price" id="qtS_taxaVisita" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtS_deslocamentoKm">Taxa de viagem / deslocamento para outra cidade <span>km</span></label><input type="number" class="input qt-price" id="qtS_deslocamentoKm" min="0" step="0.01" placeholder="0,00"></div>
+              </div>
+            </div>
+
+            <div class="panel panel-pad" style="margin-bottom:14px">
+              <div class="section-title" style="font-size:14px;margin-bottom:10px">MATERIAIS — preço por unidade (R$)</div>
+              <div class="qt-grid">
+                <div class="qt-row"><label for="qtM_tubulacaoCobre">Tubulação de cobre <span>metro</span></label><input type="number" class="input qt-price" id="qtM_tubulacaoCobre" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtM_isolamentoTermico">Isolamento térmico <span>metro</span></label><input type="number" class="input qt-price" id="qtM_isolamentoTermico" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtM_caboPP">Cabo PP / fio PP <span>metro</span></label><input type="number" class="input qt-price" id="qtM_caboPP" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtM_suporteCondensadora">Suporte da condensadora <span>un.</span></label><input type="number" class="input qt-price" id="qtM_suporteCondensadora" min="0" step="0.01" placeholder="0,00"></div>
+                <div class="qt-row"><label for="qtM_disjuntor">Disjuntor <span>un.</span></label><input type="number" class="input qt-price" id="qtM_disjuntor" min="0" step="0.01" placeholder="0,00"></div>
+              </div>
+            </div>
+
+            <div class="panel panel-pad" style="margin-bottom:14px">
+              <div class="section-title" style="font-size:14px;margin-bottom:10px">Padrões do PDF</div>
+              <div class="field-row-3">
+                <div class="field"><label for="qtValidity">Validade (dias)</label><input type="number" class="input" id="qtValidity" min="0" step="1" placeholder="15"></div>
+                <div class="field"><label for="qtWarranty">Garantia padrão</label><input type="text" class="input" id="qtWarranty" placeholder="Ex.: 90 dias"></div>
+                <div class="field"><label for="qtDeadline">Prazo de execução padrão</label><input type="text" class="input" id="qtDeadline" placeholder="Ex.: 1 dia útil"></div>
+              </div>
+              <div class="field"><label>Procedimentos marcados por padrão</label>
+                <div class="qt-checks">
+                  <label class="check-row"><input type="checkbox" id="qtProc_0"> Instalação das unidades interna e externa</label>
+                  <label class="check-row"><input type="checkbox" id="qtProc_1"> Teste de vazamento</label>
+                  <label class="check-row"><input type="checkbox" id="qtProc_2"> Vácuo na tubulação</label>
+                  <label class="check-row"><input type="checkbox" id="qtProc_3"> Teste de funcionamento</label>
+                  <label class="check-row"><input type="checkbox" id="qtProc_4"> Limpeza de filtros e serpentina</label>
+                  <label class="check-row"><input type="checkbox" id="qtProc_5"> Instalação da tubulação</label>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:0"><label>Forma de pagamento padrão</label>
+                <div class="qt-checks">
+                  <label class="check-row"><input type="checkbox" id="qtPay_pix"> Pix</label>
+                  <label class="check-row"><input type="checkbox" id="qtPay_din"> Dinheiro</label>
+                  <label class="check-row"><input type="checkbox" id="qtPay_deb"> Débito</label>
+                  <label class="check-row"><input type="checkbox" id="qtPay_cre"> Crédito</label>
+                </div>
+              </div>
+              <div style="margin-top:14px;display:flex;justify-content:flex-end">
+                <button class="btn btn-primary" id="btnSaveQuoteTemplate"><i data-lucide="save"></i>Salvar valores do template</button>
               </div>
             </div>
           </div>
@@ -1392,7 +1465,7 @@
 
         <i data-lucide="file-text"></i>
 
-        <span>Or?amentos</span>
+        <span>Orçamentos</span>
 
       </button>
 
@@ -1503,6 +1576,7 @@
   <script src="js/clientes.js"></script>
   <script src="js/servicos.js"></script>
   <script src="js/agenda.js"></script>
+  <script src="js/quote.js"></script>
   <script src="js/financeiro.js"></script>
   <script src="js/settings.js"></script>
   <script src="js/mapa.js"></script>

@@ -801,147 +801,236 @@
   function openBudgetModal(budgetId=null, presetClientId=null){
 
     const b = budgetId ? db.budgets.find(x=>x.id===budgetId) : null;
-
     const isEdit = !!b;
-
+    const tpl = getQuoteTemplate();
+    const q = normalizeQuoteFromBudget(b || {});
     const clientOptions = `<option value="">Selecione...</option>` + db.clients.map(c => `<option value="${c.id}" ${(b?.clientId||presetClientId||'')===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
-
-    openModal({
-
-      title: isEdit ? 'Editar orçamento' : 'Novo orçamento',
-
-      subtitle: 'Controle valores de serviço, materiais e pagamento.',
-
-      content: `
-
-        <div class="form-grid">
-
-          <div class="field"><label>Cliente *</label><select class="input" id="fBudClient">${clientOptions}</select></div>
-
-          <div class="field"><label>Data</label><input class="input" id="fBudDate" type="date" value="${esc((b?.date||todayISO()).slice(0,10))}"></div>
-
-          <div class="field full"><label>Descrição</label><input class="input" id="fBudDesc" value="${esc(b?.description || '')}" placeholder="Ex.: Instalação + material"></div>
-
-          <div class="field"><label>Mão de obra (R$)</label><input class="input" id="fBudLabor" type="number" step="0.01" min="0" value="${esc(b?.labor ?? 0)}"></div>
-
-          <div class="field"><label>Materiais (R$)</label><input class="input" id="fBudMaterials" type="number" step="0.01" min="0" value="${esc(b?.materials ?? 0)}"></div>
-
-          <div class="field"><label>Valor total (R$)</label><input class="input" id="fBudTotal" type="number" step="0.01" min="0" value="${esc(b?.total ?? 0)}"></div>
-
-          <div class="field"><label>Valor pago (R$)</label><input class="input" id="fBudPaid" type="number" step="0.01" min="0" value="${esc(b?.paid ?? 0)}"></div>
-
-          <div class="field"><label>Status</label><select class="input" id="fBudStatus">${['Pendente','Aprovado','Parcial','Pago','Cancelado'].map(s=>`<option ${(b?.status||'Pendente')===s?'selected':''}>${s}</option>`).join('')}</select></div>
-
-          <div class="field"><label>Forma de pagamento</label><input class="input" id="fBudPayMethod" value="${esc(b?.paymentMethod || '')}" placeholder="Pix, cartão, dinheiro..."></div>
-
-          <div class="field full"><label>Observações</label><textarea class="input" id="fBudNotes" style="min-height:90px">${esc(b?.notes || '')}</textarea></div>
-
-        </div>`,
-
-      footer: `
-
-        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteBudModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
-
-        ${isEdit ? `<button class="btn btn-secondary" id="btnPdfBudModal"><i data-lucide="file-text"></i>Gerar PDF</button>` : ''}
-
-        <div style="flex:1"></div>
-
-        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
-
-        <button class="btn btn-primary" id="btnSaveBud"><i data-lucide="save"></i>Salvar orçamento</button>`
-
-    });
-
-    const recalc = () => {
-
-      const labor = Number(val('fBudLabor')||0);
-
-      const materials = Number(val('fBudMaterials')||0);
-
-      const totalEl = document.getElementById('fBudTotal');
-
-      if(document.activeElement !== totalEl || !totalEl.dataset.touched){
-
-        totalEl.value = (labor + materials).toFixed(2);
-
-      }
-
-      const total = Number(val('fBudTotal')||0);
-
-      const paid = Number(val('fBudPaid')||0);
-
-      const status = document.getElementById('fBudStatus');
-
-      if(paid <= 0 && status.value === 'Pago') status.value = 'Pendente';
-
-      if(paid >= total && total > 0) status.value = 'Pago';
-
-      else if(paid > 0 && paid < total && status.value === 'Pago') status.value = 'Parcial';
-
+    const itemQty = (key) => { const it = q.services.find(x=>x.key===key) || q.materials.find(x=>x.key===key); return it ? String(it.qty).replace('.', ',') : ''; };
+    const itemPrice = (key, kind) => {
+      const it = (kind==='S' ? q.services : q.materials).find(x=>x.key===key);
+      if(it) return it.unitPrice;
+      const def = kind==='S' ? quoteServiceByKey(key) : quoteMaterialByKey(key);
+      return def.priceKey ? (kind==='S' ? tpl.servicePrices[def.priceKey] : tpl.materialPrices[def.priceKey]) : 0;
+    };
+    const itemDesc = (key, kind) => {
+      const it = (kind==='S' ? q.services : q.materials).find(x=>x.key===key);
+      return it ? (it.desc || '') : '';
     };
 
-    ['fBudLabor','fBudMaterials','fBudPaid'].forEach(id => document.getElementById(id).addEventListener('input', recalc));
+    const serviceRows = QUOTE_SERVICES.map(s => `
+      <div class="quote-line" data-qline="S_${s.key}">
+        <div class="quote-line-name">${escapeHtml(s.label)}<small>${escapeHtml(s.desc || s.unit)}</small></div>
+        <input class="input" type="number" min="0" step="0.5" id="bqQ_S_${s.key}" data-qty="S_${s.key}" placeholder="0" value="${esc(itemQty(s.key))}" aria-label="Quantidade">
+        <input class="input" type="number" min="0" step="0.01" id="bqP_S_${s.key}" data-price="S_${s.key}" value="${esc(itemPrice(s.key,'S'))}" aria-label="Preço unitário">
+        <div class="quote-line-val" id="bqV_S_${s.key}" style="text-align:right;font-weight:700;font-size:12px">R$ 0,00</div>
+        ${s.key==='outroServico' ? `<input type="hidden" id="bqD_S_${s.key}" value="${esc(itemDesc(s.key,'S'))}">` : ''}
+      </div>`).join('');
 
-    document.getElementById('fBudTotal').addEventListener('input', () => { document.getElementById('fBudTotal').dataset.touched = '1'; });
+    const materialRows = QUOTE_MATERIALS.map(m => `
+      <div class="quote-line" data-qline="M_${m.key}">
+        <div class="quote-line-name">${escapeHtml(m.label)}<small>${escapeHtml(m.unit)}</small></div>
+        <input class="input" type="number" min="0" step="0.5" id="bqQ_M_${m.key}" data-qty="M_${m.key}" placeholder="0" value="${esc(itemQty(m.key))}" aria-label="Quantidade">
+        <input class="input" type="number" min="0" step="0.01" id="bqP_M_${m.key}" data-price="M_${m.key}" value="${esc(itemPrice(m.key,'M'))}" aria-label="Preço unitário">
+        <div class="quote-line-val" id="bqV_M_${m.key}" style="text-align:right;font-weight:700;font-size:12px">R$ 0,00</div>
+        ${m.key==='outroMaterial' ? `<input type="hidden" id="bqD_M_${m.key}" value="${esc(itemDesc(m.key,'M'))}">` : ''}
+      </div>`).join('');
+
+    openModal({
+      title: isEdit ? 'Editar orçamento' : 'Novo orçamento',
+      subtitle: 'Modelo Victor Refrigerações — somente os itens com quantidade aparecem no PDF.',
+      content: `
+        <div class="form-grid">
+          <div class="field"><label>Cliente *</label><select class="input" id="fBudClient">${clientOptions}</select></div>
+          <div class="field"><label>Data</label><input class="input" id="fBudDate" type="date" value="${esc(q.date)}"></div>
+          <div class="field"><label>Validade</label><input class="input" id="fBudValidity" type="date" value="${esc(q.validityDate)}"></div>
+          <div class="field"><label>Nº do orçamento (opcional)</label><input class="input" id="fBudNumber" value="${esc(q.number)}" placeholder="Ex.: 001"></div>
+          <div class="field full"><label>Descrição interna</label><input class="input" id="fBudDesc" value="${esc(b?.description || '')}" placeholder="Ex.: Instalação split quarto"></div>
+        </div>
+
+        <div class="quote-sec">
+          <div class="quote-sec-head">SERVIÇOS — informe a quantidade e o preço unitário</div>
+          <div class="quote-rows">
+            <div class="quote-line quote-line-head"><span>Descrição</span><span style="text-align:right">Qtd.</span><span style="text-align:right">Unit. R$</span><span class="quote-line-val">Valor</span></div>
+            ${serviceRows}
+            <div class="field" style="padding:8px 0 2px;margin:0"><label>Descrição de "Outro serviço" (se usado)</label><input class="input" id="bqD_S_outroServico" value="${esc(itemDesc('outroServico','S'))}" placeholder="Ex.: Troca de tubulação"></div>
+          </div>
+        </div>
+
+        <div class="quote-sec">
+          <div class="quote-sec-head">MATERIAIS — informe a metragem / quantidade</div>
+          <div class="quote-rows">
+            <div class="quote-line quote-line-head"><span>Descrição</span><span style="text-align:right">Qtd.</span><span style="text-align:right">Unit. R$</span><span class="quote-line-val">Valor</span></div>
+            ${materialRows}
+            <div class="field" style="padding:8px 0 2px;margin:0"><label>Descrição de "Outro material" (se usado)</label><input class="input" id="bqD_M_outroMaterial" value="${esc(itemDesc('outroMaterial','M'))}" placeholder="Ex.: Fita isolante"></div>
+          </div>
+        </div>
+
+        <div class="quote-total"><span>Subtotal serviços: <span id="bqSubServ">R$ 0,00</span> • Materiais: <span id="bqSubMat">R$ 0,00</span></span><b id="bqGrandTotal">R$ 0,00</b></div>
+
+        <div class="quote-sec">
+          <div class="quote-sec-head">APARELHO / AMBIENTE (opcional)</div>
+          <div class="form-grid" style="padding:10px 12px 0">
+            <div class="field"><label>Aparelho / BTUs</label><input class="input" id="fBudEquip" value="${esc(q.equip)}" placeholder="Ex.: Split 12.000 BTUs"></div>
+            <div class="field"><label>Ambiente</label><input class="input" id="fBudAmbient" value="${esc(q.ambient)}" placeholder="Ex.: Quarto"></div>
+            <div class="field"><label>Tipo</label><select class="input" id="fBudEquipType"><option value="">—</option>${QUOTE_EQUIP_TYPES.map(t=>`<option ${q.equipType===t?'selected':''}>${t}</option>`).join('')}</select></div>
+            <div class="field"><label>Tensão</label><select class="input" id="fBudVoltage"><option value="">—</option>${QUOTE_VOLTAGES.map(v=>`<option ${q.voltage===v?'selected':''}>${v}</option>`).join('')}</select></div>
+          </div>
+        </div>
+
+        <div class="quote-sec">
+          <div class="quote-sec-head">PROCEDIMENTOS (marque os que serão feitos)</div>
+          <div class="qt-checks" style="padding:10px 12px">
+            ${QUOTE_PROCEDURES.map((label,i)=>`<label class="check-row"><input type="checkbox" id="bqProc_${i}" ${q.procedures.includes(i)?'checked':''}> ${escapeHtml(label)}</label>`).join('')}
+          </div>
+        </div>
+
+        <div class="quote-sec">
+          <div class="quote-sec-head">INFORMAÇÕES ADICIONAIS</div>
+          <div class="form-grid" style="padding:10px 12px 0">
+            <div class="field"><label>Garantia</label><input class="input" id="fBudWarranty" value="${esc(q.warranty)}" placeholder="Ex.: 90 dias"></div>
+            <div class="field"><label>Prazo de execução</label><input class="input" id="fBudDeadline" value="${esc(q.executionDeadline)}" placeholder="Ex.: 1 dia útil"></div>
+            <div class="field full"><label>Pagamento</label>
+              <div class="qt-checks">${QUOTE_PAYMENTS.map(p=>`<label class="check-row"><input type="checkbox" id="bqPay_${p.key}" ${q.payments.includes(p.key)?'checked':''}> ${p.label}</label>`).join('')}</div>
+            </div>
+            <div class="field full"><label>Parcelas (opcional)</label><input class="input" id="fBudInstallments" value="${esc(q.installments)}" placeholder="Ex.: 2x sem juros"></div>
+            <div class="field full"><label>Observações</label><textarea class="input" id="fBudNotes" style="min-height:70px">${esc(q.notes)}</textarea></div>
+          </div>
+        </div>
+
+        <div class="quote-sec">
+          <div class="quote-sec-head">CONTROLE FINANCEIRO</div>
+          <div class="form-grid" style="padding:10px 12px 0">
+            <div class="field"><label>Valor pago (R$)</label><input class="input" id="fBudPaid" type="number" step="0.01" min="0" value="${esc(b?.paid ?? 0)}"></div>
+            <div class="field"><label>Status</label><select class="input" id="fBudStatus">${['Pendente','Aprovado','Parcial','Pago','Cancelado'].map(s=>`<option ${(b?.status||'Pendente')===s?'selected':''}>${s}</option>`).join('')}</select></div>
+          </div>
+        </div>`,
+      footer: `
+        ${isEdit ? `<button class="btn btn-danger" id="btnDeleteBudModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
+        ${isEdit ? `<button class="btn btn-secondary" id="btnPdfBudModal"><i data-lucide="file-text"></i>Gerar PDF</button>` : ''}
+        <div style="flex:1"></div>
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveBud"><i data-lucide="save"></i>Salvar</button>
+        <button class="btn btn-primary" id="btnSavePdfBud"><i data-lucide="file-text"></i>Salvar e PDF</button>`
+    });
+
+    const collectQuote = () => {
+      const parseNum = (id) => { const n = Number(String(val(id) || '').replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : 0; };
+      const services = QUOTE_SERVICES.map(s => ({
+        key: s.key,
+        desc: s.key === 'outroServico' ? val('bqD_S_outroServico').trim() : '',
+        qty: parseNum('bqQ_S_' + s.key),
+        unitPrice: parseNum('bqP_S_' + s.key)
+      })).filter(it => it.qty > 0);
+      const materials = QUOTE_MATERIALS.map(m => ({
+        key: m.key,
+        desc: m.key === 'outroMaterial' ? val('bqD_M_outroMaterial').trim() : '',
+        qty: parseNum('bqQ_M_' + m.key),
+        unitPrice: parseNum('bqP_M_' + m.key)
+      })).filter(it => it.qty > 0);
+      return {
+        number: val('fBudNumber').trim(),
+        date: val('fBudDate') || todayISO(),
+        validityDate: val('fBudValidity'),
+        equip: val('fBudEquip').trim(),
+        equipType: val('fBudEquipType'),
+        voltage: val('fBudVoltage'),
+        ambient: val('fBudAmbient').trim(),
+        services,
+        materials,
+        procedures: QUOTE_PROCEDURES.map((_, i) => i).filter(i => !!document.getElementById('bqProc_' + i)?.checked),
+        warranty: val('fBudWarranty').trim(),
+        executionDeadline: val('fBudDeadline').trim(),
+        payments: QUOTE_PAYMENTS.map(p => p.key).filter(k => !!document.getElementById('bqPay_' + k)?.checked),
+        installments: val('fBudInstallments').trim(),
+        notes: val('fBudNotes').trim()
+      };
+    };
+
+    const recalc = () => {
+      const quote = { services: [], materials: [] };
+      QUOTE_SERVICES.forEach(s => {
+        const qty = Number(String(val('bqQ_S_' + s.key) || '').replace(',', '.')) || 0;
+        const price = Number(String(val('bqP_S_' + s.key) || '').replace(',', '.')) || 0;
+        if(qty > 0) quote.services.push({ qty, unitPrice: price });
+        const el = document.getElementById('bqV_S_' + s.key);
+        if(el) el.textContent = fmtMoney(qty * price);
+      });
+      QUOTE_MATERIALS.forEach(m => {
+        const qty = Number(String(val('bqQ_M_' + m.key) || '').replace(',', '.')) || 0;
+        const price = Number(String(val('bqP_M_' + m.key) || '').replace(',', '.')) || 0;
+        if(qty > 0) quote.materials.push({ qty, unitPrice: price });
+        const el = document.getElementById('bqV_M_' + m.key);
+        if(el) el.textContent = fmtMoney(qty * price);
+      });
+      const t = calcQuoteTotals(quote);
+      const setTxt = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
+      setTxt('bqSubServ', fmtMoney(t.services));
+      setTxt('bqSubMat', fmtMoney(t.materials));
+      setTxt('bqGrandTotal', fmtMoney(t.total));
+      const status = document.getElementById('fBudStatus');
+      const paid = Number(val('fBudPaid') || 0);
+      if(status){
+        if(paid <= 0 && status.value === 'Pago') status.value = 'Pendente';
+        if(paid >= t.total && t.total > 0) status.value = 'Pago';
+        else if(paid > 0 && paid < t.total && status.value === 'Pago') status.value = 'Parcial';
+      }
+    };
+
+    document.querySelectorAll('[data-qty], [data-price], #fBudPaid').forEach(el => el.addEventListener('input', recalc));
+    const dateEl = document.getElementById('fBudDate');
+    const validityEl = document.getElementById('fBudValidity');
+    if(dateEl && validityEl){
+      dateEl.addEventListener('change', () => {
+        if(!validityEl.dataset.touched || !validityEl.value) validityEl.value = addDaysISO(dateEl.value, tpl.validityDays);
+        recalc();
+      });
+      validityEl.addEventListener('input', () => { validityEl.dataset.touched = '1'; });
+    }
 
     document.getElementById('btnCancelModal').onclick = closeModal;
-
     if(isEdit) document.getElementById('btnDeleteBudModal').onclick = () => { closeModal(); deleteBudget(b.id); };
     if(isEdit){
       const pdfBtn = document.getElementById('btnPdfBudModal');
       if(pdfBtn) pdfBtn.onclick = () => { generateBudgetPDF(b.id); };
     }
 
-    document.getElementById('btnSaveBud').onclick = () => {
-
+    const save = (makePdf) => {
       const clientId = val('fBudClient');
-
       if(!clientId){ showToast('Selecione um cliente.', 'error'); return; }
-
-      const total = Number(val('fBudTotal')||0);
-
-      const paid = Number(val('fBudPaid')||0);
-
+      const quote = collectQuote();
+      const totals = calcQuoteTotals(quote);
+      const paid = Number(val('fBudPaid') || 0) || 0;
       let status = val('fBudStatus');
-
-      if(total > 0 && paid >= total) status = 'Pago';
-
-      else if(paid > 0 && paid < total && status === 'Pendente') status = 'Parcial';
-
+      if(totals.total > 0 && paid >= totals.total) status = 'Pago';
+      else if(paid > 0 && paid < totals.total && status === 'Pendente') status = 'Parcial';
+      const descParts = quote.services.map(it => quoteServiceByKey(it.key).label);
+      const description = val('fBudDesc').trim() || descParts.join(' + ');
       const payload = {
-
         clientId,
-
-        date: val('fBudDate') || todayISO(),
-
-        description: val('fBudDesc').trim(),
-
-        labor: Number(val('fBudLabor')||0),
-
-        materials: Number(val('fBudMaterials')||0),
-
-        total,
-
+        date: quote.date,
+        description,
+        labor: totals.services,
+        materials: totals.materials,
+        total: totals.total,
         paid,
-
         status,
-
-        paymentMethod: val('fBudPayMethod').trim(),
-
-        notes: val('fBudNotes').trim()
-
+        paymentMethod: quote.payments.map(k => (QUOTE_PAYMENTS.find(p => p.key === k) || {}).label).filter(Boolean).join(', '),
+        notes: quote.notes,
+        quote
       };
-
-      if(isEdit) Object.assign(b, payload, { updatedAt: nowISO() }); else db.budgets.push({ id: uid(), createdAt: nowISO(), updatedAt: nowISO(), ...payload });
-
+      let saved = b;
+      if(isEdit) Object.assign(b, payload, { updatedAt: nowISO() });
+      else { saved = { id: uid(), createdAt: nowISO(), updatedAt: nowISO(), ...payload }; db.budgets.push(saved); }
       saveDB(); closeModal(); render();
-
       if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
-
       showToast(isEdit ? 'Orçamento atualizado.' : 'Orçamento criado.', 'success');
-
+      if(makePdf && saved) generateBudgetPDF(saved.id);
     };
 
+    document.getElementById('btnSaveBud').onclick = () => save(false);
+    const savePdfBtn = document.getElementById('btnSavePdfBud');
+    if(savePdfBtn) savePdfBtn.onclick = () => save(true);
+    recalc();
   }
 
   function deleteBudget(id){
@@ -1301,6 +1390,11 @@
 
     // settings
 
+    document.querySelectorAll('[data-settings-tab]').forEach(el => {
+      el.addEventListener('click', () => showSettingsTab(el.dataset.settingsTab));
+    });
+    on('btnSaveQuoteTemplate','click', saveQuoteTemplateFromForm);
+    on('btnQuoteTemplateSettings','click', () => { showScreen('settings'); showSettingsTab('quote'); });
     on('btnSaveSettings','click', saveSettingsFromForm);
     on('btnSaveProfileCard','click', saveProfileFromSettings);
     on('btnPickProfilePhoto','click', ()=>document.getElementById('profilePhotoInput')?.click());

@@ -1015,3 +1015,25 @@ input.input, select.input, textarea.input{border-radius:12px;}
   #screen-route .map-chip span{display:none}
   #screen-route .map-chip{padding:10px; min-width:42px; justify-content:center}
 }
+
+/* Valores padrão do template de orçamento + itens do orçamento */
+.qt-grid{display:flex;flex-direction:column;gap:8px}
+.qt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.02)}
+.qt-row label{font-size:13px;font-weight:600;line-height:1.35;flex:1;min-width:0}
+.qt-row label span{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;color:var(--text-muted);background:rgba(57,184,255,.10);padding:1px 6px;border-radius:6px}
+.qt-price{width:120px;flex:0 0 120px;text-align:right;padding:8px 10px;height:40px}
+.qt-checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:6px}
+@media (max-width:640px){.qt-checks{grid-template-columns:1fr}.qt-price{width:104px;flex:0 0 104px}}
+.quote-sec{margin-top:14px;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
+.quote-sec-head{background:rgba(57,184,255,.09);padding:9px 12px;font-size:12px;font-weight:800;letter-spacing:.4px;color:var(--primary)}
+.quote-rows{padding:4px 10px}
+.quote-line{display:grid;grid-template-columns:1fr 74px 104px 104px;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.quote-line:last-child{border-bottom:none}
+.quote-line-name{font-size:12px;font-weight:600;line-height:1.3;min-width:0;word-break:break-word}
+.quote-line-name small{display:block;font-weight:400;color:var(--text-muted);font-size:10px;margin-top:2px}
+.quote-line .input{height:36px;padding:6px 8px;font-size:12px;text-align:right}
+.quote-line-head{font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:.3px}
+.quote-line-head span{text-align:right}
+.quote-total{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-top:10px;border-radius:12px;background:rgba(57,184,255,.12);border:1px solid rgba(57,184,255,.22);font-weight:800}
+.quote-total b{font-size:16px;color:var(--primary)}
+@media (max-width:640px){.quote-line{grid-template-columns:1fr 62px 88px}.quote-line .quote-line-val{display:none}}
