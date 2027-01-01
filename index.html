@@ -89,6 +89,11 @@
 
         <button class="icon-btn primary" id="btnQuickAdd" title="Novo" aria-label="Novo"><i data-lucide="plus"></i></button>
 
+        <button class="profile-avatar-btn" id="btnProfileAvatar" title="Meu perfil" aria-label="Meu perfil">
+          <span class="profile-avatar-fallback" id="topbarAvatarFallback">?</span>
+          <img id="topbarAvatarImg" alt="Perfil" style="display:none" />
+        </button>
+
       </div>
 
     </header>
@@ -104,6 +109,8 @@
         <button class="rail-btn" data-screen="clients"><i data-lucide="users"></i><span>Clientes</span></button>
 
         <button class="rail-btn" data-screen="services"><i data-lucide="wrench"></i><span>Serviços</span></button>
+
+        <button class="rail-btn" data-screen="finance"><i data-lucide="file-text"></i><span>Or?amentos</span></button>
 
         <button class="rail-btn" data-screen="library"><i data-lucide="book-open"></i><span>Biblioteca</span></button>
 
@@ -809,13 +816,13 @@
 
             <button class="menu-card" data-go="finance">
 
-              <div class="mc-icon" style="background:var(--success-soft);color:var(--success)"><i data-lucide="wallet"></i></div>
+              <div class="mc-icon" style="background:var(--success-soft);color:var(--success)"><i data-lucide="file-text"></i></div>
 
               <div class="mc-body">
 
-                <div class="mc-title">Financeiro</div>
+                <div class="mc-title">Or?amentos</div>
 
-                <div class="mc-sub">Orçamentos, pagamentos, recebidos e valores pendentes</div>
+                <div class="mc-sub">Criar or?amento, gerar PDF, controlar pagamentos e hist?rico</div>
 
               </div>
 
@@ -993,7 +1000,7 @@
 
             <div>
 
-              <div class="section-title">Financeiro</div>
+              <div class="section-title">Or?amentos</div>
 
               <div class="section-sub">Orçamentos, recebimentos e pendências</div>
 
@@ -1109,230 +1116,230 @@
 
           </div>
 
+        
+          <div class="panel" style="margin-top:14px">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">PDFs de orçamento (histórico)</div>
+                <div class="panel-sub">Cada gera??o salva registro com data de cria??o e modifica??o para contestação de preço.</div>
+              </div>
+            </div>
+            <div id="budgetDocsList" class="list"></div>
+          </div>
+
         </section>
 
 
 
         <!-- SETTINGS -->
 
-        <section class="screen" id="screen-settings">
+                <section class="screen" id="screen-settings">
 
           <button class="back-link" data-back="more"><i data-lucide="arrow-left"></i> Voltar</button>
 
           <div class="section-head">
-
             <div>
-
               <div class="section-title">Configurações</div>
-
-              <div class="section-sub">Personalize o aplicativo e gerencie seus dados</div>
-
+              <div class="section-sub">Perfil, equipe, integrações e backup</div>
             </div>
-
           </div>
 
-
+          <div class="panel panel-pad" style="margin-bottom:14px">
+            <div class="section-title" style="font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px"><i data-lucide="user-circle" style="width:18px;height:18px;color:var(--primary)"></i>Meu perfil</div>
+            <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+              <div id="profilePhotoPreview" style="width:72px;height:72px;border-radius:22px;border:1px solid #2a3c50;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px;color:#08131d;background:#39b8ff;flex:0 0 72px">?</div>
+              <div style="flex:1;min-width:220px">
+                <div class="hint" id="profilePhotoHint" style="margin:0 0 10px 0">Sem foto: o app vai mostrar suas iniciais.</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-secondary btn-sm" id="btnPickProfilePhoto" type="button"><i data-lucide="camera"></i>Escolher foto</button>
+                  <button class="btn btn-ghost btn-sm" id="btnRemoveProfilePhoto" type="button"><i data-lucide="trash-2"></i>Remover foto</button>
+                  <input type="file" id="profilePhotoInput" accept="image/*" class="hidden">
+                </div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="profileName">Seu nome</label>
+                <input type="text" id="profileName" placeholder="Ex.: Felipe">
+              </div>
+              <div class="field">
+                <label for="profileColor">Cor do avatar</label>
+                <input type="color" id="profileColor" value="#39b8ff" style="height:48px;padding:6px">
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:4px">
+              <button class="btn btn-primary" id="btnSaveProfileCard"><i data-lucide="save"></i>Salvar perfil</button>
+            </div>
+          </div>
 
           <div class="panel panel-pad" style="margin-bottom:14px">
-
-            <div class="section-title" style="font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px"><i data-lucide="user-circle" style="width:18px;height:18px;color:var(--primary)"></i>Perfil do técnico</div>
-
+            <div class="section-title" style="font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:8px"><i data-lucide="building-2" style="width:18px;height:18px;color:var(--primary)"></i>Empresa / contato</div>
             <div class="field-row">
-
               <div class="field">
-
-                <label for="settingsName">Seu nome (saudação)</label>
-
-                <input type="text" id="settingsName" placeholder="Ex.: João Silva">
-
+                <label for="settingsName">Nome no app (saudação)</label>
+                <input type="text" id="settingsName" placeholder="Ex.: Felipe">
               </div>
-
               <div class="field">
-
                 <label for="settingsCompany">Nome da empresa (opcional)</label>
-
-                <input type="text" id="settingsCompany" placeholder="Ex.: JS Climatização">
-
+                <input type="text" id="settingsCompany" placeholder="Ex.: Victor Refrigerações">
               </div>
-
             </div>
-
             <div class="field-row">
-
               <div class="field">
-
                 <label for="settingsPhone">Telefone/WhatsApp profissional</label>
-
                 <input type="text" id="settingsPhone" placeholder="(00) 00000-0000">
-
               </div>
-
               <div class="field">
-
                 <label for="settingsCity">Cidade base (para rotas)</label>
-
                 <input type="text" id="settingsCity" placeholder="Ex.: São Paulo - SP">
-
               </div>
-
             </div>
-
             <div class="field" style="margin-bottom:0">
-
               <label for="settingsAddress">Endereço base / ponto de partida</label>
-
-              <input type="text" id="settingsAddress" placeholder="Endereço de saída para cálculo de rotas">
-
+              <input type="text" id="settingsAddress" placeholder="Endereço de sa?da para c?lculo de rotas">
               <div class="hint">Usado como referência nas rotas quando o GPS não estiver disponível.</div>
-
             </div>
-
             <div style="margin-top:14px;display:flex;justify-content:flex-end">
-
               <button class="btn btn-primary" id="btnSaveSettings"><i data-lucide="save"></i>Salvar configurações</button>
-
             </div>
-
           </div>
-
-
 
           <div class="panel panel-pad" style="margin-bottom:14px">
-
-            <div class="section-title" style="font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i data-lucide="database" style="width:18px;height:18px;color:var(--primary)"></i>Dados e backup</div>
-
-            <div class="setting-row">
-
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px">
               <div>
-
-                <div class="setting-title">Dados de demonstração</div>
-
-                <div class="setting-desc">Restaura clientes, equipamentos, serviços, agenda, notas, orçamentos e coordenadas de exemplo.</div>
-
+                <div class="section-title" style="font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i data-lucide="users" style="width:18px;height:18px;color:var(--primary)"></i>Equipe / técnicos</div>
+                <div class="setting-desc">Cadastre técnicos com nome, cor e foto (ou iniciais). Use para organizar atendimentos e enviar localização.</div>
               </div>
-
-              <button class="btn btn-secondary btn-sm" id="btnResetDemo">Carregar dados de exemplo</button>
-
+              <button class="btn btn-secondary btn-sm" id="btnAddTechnician"><i data-lucide="plus"></i>Novo técnico</button>
             </div>
-
-            <div class="setting-row">
-
-              <div>
-
-                <div class="setting-title">Exportar backup</div>
-
-                <div class="setting-desc">Baixe um arquivo JSON com todos os dados salvos no aplicativo.</div>
-
-              </div>
-
-              <button class="btn btn-secondary btn-sm" id="btnExportData">Exportar</button>
-
-            </div>
-
-            <div class="setting-row">
-
-              <div>
-
-                <div class="setting-title">Importar backup</div>
-
-                <div class="setting-desc">Restaure dados a partir de um arquivo JSON exportado anteriormente.</div>
-
-              </div>
-
-              <div>
-
-                <input type="file" id="importFile" accept="application/json" class="hidden">
-
-                <button class="btn btn-secondary btn-sm" id="btnImportData">Importar</button>
-
-              </div>
-
-            </div>
-
-            <div class="setting-row">
-
-              <div>
-
-                <div class="setting-title danger-text">Apagar todos os dados</div>
-
-                <div class="setting-desc">Remove todos os registros deste dispositivo. Esta ação não pode ser desfeita.</div>
-
-              </div>
-
-              <button class="btn btn-danger btn-sm" id="btnClearData">Apagar tudo</button>
-
-            </div>
-
-            <div class="setting-row">
-
-              <div>
-
-                <div class="setting-label">Carregar dados de exemplo</div>
-
-                <div class="setting-desc">Adiciona clientes, serviços e agenda de demonstração para você conhecer o app. Isso substitui os dados atuais.</div>
-
-              </div>
-
-              <button class="btn btn-secondary btn-sm" id="btnLoadDemo">Carregar exemplo</button>
-
-            </div>
-
+            <div id="techniciansList" class="list"></div>
           </div>
 
+          <div class="panel panel-pad" style="margin-bottom:14px">
+            <div class="section-title" style="font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i data-lucide="cloud" style="width:18px;height:18px;color:var(--primary)"></i>Supabase (nuvem)</div>
+            <div class="setting-desc" style="margin-bottom:12px">Sincronização opcional. O app continua salvando localmente (offline-first) e sincroniza quando configurado. Tabelas esperadas: <code>clients</code>, <code>technicians</code>, <code>budgets</code>, <code>services</code>, <code>agenda</code> (coluna <code>id</code>).</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="supabaseUrl">Supabase URL</label>
+                <input type="text" id="supabaseUrl" placeholder="https://SEU-PROJETO.supabase.co">
+              </div>
+              <div class="field">
+                <label for="supabaseAnonKey">Supabase anon key</label>
+                <input type="password" id="supabaseAnonKey" placeholder="Cole a anon key">
+              </div>
+            </div>
+            <label class="check-row" style="margin:4px 0 12px 0"><input type="checkbox" id="supabaseEnabled"> <span>Ativar sincronização Supabase</span></label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" id="btnSaveIntegrations"><i data-lucide="save"></i>Salvar integrações</button>
+              <button class="btn btn-secondary btn-sm" id="btnSyncSupabase"><i data-lucide="upload-cloud"></i>Enviar para Supabase</button>
+              <button class="btn btn-ghost btn-sm" id="btnPullSupabase"><i data-lucide="download-cloud"></i>Baixar/mesclar</button>
+            </div>
+          </div>
 
+          <div class="panel panel-pad" style="margin-bottom:14px">
+            <div class="section-title" style="font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i data-lucide="message-circle" style="width:18px;height:18px;color:var(--primary)"></i>WhatsApp (Baileys API)</div>
+            <div class="setting-desc" style="margin-bottom:12px">Conecte uma API Baileys (seu backend) para enviar mensagens/localização para técnicos. O app não guarda sessão do WhatsApp dentro do WebView; ele chama sua API.</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="baileysApiUrl">URL da API Baileys</label>
+                <input type="text" id="baileysApiUrl" placeholder="https://sua-api.com">
+              </div>
+              <div class="field">
+                <label for="baileysApiToken">Token (opcional)</label>
+                <input type="password" id="baileysApiToken" placeholder="Bearer / apikey">
+              </div>
+            </div>
+            <label class="check-row" style="margin:4px 0 12px 0"><input type="checkbox" id="baileysEnabled"> <span>Ativar envio por WhatsApp (API Baileys)</span></label>
+            <div class="hint">Para receber localizações automaticamente do WhatsApp no app, seu backend Baileys precisa encaminhar a localização para o Supabase/app (webhook). O app já aceita localizações recebidas pelo Android share e também permite salvar manualmente abaixo.</div>
+          </div>
+
+          <div class="panel panel-pad" style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px">
+              <div>
+                <div class="section-title" style="font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i data-lucide="map-pin" style="width:18px;height:18px;color:var(--primary)"></i>Localizações recebidas (48h)</div>
+                <div class="setting-desc">Localizações compartilhadas (WhatsApp/Android/manual) ficam salvas por 48 horas e somem automaticamente. Você também pode remover antes.</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-secondary btn-sm" id="btnCopyMyLocationLink"><i data-lucide="copy"></i>Copiar minha localização</button>
+                <button class="btn btn-ghost btn-sm" id="btnCleanupExpiredLocations"><i data-lucide="clock"></i>Limpar expiradas</button>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="sharedLocLabel">Nome / remetente</label>
+                <input type="text" id="sharedLocLabel" placeholder="Ex.: Cliente Jo?o / Técnico Felipe">
+              </div>
+              <div class="field">
+                <label for="sharedLocInput">Link, coordenadas ou endereço</label>
+                <input type="text" id="sharedLocInput" placeholder="Cole o link do Google Maps ou lat,lng">
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+              <button class="btn btn-primary btn-sm" id="btnSaveSharedLocation"><i data-lucide="plus"></i>Salvar localização</button>
+            </div>
+            <div id="sharedLocationsList" class="list"></div>
+          </div>
+
+          <div class="panel panel-pad" style="margin-bottom:14px">
+            <div class="section-title" style="font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px"><i data-lucide="database" style="width:18px;height:18px;color:var(--primary)"></i>Dados e backup</div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Exportar backup</div>
+                <div class="setting-desc">Baixe um arquivo JSON com todos os dados salvos no aplicativo.</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btnExportData">Exportar</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Importar backup</div>
+                <div class="setting-desc">Restaure dados a partir de um arquivo JSON exportado anteriormente.</div>
+              </div>
+              <div>
+                <input type="file" id="importFile" accept="application/json" class="hidden">
+                <button class="btn btn-secondary btn-sm" id="btnImportData">Importar</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Carregar dados de exemplo</div>
+                <div class="setting-desc">Adiciona clientes, serviços e agenda de demonstração. Substitui os dados atuais.</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btnResetDemo">Carregar exemplo</button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title danger-text">Apagar todos os dados</div>
+                <div class="setting-desc">Remove todos os registros deste dispositivo. Esta ação não pode ser desfeita.</div>
+              </div>
+              <button class="btn btn-danger btn-sm" id="btnClearData">Apagar tudo</button>
+            </div>
+          </div>
 
           <div class="panel panel-pad">
-
             <div class="section-title" style="font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px"><i data-lucide="shield-check" style="width:18px;height:18px;color:var(--primary)"></i>Sobre o aplicativo</div>
-
-            <p class="subtle" style="line-height:1.75">O <strong style="color:#e8f1f8">Victor Refrigerações</strong> salva os dados localmente no seu navegador/dispositivo (LocalStorage). As funções de mapa usam OpenStreetMap/Leaflet e, para cálculo de rota e geocodificação, consultam serviços públicos (OSRM/Nominatim) quando há internet. A localização GPS é usada somente com sua permissão, no próprio dispositivo.</p>
-
+            <p class="subtle" style="line-height:1.75">O <strong style="color:#e8f1f8">Victor Refrigerações</strong> salva os dados localmente no seu dispositivo (LocalStorage/IndexedDB). O GPS é usado somente com sua permissão. Mapas/rotas/geocodificação usam serviços online quando há internet; a distância por coordenadas funciona offline. Integrações Supabase/Baileys são opcionais.</p>
             <div class="chips" style="margin-top:12px">
-
               <span class="chip"><i data-lucide="smartphone"></i>Mobile-first</span>
-
               <span class="chip"><i data-lucide="wifi-off"></i>Dados offline</span>
-
               <span class="chip"><i data-lucide="map"></i>GPS + Rotas</span>
-
-              <span class="chip"><i data-lucide="hard-drive"></i>
-
-        <div class="section-title" style="margin-top:18px">Versão & atualização</div>
-
-        <div class="card">
-
-          <div class="list-item" style="align-items:flex-start">
-
-            <div class="list-icon cyan"><i data-lucide="smartphone"></i></div>
-
-            <div style="flex:1;min-width:0">
-
-              <div class="li-title" id="appVersionLabel">Victor Refrigerações</div>
-
-              <div class="li-sub" id="appVersionSub">Verificando versão...</div>
-
-              <div id="updateStatus" style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.45">Ao abrir o app, ele verifica automaticamente se existe versão nova no GitHub.</div>
-
+              <span class="chip"><i data-lucide="hard-drive"></i>Backup JSON</span>
             </div>
 
-          </div>
-
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-
-            <button class="btn btn-primary" id="btnCheckUpdate" style="min-height:44px"><i data-lucide="download"></i>Verificar atualização</button>
-
-            <button class="btn btn-ghost" id="btnOpenRelease" style="min-height:44px;display:none"><i data-lucide="external-link"></i>Abrir download</button>
-
-          </div>
-
-        </div>
-
-
-
-Backup JSON</span>
-
+            <div class="section-title" style="margin-top:18px">Versão & atualização</div>
+            <div class="card">
+              <div class="list-item" style="align-items:flex-start">
+                <div class="list-icon cyan"><i data-lucide="smartphone"></i></div>
+                <div style="flex:1;min-width:0">
+                  <div class="li-title" id="appVersionLabel">Victor Refrigerações</div>
+                  <div class="li-sub" id="appVersionSub">Verificando vers?o...</div>
+                  <div id="updateStatus" style="font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.45">Ao abrir o app, ele verifica automaticamente se existe vers?o nova no GitHub.</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+                <button class="btn btn-primary" id="btnCheckUpdate" style="min-height:44px"><i data-lucide="download"></i>Verificar atualização</button>
+                <button class="btn btn-ghost" id="btnOpenRelease" style="min-height:44px;display:none"><i data-lucide="external-link"></i>Abrir download</button>
+              </div>
             </div>
-
           </div>
 
         </section>
@@ -1376,6 +1383,16 @@ Backup JSON</span>
         <i data-lucide="wrench"></i>
 
         <span>Serviços</span>
+
+      </button>
+
+      <button class="nav-item" data-screen="finance">
+
+        <span class="nav-indicator"></span>
+
+        <i data-lucide="file-text"></i>
+
+        <span>Or?amentos</span>
 
       </button>
 

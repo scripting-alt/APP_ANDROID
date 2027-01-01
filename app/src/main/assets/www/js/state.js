@@ -11,6 +11,34 @@
 
   const LEGACY_KEY = 'climapro_v1';
 
+  const PROFILE_COLORS = ['#39b8ff','#35d39a','#ffbf47','#ff6f6f','#a78bfa','#22d3ee','#f472b6','#fb923c','#4ade80','#60a5fa'];
+  function pickProfileColor(name=''){
+    let h = 0; const t = String(name||'Tecnico');
+    for(let i=0;i<t.length;i++) h = ((h<<5)-h) + t.charCodeAt(i) | 0;
+    return PROFILE_COLORS[Math.abs(h) % PROFILE_COLORS.length];
+  }
+  function getProfile(){
+    const s = (db && db.settings) ? db.settings : {};
+    const name = String(s.userName || '').trim();
+    const color = s.userColor || pickProfileColor(name || 'Tecnico');
+    return { name, color, photo: s.userPhoto || '', done: !!s.profileDone, company: s.companyName || '', phone: s.businessPhone || '' };
+  }
+  function getInitials(name=''){
+    const parts = String(name||'').trim().split(/\s+/).filter(Boolean);
+    if(!parts.length) return '?';
+    const a = parts[0][0] || '';
+    const b = parts.length > 1 ? (parts[parts.length-1][0] || '') : (parts[0][1] || '');
+    return (a+b).toUpperCase();
+  }
+  function avatarHTML(name='', photo='', color='', cls='avatar', extraStyle=''){
+    const ini = escapeHtml(getInitials(name));
+    const bg = color || pickProfileColor(name);
+    if(photo){
+      return `<div class="${cls}" style="background-image:url('${esc(photo)}');background-size:cover;background-position:center;${extraStyle}"></div>`;
+    }
+    return `<div class="${cls}" style="background:${bg};color:#08131d;display:flex;align-items:center;justify-content:center;font-weight:900;${extraStyle}">${ini}</div>`;
+  }
+
 
 
   const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8);
@@ -369,7 +397,10 @@ const initials = (name='') => {
 
       _seq: 1006,
 
-      settings: { userName: 'Técnico', companyName: '', businessPhone: '', baseCity: 'São Paulo - SP', baseAddress: '' },
+            settings: { userName: 'Técnico', companyName: '', businessPhone: '', baseCity: 'São Paulo - SP', baseAddress: '', userPhoto:'', userColor: pickProfileColor('Tecnico'), profileDone:false, supabaseUrl:'', supabaseAnonKey:'', supabaseEnabled:false, baileysApiUrl:'', baileysApiToken:'', baileysEnabled:false },
+      technicians: [],
+      sharedLocations: [],
+      budgetDocs: [],
 
       clients, services, agenda, notes, budgets
 
@@ -388,23 +419,35 @@ const initials = (name='') => {
   function defaultDB(){ return getDefaultData(); }
 
   function emptyDB(){
-    const base = getDefaultData();
     return {
       version: 2,
       _seq: 1000,
-      settings: Object.assign({
+      settings: {
         userName: '',
         companyName: '',
         businessPhone: '',
         baseCity: '',
         baseAddress: '',
-        theme: 'dark'
-      }, base.settings || {}),
+        defaultCity: '',
+        theme: 'dark',
+        userPhoto: '',
+        userColor: pickProfileColor('Tecnico'),
+        profileDone: false,
+        supabaseUrl: '',
+        supabaseAnonKey: '',
+        supabaseEnabled: false,
+        baileysApiUrl: '',
+        baileysApiToken: '',
+        baileysEnabled: false
+      },
       clients: [],
       services: [],
       agenda: [],
       notes: [],
-      budgets: []
+      budgets: [],
+      technicians: [],
+      sharedLocations: [],
+      budgetDocs: []
     };
   }
 
@@ -640,7 +683,17 @@ const initials = (name='') => {
 
     data._seq = Number(data._seq) || 1006;
 
-    data.settings = Object.assign({userName:'Técnico', companyName:'', businessPhone:'', baseCity:'', baseAddress:''}, base.settings, data.settings||{});
+        const prevSettings = (data.settings && typeof data.settings === 'object') ? data.settings : {};
+    data.settings = Object.assign({userName:'', companyName:'', businessPhone:'', baseCity:'', baseAddress:'', userPhoto:'', userColor:'', profileDone:false, supabaseUrl:'', supabaseAnonKey:'', supabaseEnabled:false, baileysApiUrl:'', baileysApiToken:'', baileysEnabled:false}, prevSettings);
+    // preserve legacy keys if present
+    if(prevSettings.defaultCity && !data.settings.baseCity) data.settings.baseCity = prevSettings.defaultCity;
+    data.settings.defaultCity = data.settings.baseCity || data.settings.defaultCity || '';
+    data.settings.userColor = data.settings.userColor || pickProfileColor(data.settings.userName || 'Tecnico');
+    const uname = String(data.settings.userName||'').trim();
+    data.settings.profileDone = !!data.settings.profileDone || (!!uname && uname.toLowerCase() !== 'técnico' && uname.toLowerCase() !== 'tecnico');
+    data.technicians = Array.isArray(data.technicians) ? data.technicians : [];
+    data.sharedLocations = Array.isArray(data.sharedLocations) ? data.sharedLocations : [];
+    data.budgetDocs = Array.isArray(data.budgetDocs) ? data.budgetDocs : [];
 
     data.clients = Array.isArray(data.clients) ? data.clients : [];
 
@@ -718,6 +771,32 @@ const initials = (name='') => {
 
     return 'OS-' + String(db._seq).padStart(4,'0');
 
+  }
+
+  function cleanupSharedLocations(){
+    if(!db || !Array.isArray(db.sharedLocations)) return 0;
+    const now = Date.now();
+    const before = db.sharedLocations.length;
+    db.sharedLocations = db.sharedLocations.filter(l => {
+      if(l && l.removedAt) return false;
+      const exp = l && l.expiresAt ? new Date(l.expiresAt).getTime() : 0;
+      if(exp && exp < now) return false;
+      return true;
+    });
+    return before - db.sharedLocations.length;
+  }
+
+  function addSharedLocation(loc){
+    db.sharedLocations = Array.isArray(db.sharedLocations) ? db.sharedLocations : [];
+    const item = Object.assign({
+      id: uid(), createdAt: nowISO(), expiresAt: new Date(Date.now() + 48*3600*1000).toISOString(),
+      source: 'manual', label: '', address:'', lat:null, lng:null, from:'', phone:'', technicianId:null, notes:'', removedAt:null
+    }, loc||{});
+    if(!item.expiresAt) item.expiresAt = new Date(Date.now() + 48*3600*1000).toISOString();
+    db.sharedLocations.unshift(item);
+    cleanupSharedLocations();
+    saveDB();
+    return item;
   }
 
 

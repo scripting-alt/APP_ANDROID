@@ -2,8 +2,8 @@ plugins {
     id("com.android.application")
 }
 
-val buildVersionCode = (System.getenv("VERSION_CODE") ?: "16").toInt()
-val buildVersionName = System.getenv("VERSION_NAME") ?: "1.0.16"
+val buildVersionCode = (System.getenv("VERSION_CODE") ?: "17").toInt()
+val buildVersionName = System.getenv("VERSION_NAME") ?: "1.0.17"
 
 android {
     namespace = "com.climapro.app"

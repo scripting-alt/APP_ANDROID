@@ -10,7 +10,7 @@
 
       title: isEdit ? 'Editar cliente' : 'Novo cliente',
 
-      subtitle: isEdit ? 'Atualize os dados e a localização para rotas.' : 'Cadastre o cliente com endereço e coordenadas para GPS/rota.',
+      subtitle: isEdit ? 'Atualize os dados do cliente. Localização é opcional.' : 'Cadastre o cliente. A localização é opcional e pode ser preenchida depois.',
 
       wide: true,
 
@@ -22,31 +22,23 @@
 
           <div class="field"><label>Telefone / WhatsApp</label><input class="input" id="fClientPhone" value="${esc(c?.phone)}" placeholder="(11) 99999-9999"></div>
 
-          <div class="field"><label>CPF/CNPJ (opcional)</label><input class="input" id="fClientDoc" value="${esc(c?.doc)}" placeholder="Documento"></div>
+          <div class="field"><label>Data de cadastro</label><input class="input" id="fClientCreatedAt" type="date" value="${esc((c?.createdAt || todayISO()).slice(0,10))}"></div>
 
-          <div class="field full"><label>Endereço</label><input class="input" id="fClientAddress" value="${esc(c?.address)}" placeholder="Rua, número, bairro"></div>
+          <div class="field full"><label>Endereço / referência</label><input class="input" id="fClientAddress" value="${esc(c?.address)}" placeholder="Rua, número, bairro (opcional)"></div>
 
           <div class="field"><label>Cidade / UF</label><input class="input" id="fClientCity" value="${esc(c?.city || db.settings.defaultCity || db.settings.baseCity || '')}" placeholder="São Paulo - SP"></div>
 
-          <div class="field"><label>Data de cadastro</label><input class="input" id="fClientCreatedAt" type="date" value="${esc((c?.createdAt || todayISO()).slice(0,10))}"></div>
-
-          <div class="field"><label>Latitude (GPS)</label><input class="input" id="fClientLat" value="${c?.lat ?? ''}" placeholder="-23.55052"></div>
-
-          <div class="field"><label>Longitude (GPS)</label><input class="input" id="fClientLng" value="${c?.lng ?? ''}" placeholder="-46.63331"></div>
-
-          <div class="field full">
-
+          <div class="field"><label>Localização (opcional)</label>
             <div class="row" style="gap:8px;flex-wrap:wrap">
-
-              <button class="btn btn-secondary btn-sm" type="button" id="btnGeocodeClient"><i data-lucide="map-pin"></i>Buscar coordenadas pelo endereço</button>
-
-              <button class="btn btn-ghost btn-sm" type="button" id="btnUseMyLocationClient"><i data-lucide="locate-fixed"></i>Usar minha localização</button>
-
+              <button class="btn btn-secondary btn-sm" type="button" id="btnUseMyLocationClient"><i data-lucide="locate-fixed"></i>Usar minha localização</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="btnGeocodeClient"><i data-lucide="map-pin"></i>Buscar pelo endereço</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="btnClearClientCoords"><i data-lucide="x"></i>Limpar</button>
             </div>
-
-            <div class="hint">As coordenadas são usadas para traçar rota e calcular distância. Você pode salvar sem GPS.</div>
-
+            <div class="hint" id="clientCoordsHint">${(c && hasCoords(c)) ? `GPS salvo: ${Number(c.lat).toFixed(5)}, ${Number(c.lng).toFixed(5)}` : 'Sem GPS salvo. Você pode cadastrar só com nome/telefone e definir a localização depois.'}</div>
           </div>
+
+          <input type="hidden" id="fClientLat" value="${c?.lat ?? ''}">
+          <input type="hidden" id="fClientLng" value="${c?.lng ?? ''}">
 
           <div class="field full"><label>Observações</label><textarea class="input" id="fClientNotes" placeholder="Observações sobre o cliente, acesso, preferência de horário etc.">${esc(c?.notes)}</textarea></div>
 
@@ -70,52 +62,43 @@
 
     if(isEdit) document.getElementById('btnDeleteClientModal').onclick = () => { closeModal(); deleteClient(c.id); };
 
-    const btnGeo = document.getElementById('btnGeocodeClient');
-
-    btnGeo.onclick = async () => {
-
-      const address = [val('fClientAddress'), val('fClientCity')].filter(Boolean).join(', ');
-
-      if(!address.trim()){ showToast('Preencha endereço e cidade para buscar coordenadas.', 'error'); return; }
-
-      try{
-
-        btnGeo.disabled = true; btnGeo.innerHTML = '<i data-lucide="loader-circle"></i>Buscando...'; refreshIcons();
-
-        const geo = await geocodeAddress(address);
-
-        document.getElementById('fClientLat').value = geo.lat.toFixed(6);
-
-        document.getElementById('fClientLng').value = geo.lng.toFixed(6);
-
-        showToast('Coordenadas encontradas.', 'success');
-
-      }catch(err){ showToast(err.message || 'Falha ao buscar coordenadas.', 'error'); }
-
-      finally{ btnGeo.disabled = false; btnGeo.innerHTML = '<i data-lucide="map-pin"></i>Buscar coordenadas pelo endereço'; refreshIcons(); }
-
+    const setClientCoordsHint = () => {
+      const lat = safeNum(val('fClientLat'));
+      const lng = safeNum(val('fClientLng'));
+      const hint = document.getElementById('clientCoordsHint');
+      if(hint) hint.textContent = (lat!=null && lng!=null) ? `GPS salvo: ${Number(lat).toFixed(5)}, ${Number(lng).toFixed(5)}` : 'Sem GPS salvo. Você pode cadastrar só com nome/telefone e definir a localização depois.';
     };
-
-    const btnLoc = document.getElementById('btnUseMyLocationClient');
-
-    btnLoc.onclick = async () => {
-
+    const btnGeo = document.getElementById('btnGeocodeClient');
+    btnGeo.onclick = async () => {
+      const address = [val('fClientAddress'), val('fClientCity')].filter(Boolean).join(', ');
+      if(!address.trim()){ showToast('Preencha endereço e cidade para buscar coordenadas.', 'error'); return; }
       try{
-
+        btnGeo.disabled = true; btnGeo.innerHTML = '<i data-lucide="loader-circle"></i>Buscando...'; refreshIcons();
+        const geo = await geocodeAddress(address);
+        document.getElementById('fClientLat').value = geo.lat.toFixed(6);
+        document.getElementById('fClientLng').value = geo.lng.toFixed(6);
+        setClientCoordsHint();
+        showToast('Coordenadas encontradas.', 'success');
+      }catch(err){ showToast(err.message || 'Falha ao buscar coordenadas.', 'error'); }
+      finally{ btnGeo.disabled = false; btnGeo.innerHTML = '<i data-lucide="map-pin"></i>Buscar pelo endereço'; refreshIcons(); }
+    };
+    const btnLoc = document.getElementById('btnUseMyLocationClient');
+    btnLoc.onclick = async () => {
+      try{
         btnLoc.disabled = true; btnLoc.innerHTML = '<i data-lucide="loader-circle"></i>Obtendo...'; refreshIcons();
-
         const pos = await getCurrentPosition();
-
         document.getElementById('fClientLat').value = pos.lat.toFixed(6);
-
         document.getElementById('fClientLng').value = pos.lng.toFixed(6);
-
+        setClientCoordsHint();
         showToast('Localização atual aplicada.', 'success');
-
       }catch(err){ showToast(err.message || 'Não foi possível obter localização.', 'error'); }
-
       finally{ btnLoc.disabled = false; btnLoc.innerHTML = '<i data-lucide="locate-fixed"></i>Usar minha localização'; refreshIcons(); }
-
+    };
+    const btnClearCoords = document.getElementById('btnClearClientCoords');
+    if(btnClearCoords) btnClearCoords.onclick = () => {
+      const lat=document.getElementById('fClientLat'); const lng=document.getElementById('fClientLng');
+      if(lat) lat.value=''; if(lng) lng.value=''; setClientCoordsHint();
+      showToast('Localização removida deste cliente.', 'success');
     };
 
     document.getElementById('btnSaveClient').onclick = () => {
@@ -130,7 +113,7 @@
 
         phone: val('fClientPhone').trim(),
 
-        doc: val('fClientDoc').trim(),
+        doc: (c && c.doc) ? c.doc : '',
 
         address: val('fClientAddress').trim(),
 
@@ -859,6 +842,8 @@
 
         ${isEdit ? `<button class="btn btn-danger" id="btnDeleteBudModal"><i data-lucide="trash-2"></i>Excluir</button>` : ''}
 
+        ${isEdit ? `<button class="btn btn-secondary" id="btnPdfBudModal"><i data-lucide="file-text"></i>Gerar PDF</button>` : ''}
+
         <div style="flex:1"></div>
 
         <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
@@ -902,6 +887,10 @@
     document.getElementById('btnCancelModal').onclick = closeModal;
 
     if(isEdit) document.getElementById('btnDeleteBudModal').onclick = () => { closeModal(); deleteBudget(b.id); };
+    if(isEdit){
+      const pdfBtn = document.getElementById('btnPdfBudModal');
+      if(pdfBtn) pdfBtn.onclick = () => { generateBudgetPDF(b.id); };
+    }
 
     document.getElementById('btnSaveBud').onclick = () => {
 
@@ -943,7 +932,7 @@
 
       };
 
-      if(isEdit) Object.assign(b, payload); else db.budgets.push({ id: uid(), createdAt: nowISO(), ...payload });
+      if(isEdit) Object.assign(b, payload, { updatedAt: nowISO() }); else db.budgets.push({ id: uid(), createdAt: nowISO(), updatedAt: nowISO(), ...payload });
 
       saveDB(); closeModal(); render();
 
@@ -957,15 +946,16 @@
 
   function deleteBudget(id){
 
-    if(!confirmDialog('Excluir este orçamento?')) return;
+    if(!confirmDialog('Excluir este orçamento? O histórico de PDFs gerados será mantido.')) return;
 
     db.budgets = db.budgets.filter(b=>b.id!==id);
 
+    // mantém db.budgetDocs como histórico (contestação de preço)
     saveDB(); render();
 
     if(currentScreen==='client-detail' && currentClientId) renderClientDetail();
 
-    showToast('Orçamento excluído.', 'success');
+    showToast('Orçamento excluído. Histórico de PDFs mantido.', 'success');
 
   }
 
@@ -1120,6 +1110,8 @@
     $('#btnCheckUpdate')?.addEventListener('click', ()=>checkForAppUpdate(true));
 
     $('#btnOpenRelease')?.addEventListener('click', ()=>openReleasePage());
+    $('#brandHome')?.addEventListener('click', ()=>showScreen('home'));
+    $('#btnProfileAvatar')?.addEventListener('click', ()=>openProfileModal());
 
 
 
@@ -1310,6 +1302,18 @@
     // settings
 
     on('btnSaveSettings','click', saveSettingsFromForm);
+    on('btnSaveProfileCard','click', saveProfileFromSettings);
+    on('btnPickProfilePhoto','click', ()=>document.getElementById('profilePhotoInput')?.click());
+    on('btnRemoveProfilePhoto','click', ()=>{ if(db.settings){ db.settings.userPhoto=''; saveDB(); renderSettings(); updateProfileUI(); showToast('Foto removida.','success'); }});
+    const photoInp = document.getElementById('profilePhotoInput');
+    if(photoInp){ photoInp.addEventListener('change', async (e)=>{ const f=e.target.files && e.target.files[0]; if(!f) return; try{ const dataUrl = await compressImageFile(f, 512, 0.82); db.settings.userPhoto = dataUrl; db.settings.userColor = db.settings.userColor || pickProfileColor(db.settings.userName||'Tecnico'); saveDB(); renderSettings(); updateProfileUI(); showToast('Foto atualizada.', 'success'); }catch(err){ console.error(err); showToast('Não foi possível carregar a foto.', 'error'); } e.target.value=''; }); }
+    on('btnAddTechnician','click', ()=>openTechnicianModal());
+    on('btnSaveIntegrations','click', saveIntegrationsFromSettings);
+    on('btnSyncSupabase','click', ()=>maybeSyncSupabase(true));
+    on('btnPullSupabase','click', ()=>pullSupabase(true));
+    on('btnCopyMyLocationLink','click', copyMyLocationLink);
+    on('btnSaveSharedLocation','click', saveSharedLocationManual);
+    on('btnCleanupExpiredLocations','click', ()=>{ const n=cleanupSharedLocations(); saveDB(); renderSharedLocationsPanel(); showToast(n?`${n} localização(ões) expirada(s) removida(s).`:'Nenhuma localização expirada.', n?'success':''); });
 
     on('btnExportData','click', exportBackup);
 
@@ -1578,121 +1582,10 @@
 
 
 
-  // adapter for finance filters/table IDs
-
-  const _renderFinanceOrig = renderFinance;
-
-  renderFinance = function(){
-
-    const q = (document.getElementById('budgetSearch')?.value || document.getElementById('financeSearch')?.value || '').toLowerCase().trim();
-
-    const fStatus = document.getElementById('budgetStatusFilter')?.value || 'all';
-
-    let list = sortByDateDesc(db.budgets);
-
-    if(fStatus && fStatus !== 'all') list = list.filter(b => b.status === fStatus);
-
-    if(q) list = list.filter(b => { const c=getClient(b.clientId); const blob=`${b.description} ${b.status} ${c?.name||''}`.toLowerCase(); return blob.includes(q); });
+  // finance render is handled by js/financeiro.js (IDs aligned with finance screen).
 
 
-
-    const totalBudgeted = db.budgets.reduce((s,b)=>s + Number(b.total||0), 0);
-
-    const totalReceived = db.budgets.reduce((s,b)=>s + Number(b.paid||0), 0);
-
-    const totalPending = Math.max(0, totalBudgeted - totalReceived);
-
-
-
-    const set = (id,val) => { const el=document.getElementById(id); if(el) el.textContent = val; };
-
-    set('finReceived', fmtMoney(totalReceived));
-
-    set('finPending', fmtMoney(totalPending));
-
-    set('finTotal', fmtMoney(totalBudgeted));
-
-    set('finCount', `${db.budgets.length} orçamento(s)`);
-
-    set('finTotalBudgeted', fmtMoney(totalBudgeted));
-
-    set('finTotalReceived', fmtMoney(totalReceived));
-
-    set('finTotalPending', fmtMoney(totalPending));
-
-    set('finMonthTotal', fmtMoney(totalBudgeted));
-
-
-
-    const tbody = document.getElementById('budgetTableBody');
-
-    const empty = document.getElementById('budgetEmpty');
-
-    const genericList = document.getElementById('financeList');
-
-    if(tbody){
-
-      if(!list.length){
-
-        tbody.innerHTML = '';
-
-        if(empty) empty.classList.remove('hidden');
-
-      } else {
-
-        if(empty) empty.classList.add('hidden');
-
-        tbody.innerHTML = list.map(b => {
-
-          const c = getClient(b.clientId);
-
-          const pending = Math.max(0, Number(b.total||0) - Number(b.paid||0));
-
-          return `<tr>
-
-            <td>${escapeHtml(fmtDate(b.date))}</td>
-
-            <td>${escapeHtml(c?.name || 'Cliente removido')}</td>
-
-            <td>${escapeHtml(b.description || 'Orçamento')}</td>
-
-            <td class="num">${fmtMoney(b.total)}</td>
-
-            <td class="num">${fmtMoney(b.paid)}</td>
-
-            <td class="num">${fmtMoney(pending)}</td>
-
-            <td>${statusPill(b.status)}</td>
-
-            <td class="nowrap">
-
-              <button class="mini-btn" onclick="openBudgetModal('${b.id}')" title="Editar"><i data-lucide="pencil"></i></button>
-
-              <button class="mini-btn" onclick="deleteBudget('${b.id}')" title="Excluir"><i data-lucide="trash-2"></i></button>
-
-            </td>
-
-          </tr>`;
-
-        }).join('');
-
-      }
-
-    }
-
-    if(genericList){
-
-      if(!list.length){ genericList.innerHTML = `<tr><td colspan="7" style="padding:0">${emptyState('wallet','Nenhum orçamento encontrado','Crie um orçamento para controlar valores e pagamentos.')}</td></tr>`; }
-
-    }
-
-    refreshIcons();
-
-  };
-
-
-
-    function init(){
+  function init(){
 
     try { bindEvents(); } catch(e){ console.error('bindEvents error', e); }
     try {
@@ -1710,52 +1603,29 @@
       }
     } catch(e){ console.warn('loadDBWarning UI', e); }
 
-    try {
-
-      const name = (db.settings && db.settings.userName) ? db.settings.userName.split(' ')[0] : 'Técnico';
-
-      const g = document.getElementById('greetingText'); if(g && !g.textContent.includes(name)) g.textContent = `Olá, ${name}`;
-
-      const sub = document.getElementById('heroSubtitle');
-
-      if(sub){ const comp = db.settings?.companyName ? ` • ${db.settings.companyName}` : ''; sub.textContent = `Seu painel de gestão de instalações, manutenções e clientes de ar-condicionado${comp}.`; }
-
-      const base = [db.settings.baseAddress, db.settings.baseCity].filter(Boolean).join(', ');
-
-      const ro = document.getElementById('routeOrigin'); if(base && ro && !ro.value) ro.value = base;
-
-    } catch(e){}
+    try { cleanupSharedLocations(); } catch(e) { console.warn('cleanupSharedLocations', e); }
 
     try { render(); } catch(e){ console.error('render error', e); }
-
     try { showScreen('home'); } catch(e){ console.error('showScreen error', e); }
-
     try { refreshIcons(); } catch(e){ console.error('refreshIcons error', e); }
+    try { updateProfileUI(); } catch(e){ console.error('updateProfileUI error', e); }
+
+    setTimeout(()=>{ try{ maybeShowProfileOnboarding(); }catch(e){ console.warn('onboarding', e); } }, 350);
 
     // Receber localização compartilhada pelo Android (WhatsApp/Maps/geo:)
-
     setTimeout(()=>{
-
       try{
-
         const pending = window.AndroidApp && window.AndroidApp.getPendingLocationPayload ? window.AndroidApp.getPendingLocationPayload() : null;
-
         if(pending && window.handleIncomingLocation) window.handleIncomingLocation(pending);
-
       }catch(e){ console.warn('pending location', e); }
-
     }, 500);
 
-    window.addEventListener('online', ()=>{ try{ syncRouteUI(); setRouteStatus('Conexão voltou. Mapa/rotas online disponíveis.', true); }catch(e){} });
-
+    window.addEventListener('online', ()=>{ try{ syncRouteUI(); setRouteStatus('Conexão voltou. Mapa/rotas online disponíveis.', true); maybeSyncSupabase(false); }catch(e){} });
     window.addEventListener('offline', ()=>{ try{ syncRouteUI(); setRouteStatus('Sem internet: GPS por coordenadas continua funcionando.', false); showOfflineRouteInfo(routeOrigin, routeDestination); }catch(e){} });
 
-
-
-    // Checagem de atualização ao abrir (web/API). No Android nativo o MainActivity também verifica ao abrir.
-
     setTimeout(()=>{ try{ checkForAppUpdate(false); }catch(e){ console.warn('update check init', e); } }, 1200);
-
+    setTimeout(()=>{ try{ maybeSyncSupabase(false); }catch(e){} }, 1800);
+    setInterval(()=>{ try{ cleanupSharedLocations(); renderSharedLocationsIfVisible(); }catch(e){} }, 60000);
   }
 
 
@@ -1783,7 +1653,7 @@
     try {
       init();
     } catch (e) {
-      console.error('Falha fatal na inicializa??o', e);
+      console.error('Falha fatal na inicialização', e);
       try {
         const msg = 'Erro ao iniciar o app. Feche e abra novamente. Se continuar, envie uma captura desta tela.';
         let box = document.getElementById('fatalErrorBanner');

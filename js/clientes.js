@@ -8,7 +8,7 @@
 
     let list = db.clients.slice();
 
-    if(q){ list = list.filter(c => (`${c.name} ${c.phone} ${c.city} ${c.address} ${c.doc} ${c.notes}`).toLowerCase().includes(q)); }
+    if(q){ list = list.filter(c => (`${c.name} ${c.phone} ${c.city} ${c.address} ${c.notes}`).toLowerCase().includes(q)); }
 
     list.sort((a,b) => {
 
@@ -46,7 +46,7 @@
 
       return `<div class="list-item clickable" onclick="openClientDetail('${c.id}')">
 
-        <div class="li-icon" style="background:linear-gradient(135deg,rgba(57,184,255,.22),rgba(57,184,255,.08));color:#84d3ff;font-weight:800;font-size:14px">${escapeHtml(initials(c.name))}</div>
+        ${avatarHTML(c.name, '', pickProfileColor(c.name || c.id || 'C'), 'li-icon', 'width:44px;height:44px;border-radius:14px;flex:0 0 44px;font-size:14px;')}
 
         <div class="li-body">
 
@@ -120,7 +120,7 @@
 
           <div style="display:flex;gap:16px;align-items:flex-start;min-width:0">
 
-            <div class="detail-avatar">${escapeHtml(initials(c.name))}</div>
+            ${avatarHTML(c.name, '', pickProfileColor(c.name || c.id || 'C'), 'detail-avatar', 'width:60px;height:60px;border-radius:20px;flex:0 0 60px;font-size:22px;')}
 
             <div style="min-width:0">
 
@@ -130,7 +130,7 @@
 
               <div class="detail-line"><i data-lucide="map-pin"></i><span>${escapeHtml(fullAddr || 'Endereço não informado')}</span></div>
 
-              ${c.doc ? `<div class="detail-line"><i data-lucide="file-text"></i><span>${escapeHtml(c.doc)}</span></div>` : ''}
+
 
               <div class="detail-line"><i data-lucide="calendar"></i><span>Cliente desde ${escapeHtml(fmtDate(c.createdAt))}</span></div>
 
