@@ -344,7 +344,7 @@
     saveDB(); renderTechniciansPanel(); showToast('Técnico excluído.', 'success');
   }
 
-  async async function sendTechnicianLocation(id){
+  async function sendTechnicianLocation(id){
     const t = (db.technicians||[]).find(x=>x.id===id);
     if(!t) return;
     try{
